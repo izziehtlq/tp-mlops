@@ -1,0 +1,12 @@
+### Etape 2 - version 1 des donnees
+
+	dvc config core.autostage true
+outs:
+- md5: cf9f6f86c141e7df32c61715c493483f
+  size: 85902
+  hash: md5
+  path: transactions.csv
+taille du pointeur : 102 octets
+no changes added to commit (use "git add" and/or "git commit -a")
+tag v1 pose sur a41c862
+4 files pushed

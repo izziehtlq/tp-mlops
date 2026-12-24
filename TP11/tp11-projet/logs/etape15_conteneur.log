@@ -1,0 +1,7 @@
+### Etape 15 - l'API dans un conteneur
+$ docker build -t fraude-api:tp11 .   -> naming to docker.io/library/fraude-api:tp11 done
+$ docker run -d --name fraude-tp11 -p 8000:8000 --env-file .env fraude-api:tp11
+fraude-tp11  Up 39 seconds  0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"a666866a"}
+(le conteneur met une quinzaine de secondes a charger le modele : avant, la connexion est fermee sans reponse)

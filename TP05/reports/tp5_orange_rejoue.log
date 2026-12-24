@@ -1,0 +1,32 @@
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT
+Increase the number of iterations to improve the convergence (max_iter=100).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT
+Increase the number of iterations to improve the convergence (max_iter=100).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+Orange 3.40.0 | apprentissage 3750 | test 1250 | fraudes test 142
+--- etape 5 : reglages par defaut
+Model                AUC    CA     F1     Prec   Recall
+Logistic Regression  0.979  0.952  0.779  0.815  0.746
+kNN                  0.825  0.904  0.478  0.625  0.387
+Tree                 0.803  0.946  0.739  0.826  0.669
+Random Forest        0.974  0.957  0.801  0.838  0.768
+Gradient Boosting    0.989  0.965  0.837  0.883  0.796
+--- etape 6 : kNN normalise, foret de 100 arbres
+Model                AUC    CA     F1     Prec   Recall
+Logistic Regression  0.979  0.952  0.779  0.815  0.746
+kNN                  0.965  0.953  0.785  0.812  0.761
+Tree                 0.803  0.946  0.739  0.826  0.669
+Random Forest        0.983  0.962  0.829  0.857  0.803
+Gradient Boosting    0.989  0.965  0.837  0.883  0.796
+matrice de confusion du Gradient Boosting (lignes = reel 0/1, colonnes = predit 0/1) :
+[[1093   15]
+ [  29  113]]

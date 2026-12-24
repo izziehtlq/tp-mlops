@@ -1,0 +1,59 @@
+TP 9 - Conteneurs sur Kubernetes
+MLOps - Deploiement d'applications intelligentes
+Etudiant : LIQ Hatim
+Reponses aux questions du compte rendu
+==============================================================================
+
+Rappel des questions de l'enonce
+--------------------------------
+1. Expliquez la différence entre une image et un conteneur à partir de l'étape 1. Après une modification de
+api/main.py, que faut-il faire pour que le conteneur utilise le nouveau code ?
+2. Pourquoi requirements.txt utilise-t-il == ? Que risquerait-on avec scikit-learn sans version, sachant que le
+modèle a été entraîné avec la 1.9.1 ?
+3. Donnez vos deux durées de reconstruction de l'étape 9 et expliquez l'écart avec les notions de couche et de cache.
+4. Quelle est la différence entre RUN et CMD ? Pourquoi --host 0.0.0.0 ? EXPOSE 8000 suffit-il à rendre le service
+joignable depuis votre machine ?
+5. Quel est le rôle du Deployment, du Service et de l'étiquette app: fraude-api ? Que se passerait-il si le selector
+du Service indiquait app: fraude ?
+6. Pourquoi les pods passent-ils par 0/1 avant 1/1 ? Sans readinessProbe, que se serait-il passé pour les clients
+lors du déploiement de la version 2.1 ?
+7. Combien d'erreurs le client a-t-il comptées pendant la mise à jour de l'étape 18 ? À quoi sert la ligne preStop ?
+(Facultatif : retirez-la, refaites une mise à jour et comparez.)
+8. Remplissez le tableau « avantage / mesure obtenue » pour la cohérence (0,8899 dans les trois environnements), la
+portabilité (étape 10) et l'évolutivité (étapes 15 à 17).
+
+
+Reponses
+--------
+1. Image et conteneur.
+Une image est un modèle figé, en lecture seule : python:3.12-slim a été téléchargée une seule fois puis listée par docker images. Un conteneur est une exécution de cette image : chaque docker run en crée un nouveau à partir de la même image. Avec --rm il est supprimé à la fin ; sans --rm (« essai »), il reste en Exited (0) dans docker ps -a jusqu'au docker rm, et l'image, elle, reste. Après une modification de api/main.py, il ne suffit pas de redémarrer le conteneur : le code a été copié dans l'image au moment du build (COPY api/). Il faut reconstruire l'image (docker build -t fraude-api:1.1 .), supprimer l'ancien conteneur et en lancer un nouveau à partir de la nouvelle image (dans Kubernetes : kind load puis kubectl set image).
+
+2. Pourquoi « == » dans requirements.txt ?
+« == » fige chaque version : la même image est reconstruite à l'identique demain ou sur une autre machine. Sans version, pip installerait la dernière scikit-learn disponible : le fichier model.pkl, une forêt sérialisée avec la 1.9.1, pourrait ne plus se charger (structures internes modifiées), se charger avec un avertissement d'incompatibilité ou donner d'autres probabilités. On ne retrouverait plus 0,8899, et l'image changerait d'un build à l'autre sans que le code ait changé. Ici, docker exec confirme scikit-learn 1.9.1 dans le conteneur, comme à l'entraînement.
+
+3. Durées de reconstruction (étape 9).
+Bon ordre, après modification du code : 3,6 s. Mauvais ordre, après modification du code : 158,5 s (dont 129,2 s de pip install), soit environ 44 fois plus. Chaque instruction du Dockerfile produit une couche. Docker réutilise une couche (CACHED) si l'instruction et ses fichiers d'entrée n'ont pas changé et si toutes les couches précédentes viennent du cache. Avec le bon ordre, requirements.txt n'a pas changé, donc COPY requirements.txt et RUN pip install sont repris du cache ; seules les copies de api/ et models/ sont refaites. Avec « COPY . . » placé avant pip install, la modification de main.py invalide cette couche et toutes les suivantes : les bibliothèques sont réinstallées à chaque changement de code.
+
+4. RUN et CMD, --host 0.0.0.0, EXPOSE.
+RUN s'exécute pendant la construction et son résultat est enregistré dans une couche de l'image (pip install). CMD ne s'exécute pas au build : c'est la commande lancée au démarrage de chaque conteneur (uvicorn). --host 0.0.0.0 fait écouter uvicorn sur toutes les interfaces réseau du conteneur. Par défaut, il écouterait sur 127.0.0.1, c'est-à-dire seulement à l'intérieur du conteneur : les requêtes venant du port publié par Docker, du Service Kubernetes ou de la sonde /health seraient refusées. EXPOSE 8000 ne suffit pas : c'est une simple indication. Il faut publier le port avec -p 8000:8000 (docker ps affiche 0.0.0.0:8000->8000/tcp) ou, dans Kubernetes, passer par un Service et kubectl port-forward.
+
+5. Deployment, Service, étiquette.
+Le Deployment décrit l'état souhaité (2 pods de fraude-api:1.0, sonde, ressources) et le maintient : il recrée les pods supprimés (étape 17), remplace les pods un par un lors d'une mise à jour et garde l'historique des révisions pour le retour arrière. Le Service donne une adresse stable (nom fraude-api, ClusterIP 10.96.136.4, port 80 vers 8000) et répartit les requêtes entre les pods prêts, dont les noms et adresses changent sans cesse. L'étiquette app: fraude-api fait le lien : le Deployment la pose sur ses pods et les retrouve grâce à elle, et le Service envoie le trafic aux pods qui la portent. Avec un selector app: fraude, le Service ne trouverait aucun pod (aucun endpoint). Les pods tourneraient normalement, mais toutes les requêtes vers http://fraude-api échoueraient : le client compterait 100 % d'erreurs et le port-forward ne trouverait aucun pod.
+
+6. 0/1 puis 1/1, et sans readinessProbe ?
+0/1 Running signifie que le conteneur a démarré mais que la sonde de disponibilité (GET /health) n'a pas encore répondu : uvicorn démarre et charge le modèle. kubectl describe montre « Readiness probe failed: connection refused » pendant les premières secondes ; le pod passe à 1/1 au bout de 10 s environ et ne reçoit du trafic qu'à partir de ce moment. Sans readinessProbe, le pod 2.1 aurait été considéré prêt dès le démarrage de son conteneur. Le Service lui aurait envoyé une partie des requêtes, qui auraient échoué, et la mise à jour aurait continué en arrêtant les pods 2.0 sains : on risquait de se retrouver avec deux pods 2.1 en panne, donc un service totalement coupé. Avec la sonde, le client n'a vu que v2.0 et 0 erreur sur 623 requêtes.
+
+7. Erreurs pendant la mise à jour, rôle de preStop.
+0 erreur sur 506 requêtes pendant la mise à jour de l'étape 18. Quand Kubernetes arrête un pod, il le retire du Service et lui envoie le signal d'arrêt presque en même temps ; la mise à jour des règles réseau prend un court instant, pendant lequel des requêtes arrivent encore à l'ancien pod. preStop: sleep 5 retarde l'arrêt de 5 s : le pod continue à répondre le temps que plus aucune requête ne lui soit envoyée, et termine celles en cours. Mesure facultative : sans la ligne preStop, la même mise à jour a donné 15 erreurs sur 499 requêtes, aux deux moments où un ancien pod était arrêté.
+
+8. Tableau avantage / mesure obtenue
+Avantage
+Mesure obtenue
+Cohérence
+Probabilité 0,8899 pour Mme Benali dans les trois environnements : sur la machine (venv, scikit-learn 1.9.1), dans Docker (étape 7) et dans Kubernetes (étape 14). Même modèle et mêmes versions figées partout.
+Portabilité
+L'image tient dans un fichier de 150 Mo (docker save). Supprimée puis rechargée (docker load), elle garde le même identifiant 84c7a201e66a. C'est le même mécanisme qu'utilise kind load pour donner l'image au cluster.
+Évolutivité
+2 pods : 66 / 62 réponses en 10 s. Passage à 4 pods en 15 s : 17 / 19 / 25 / 17 réponses, 0 erreur. Pod supprimé recréé automatiquement en 7 s. Mises à jour sans coupure : 0 erreur sur 506 requêtes (2.0) et sur 623 requêtes (version 2.1 en panne).
+
+Le compte rendu complet (tableau des etapes, captures) est dans compte_rendu/LIQ_Hatim_TP9_compte_rendu.pdf.

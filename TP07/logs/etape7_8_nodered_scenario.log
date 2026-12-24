@@ -1,0 +1,13 @@
+10:01:21 pas de boite notifications
+10:01:23 visite guidee fermee
+10:01:28 clic sur Lancer le reentrainement
+10:01:34 capture nodered_01_flux1_apres_clic.png
+10:01:34 onglet Surveiller le modele
+10:02:06 capture nodered_02_flux2_normal.png
+10:02:06 arret du service : SUCCESS: The process with PID 35792 (child process of PID 24220) has been terminated.
+10:02:08 ping apres arret : False
+10:02:41 capture nodered_03_flux2_panne.png
+10:02:41 service relance, pid 19532
+10:02:57 ping apres relance : True
+10:03:20 capture nodered_04_flux2_retabli.png
+NEWPID 19532

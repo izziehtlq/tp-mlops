@@ -1,0 +1,25 @@
+### Etape 8 - travail en equipe : clone + dvc pull
+$ dvc push
+Everything is up to date.
+warning: in the working copy of 'dvc.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'params.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'reports/tp4_logs/etape1_gros_fichier.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'reports/tp4_logs/etape2_v1.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'reports/tp4_logs/etape3_v2.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'reports/tp4_logs/etape4_retour_arriere.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'reports/tp4_logs/etape5_pipeline.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'reports/tp4_logs/etape6_cache.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'reports/tp4_logs/etape7_experimentations.log', LF will be replaced by CRLF the next time Git touches it
+commit + tag v3 : f8d0342
+$ ls data   (dans le clone, avant dvc pull)
+transactions.csv.dvc
+local   C:\dvcstore     (default)
+$ dvc pull
+A       data\prepare\
+A       data\transactions.csv
+A       models\model.pkl
+5 files fetched and 4 files added
+taille : 85902 octets
+md5 chez le collegue : cf9f6f86c141e7df32c61715c493483f
+md5 sur mon poste    : cf9f6f86c141e7df32c61715c493483f
+md5 dans le pointeur : cf9f6f86c141e7df32c61715c493483f

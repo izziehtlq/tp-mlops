@@ -1,0 +1,8 @@
+﻿# localhost -> 127.0.0.1 : sous Windows, localhost essaie d'abord ::1 (refuse) et perd ~2 s par requete
+PS> python tests/charge.py http://127.0.0.1:8010/v1/predict 200 1
+200 requetes, 1 clients : 26 req/s, mediane 33.2 ms, p95 53.2 ms
+PS> python tests/charge.py http://127.0.0.1:8001/v1/predict 200 1
+200 requetes, 1 clients : 8 req/s, mediane 115.4 ms, p95 140.2 ms
+PS> python appel.py POST http://127.0.0.1:8001/v1/predict
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"0c3c6e83"}

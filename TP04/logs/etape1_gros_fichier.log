@@ -1,0 +1,6 @@
+### Etape 1 - le probleme : un gros fichier dans Git
+taille de data/gros.csv : 33 Mo
+taille de .git avant commit : 8 Mo
+taille de .git apres commit : 21 Mo
+taille de .git apres git reset --hard + suppression : 21 Mo   (ne redescend pas)
+taille de .git verifiee apres annulation effective du commit : 21 Mo

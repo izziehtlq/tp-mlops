@@ -1,0 +1,9 @@
+﻿PS> Get-Content .env
+API_KEY=1W22yp...(masquee dans le journal, 43 caracteres)
+PS> python -m trustme -d certs
+Generated a certificate for 'localhost', '127.0.0.1', '::1'
+Configure your server to use the following files:
+  cert=certs\server.pem
+  key=certs\server.key
+Configure your client to use the following files:
+  cert=certs\client.pem

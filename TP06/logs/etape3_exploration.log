@@ -1,0 +1,45 @@
+﻿=== CLASSEMENT COMPLET ( 12 modeles )
+                                               model_id      auc  logloss    aucpr
+   StackedEnsemble_AllModels_1_AutoML_1_20261030_101231 0.986956 0.092770 0.913416
+StackedEnsemble_BestOfFamily_1_AutoML_1_20261030_101231 0.986729 0.093171 0.913260
+                         GBM_1_AutoML_1_20261030_101231 0.985608 0.098493 0.908335
+            GBM_grid_1_AutoML_1_20261030_101231_model_1 0.985132 0.103889 0.901619
+            GBM_grid_1_AutoML_1_20261030_101231_model_2 0.984455 0.104019 0.901031
+                         GBM_5_AutoML_1_20261030_101231 0.982575 0.110330 0.889326
+                         GBM_2_AutoML_1_20261030_101231 0.982414 0.110291 0.887127
+                         GBM_3_AutoML_1_20261030_101231 0.981199 0.114474 0.879120
+                         GBM_4_AutoML_1_20261030_101231 0.980609 0.114834 0.882705
+                         GLM_1_AutoML_1_20261030_101231 0.978213 0.126460 0.845166
+                         XRT_1_AutoML_1_20261030_101231 0.977619 0.123987 0.862812
+                         DRF_1_AutoML_1_20261030_101231 0.976782 0.162971 0.878640
+
+=== EVENT LOG (extraits)
+ - 5-fold cross-validation will be used.
+ - Build control seed: 42
+ - AutoML: XGBoost is not available; skipping it.
+ - Loading execution steps: [{XGBoost : [def_2 (1g, 10w), def_1 (2g, 10w), def_3 (3g, 10w), grid_1 (4g, 90w), lr_search (7g, 30w)]}, {GLM : [def_1 (1g, 10w)]}, {DRF : [def_1 (2g, 10w), XRT (3g, 10w)]}, {GBM : [def_5 (1g, 10w), def_2 (2g, 10w), def_3 (2g, 10w), def_4 (2g, 10w), def_1 (3g, 10w), grid_1 (4g, 60w), lr_annealing (7g, 10w)]}, {DeepLearning : [def_1 (3g, 10w), grid_1 (4g, 30w), grid_2 (5g, 30w), grid_3 (5g, 30w)]}, {completion : [resume_best_grids (6g, 60w)]}, {StackedEnsemble : [monotonic (9g, 10w), best_of_family_xglm (10g, 10w), all_xglm (10g, 10w)]}]
+ - Disabling Algo: XGBoost as requested by the user.
+ - Disabling Algo: DeepLearning as requested by the user.
+ - AutoML: hit the max_models limit; skipping DeepLearning grid_1
+ - AutoML: hit the max_models limit; skipping DeepLearning grid_2
+ - AutoML: hit the max_models limit; skipping DeepLearning grid_3
+
+=== MEILLEUR MODELE SIMPLE : GBM_1_AutoML_1_20261030_101231
+  variable  scaled_importance
+   montant           1.000000
+  freq_24h           0.399057
+anciennete           0.340456
+      nuit           0.279328
+
+--- TRAINING confusion matrix
+           0     1  Error           Rate
+    0 3266.0  50.0 0.0151  (50.0/3316.0)
+    1   24.0 410.0 0.0553   (24.0/434.0)
+Total 3290.0 460.0 0.0197  (74.0/3750.0)
+
+--- CROSS VALIDATION confusion matrix
+           0     1  Error            Rate
+    0 3238.0  78.0 0.0235   (78.0/3316.0)
+    1   77.0 357.0 0.1774    (77.0/434.0)
+Total 3315.0 435.0 0.0413  (155.0/3750.0)
+Closing connection _sid_b085 at exit

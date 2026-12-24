@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Compte rendu TP2 MLOps</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --accent:#0b6bcb; --ok:#1a7f37; --bad:#c62828; --warn:#9a6700; --bg-code:#f4f6f9; --term:#0f1724; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.45; margin: 0; background:#fff; }
+  h1 { font-size: 21pt; margin: 0 0 4px; }
+  h2 { font-size: 14pt; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--accent); }
+  h3 { font-size: 11.5pt; margin: 14px 0 6px; }
+  p { margin: 5px 0; }
+  .sub { color: var(--muted); font-size: 10pt; }
+  .cover { border-left: 5px solid var(--accent); padding: 4px 0 4px 14px; margin-bottom: 14px; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; margin-top: 10px; font-size: 10pt; }
+  .meta b { display:inline-block; min-width: 72px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.6pt; }
+  th, td { border: 1px solid var(--line); padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #eef2f8; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.best td { background: #e9f6ec; font-weight: 600; }
+  pre { margin: 6px 0; padding: 8px 10px; border-radius: 5px; font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; line-height: 1.35; white-space: pre-wrap; word-break: break-word; }
+  pre.code { background: var(--bg-code); border: 1px solid var(--line); }
+  pre.term { background: var(--term); color: #d7e2f0; }
+  pre.term .ok { color: #7ee2a0; } pre.term .ko { color: #ff8a80; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: var(--bg-code); padding: 0 3px; border-radius: 3px; }
+  figure { margin: 8px 0 12px; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 3px; }
+  .note { border-left: 4px solid var(--warn); background: #fff8e6; padding: 6px 10px; margin: 8px 0; font-size: 9.8pt; break-inside: avoid; }
+  .good { border-left: 4px solid var(--ok); background: #eef8f1; padding: 6px 10px; margin: 8px 0; font-size: 9.8pt; break-inside: avoid; }
+  .pb { break-before: page; }
+  .q { margin: 8px 0 10px; break-inside: avoid; }
+  .q b.qn { color: var(--accent); }
+  ul { margin: 4px 0 6px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  .check li { list-style: none; margin-left: -16px; }
+  .schema { break-inside: avoid; margin: 8px 0 4px; }
+  .schema svg { width: 100%; height: auto; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="sub">Déploiement d'applications intelligentes · MLOps · Partie 2</div>
+  <h1>Compte rendu — TP 2</h1>
+  <div style="font-size:13pt">Mettre en œuvre un pipeline MLOps simple</div>
+  <div class="meta">
+    <div style="grid-column:1/3"><b>Binôme :</b> ______________________________ et ______________________________</div>
+    <div><b>Date :</b> 9 octobre 2026</div>
+    <div><b>Poste :</b> Windows 11 Pro · PowerShell 5.1</div>
+    <div><b>Dépôt :</b> <code>tp-mlops</code> · commits <code>fe55eff</code>, <code>cf0d9a6</code></div>
+    <div><b>Outils :</b> MLflow 3.16.1 · scikit-learn 1.9.1</div>
+  </div>
+</div>
+
+<h2>Synthèse</h2>
+<p>Le traitement monolithique du TP1 est découpé en <b>trois étapes indépendantes</b> (préparer, entraîner, évaluer) qui communiquent par des fichiers. Tous les réglages sont dans <code>params.yaml</code>. Un orchestrateur, <code>pipeline.py</code>, enchaîne les étapes dans une <b>exécution MLflow parente</b> avec une <b>exécution enfant par étape</b>. Il applique ensuite une <b>règle de validation</b> : le modèle n'est enregistré dans le registre que si F1 ≥ 0,82.</p>
+<ul>
+  <li><b>Cas accepté</b> : F1 = 0,8636 ≥ 0,82, modèle <code>fraude-tp2</code> enregistré (version 1).</li>
+  <li><b>Cas refusé</b> : avec <code>max_depth: 2</code>, F1 = 0,2013, exécution marquée <code>statut=refuse</code>, code de sortie 1, aucune version créée.</li>
+  <li><b>Portabilité</b> : <code>mlflow run .</code> rejoue le pipeline via le fichier <code>MLproject</code> (version 2).</li>
+</ul>
+
+<h2>Schéma du pipeline</h2>
+<div class="schema">
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6475"/></marker>
+  </defs>
+  <!-- params -->
+  <rect x="330" y="6" width="240" height="40" rx="6" fill="#fff8e6" stroke="#9a6700"/>
+  <text x="450" y="24" text-anchor="middle" font-weight="600">params.yaml</text>
+  <text x="450" y="39" text-anchor="middle" font-size="11" fill="#5b6475">preparation · entrainement · validation</text>
+  <line x1="400" y1="46" x2="270" y2="97" stroke="#9a6700" stroke-dasharray="4 3" marker-end="url(#fl)"/>
+  <line x1="500" y1="46" x2="572" y2="97" stroke="#9a6700" stroke-dasharray="4 3" marker-end="url(#fl)"/>
+  <path d="M570,30 L885,30 L885,250 L524,250" fill="none" stroke="#9a6700" stroke-dasharray="4 3" marker-end="url(#fl)"/>
+  <text x="880" y="245" text-anchor="end" font-size="10.5" fill="#9a6700">seuil_f1</text>
+  <!-- parent frame -->
+  <rect x="4" y="70" width="892" height="160" rx="8" fill="none" stroke="#0b6bcb" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="14" y="222" fill="#0b6bcb" font-size="11.5" font-weight="600">Exécution MLflow parente « pipeline » (une exécution enfant par étape)</text>
+  <!-- data -->
+  <rect x="14" y="100" width="150" height="50" rx="6" fill="#f4f6f9" stroke="#8a93a5"/>
+  <text x="89" y="121" text-anchor="middle" font-weight="600">transactions.csv</text>
+  <text x="89" y="138" text-anchor="middle" font-size="11" fill="#5b6475">données brutes (DVC)</text>
+  <line x1="164" y1="125" x2="198" y2="125" stroke="#5b6475" stroke-width="1.6" marker-end="url(#fl)"/>
+  <!-- preparer -->
+  <rect x="200" y="100" width="130" height="50" rx="6" fill="#e8f1fc" stroke="#0b6bcb"/>
+  <text x="265" y="121" text-anchor="middle" font-weight="600">1. preparer.py</text>
+  <text x="265" y="138" text-anchor="middle" font-size="11" fill="#5b6475">découpage 75/25</text>
+  <line x1="330" y1="125" x2="364" y2="125" stroke="#5b6475" stroke-width="1.6" marker-end="url(#fl)"/>
+  <rect x="366" y="100" width="110" height="50" rx="6" fill="#f4f6f9" stroke="#8a93a5"/>
+  <text x="421" y="121" text-anchor="middle" font-size="11.5">train.csv</text>
+  <text x="421" y="138" text-anchor="middle" font-size="11.5">test.csv</text>
+  <line x1="476" y1="118" x2="510" y2="118" stroke="#5b6475" stroke-width="1.6" marker-end="url(#fl)"/>
+  <!-- entrainer -->
+  <rect x="512" y="100" width="130" height="50" rx="6" fill="#e8f1fc" stroke="#0b6bcb"/>
+  <text x="577" y="121" text-anchor="middle" font-weight="600">2. entrainer.py</text>
+  <text x="577" y="138" text-anchor="middle" font-size="11" fill="#5b6475">→ model.pkl</text>
+  <line x1="642" y1="125" x2="726" y2="125" stroke="#5b6475" stroke-width="1.6" marker-end="url(#fl)"/>
+  <!-- test.csv to evaluer -->
+  <path d="M421,150 L421,190 L790,190 L790,152" fill="none" stroke="#5b6475" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#fl)"/>
+  <text x="600" y="205" text-anchor="start" dx="-60" font-size="10.5" fill="#5b6475">test.csv (jamais vu à l'entraînement)</text>
+  <!-- evaluer -->
+  <rect x="728" y="100" width="130" height="50" rx="6" fill="#e8f1fc" stroke="#0b6bcb"/>
+  <text x="793" y="121" text-anchor="middle" font-weight="600">3. evaluer.py</text>
+  <text x="793" y="138" text-anchor="middle" font-size="11" fill="#5b6475">métriques + matrice</text>
+  <!-- decision -->
+  <line x1="793" y1="230" x2="793" y2="244" stroke="#5b6475" stroke-width="1.6"/>
+  <line x1="793" y1="150" x2="793" y2="168" stroke="#5b6475" stroke-width="1.6"/>
+  <polygon points="450,236 520,262 450,288 380,262" fill="#fff" stroke="#1d2433"/>
+  <text x="450" y="266" text-anchor="middle" font-size="12" font-weight="600">F1 ≥ 0,82 ?</text>
+  <path d="M793,244 L793,262 L522,262" fill="none" stroke="#5b6475" stroke-width="1.6" marker-end="url(#fl)"/>
+  <line x1="380" y1="262" x2="290" y2="262" stroke="#1a7f37" stroke-width="1.6" marker-end="url(#fl)"/>
+  <text x="335" y="255" text-anchor="middle" font-size="11" fill="#1a7f37" font-weight="600">oui</text>
+  <rect x="40" y="242" width="248" height="40" rx="6" fill="#eef8f1" stroke="#1a7f37"/>
+  <text x="164" y="260" text-anchor="middle" font-size="11.5" font-weight="600">Registre : fraude-tp2 (nouvelle version)</text>
+  <text x="164" y="275" text-anchor="middle" font-size="10.5" fill="#5b6475">code de sortie 0</text>
+  <line x1="450" y1="288" x2="450" y2="296" stroke="#c62828" stroke-width="1.6"/>
+  <text x="530" y="294" font-size="11" fill="#c62828" font-weight="600">non → tag statut=refuse, aucune version, code de sortie 1</text>
+</svg>
+</div>
+<p class="sub">Chaque étape ne lit que les fichiers produits par la précédente. Les flèches pointillées orange représentent les réglages lus dans <code>params.yaml</code>.</p>
+
+<!-- ============================ INSTALLATION / ETAPE 1 ============================ -->
+<h2 class="pb">Installation et étape 1 — Externaliser les réglages</h2>
+<pre class="code">pip install pyyaml matplotlib          # deja presents (dependances de MLflow)
+New-Item -ItemType Directory -Force src, reports, models | Out-Null</pre>
+<pre class="code"># params.yaml
+preparation:
+  test_size: 0.25            # part des donnees reservee a l'evaluation
+  random_state: 42           # graine du decoupage
+entrainement:
+  n_estimators: 300          # nombre d'arbres
+  max_depth: 12              # profondeur maximale
+validation:
+  seuil_f1: 0.82             # sous ce seuil, le modele est refuse</pre>
+<p>Plus aucune valeur numérique ne reste dans le code. Un outil peut donc détecter qu'un réglage a changé simplement en comparant ce fichier.</p>
+
+<h2>Étapes 2 à 4 — Préparer, entraîner, évaluer</h2>
+<table>
+  <tr><th>Étape</th><th>Lit</th><th>Écrit</th><th>Rôle</th></tr>
+  <tr><td><code>src/preparer.py</code></td><td>transactions.csv, params.preparation</td><td>data/prepare/train.csv, test.csv</td><td>Découpage 75 / 25 (graine 42), sans rien connaître du modèle</td></tr>
+  <tr><td><code>src/entrainer.py</code></td><td>train.csv, params.entrainement</td><td>models/model.pkl</td><td>Entraîne la forêt aléatoire, sans jamais refaire le découpage</td></tr>
+  <tr><td><code>src/evaluer.py</code></td><td>test.csv, model.pkl</td><td>reports/metrics.json, confusion.png</td><td>Mesure F1, précision et rappel sur le jeu de test</td></tr>
+</table>
+<pre class="term">PS&gt; python src/preparer.py
+<span class="ok">preparation : 3750 lignes train / 1250 lignes test</span>
+PS&gt; python src/entrainer.py
+<span class="ok">entrainement : modele ecrit dans models/model.pkl</span>        (8,15 Mo)
+PS&gt; python src/evaluer.py
+<span class="ok">evaluation : {'f1': 0.8636, 'precision': 0.8769, 'recall': 0.8507}</span></pre>
+<div class="good">Résultats identiques à l'énoncé. Le F1 de 0,8636 est aussi celui de <code>rf-300-12</code> au TP1 : le découpage étant le même, les résultats sont comparables d'un TP à l'autre.</div>
+
+<!-- ============================ ETAPE 5 ============================ -->
+<h2>Étape 5 — Orchestrer avec une règle de validation</h2>
+<pre class="code">with mlflow.start_run(run_name='pipeline'):                 # execution parente
+    for etape in ['preparer', 'entrainer', 'evaluer']:
+        with mlflow.start_run(run_name=etape, nested=True): # execution enfant
+            subprocess.run(['python', f'src/{etape}.py'], check=True)
+    ...
+    if mets['f1'] &gt;= seuil:                                 # regle de validation
+        mlflow.sklearn.log_model(..., registered_model_name='fraude-tp2',
+                                 skops_trusted_types=['sklearn.tree._tree.Tree'])
+    else:
+        mlflow.set_tag('statut', 'refuse')
+        raise SystemExit(f"modele refuse : F1 {mets['f1']} &lt; seuil {seuil}")</pre>
+<pre class="term">PS&gt; python pipeline.py
+preparation : 3750 lignes train / 1250 lignes test
+entrainement : modele ecrit dans models/model.pkl
+evaluation : {'f1': 0.8636, 'precision': 0.8769, 'recall': 0.8507}
+Successfully registered model 'fraude-tp2'.
+Created version '1' of model 'fraude-tp2'.
+<span class="ok">modele accepte (F1 0.8636 &gt;= 0.82) et enregistre</span>
+code de sortie : 0</pre>
+<figure>
+  <img src="captures/tp2_02_parent_enfants.png" alt="Exécutions parentes et enfants">
+  <figcaption>Figure 1 — Expérience <code>tp2-pipeline</code> : chaque exécution parente <code>pipeline</code> contient ses trois enfants <code>preparer</code>, <code>entrainer</code>, <code>evaluer</code>. En bas, l'étape 5 (→ v1) ; au milieu, l'exécution refusée de l'étape 6 (croix rouge) ; en haut, <code>mlflow run</code> de l'étape 7 (→ v2).</figcaption>
+</figure>
+<div class="two">
+<figure>
+  <img src="captures/tp2_03_parent_accepte.png" alt="Exécution parente acceptée">
+  <figcaption>Figure 2 — Exécution parente acceptée : métriques f1 / precision / recall, 4 paramètres, enfants et modèle enregistré.</figcaption>
+</figure>
+<figure>
+  <img src="captures/tp2_04_artefact_confusion.png" alt="Artefact confusion.png">
+  <figcaption>Figure 3 — Artefact <code>confusion.png</code> journalisé : 1100 VN, 16 FP, 20 FN, 114 VP.</figcaption>
+</figure>
+</div>
+
+<!-- ============================ ETAPE 6 ============================ -->
+<h2 class="pb">Étape 6 — Vérifier que le garde-fou fonctionne</h2>
+<pre class="code">(Get-Content params.yaml) -replace 'max_depth: 12', 'max_depth: 2' | Set-Content -Encoding ascii params.yaml
+python pipeline.py
+"code de sortie : $LASTEXITCODE"
+(Get-Content params.yaml) -replace 'max_depth: 2', 'max_depth: 12' | Set-Content -Encoding ascii params.yaml</pre>
+<pre class="term">evaluation : {'f1': 0.2013, 'precision': 1.0, 'recall': 0.1119}
+<span class="ko">modele refuse : F1 0.2013 &lt; seuil 0.82</span>
+code de sortie : 1</pre>
+<figure>
+  <img src="captures/tp2_05_execution_refusee.png" alt="Exécution refusée">
+  <figcaption>Figure 4 — Exécution refusée : statut <b>Failed</b>, tag <code>statut: refuse</code>, <code>max_depth = 2</code>, F1 = 0,2013, <b>aucun modèle enregistré</b>. MLflow a aussi capturé la branche et le commit Git (<code>master 5c262f7</code>).</figcaption>
+</figure>
+<p>Le modèle trop simple ne détecte que 11 % des fraudes (rappel 0,11). Sa précision de 1,0 est trompeuse : il ne signale presque rien. Le garde-fou l'arrête avant le registre, et le code de sortie 1 permettrait à un outil d'intégration continue d'interrompre la chaîne.</p>
+
+<!-- ============================ ETAPE 7 ============================ -->
+<h2>Étape 7 — Rendre le pipeline portable</h2>
+<pre class="code"># MLproject
+name: tp2-pipeline
+entry_points:
+  main:
+    command: 'python pipeline.py'
+
+$env:MLFLOW_TRACKING_URI = "http://127.0.0.1:5000"
+mlflow run . --env-manager local --experiment-name tp2-pipeline</pre>
+<pre class="term">=== Running command 'python pipeline.py' in run with ID 'd2ec382dd98f4528824706ce0109f77a' ===
+evaluation : {'f1': 0.8636, 'precision': 0.8769, 'recall': 0.8507}
+Registered model 'fraude-tp2' already exists. Creating a new version of this model...
+Created version '2' of model 'fraude-tp2'.
+<span class="ok">modele accepte (F1 0.8636 &gt;= 0.82) et enregistre</span>
+<span class="ok">=== Run (ID 'd2ec382dd98f4528824706ce0109f77a') succeeded ===</span></pre>
+<figure>
+  <img src="captures/tp2_06_registre_fraude-tp2.png" alt="Registre fraude-tp2">
+  <figcaption>Figure 5 — Registre <code>fraude-tp2</code> : version 1 (étape 5) et version 2 (étape 7). L'exécution refusée n'a produit aucune version.</figcaption>
+</figure>
+
+<!-- ============================ QUESTIONS ============================ -->
+<h2 class="pb">Réponses aux questions</h2>
+
+<div class="q"><b class="qn">1. Pourquoi l'étape d'entraînement ne doit-elle jamais refaire elle-même le découpage train / test ?</b>
+<p>Pour que l'évaluation porte <b>toujours sur les mêmes lignes, jamais vues à l'entraînement</b>. Si l'entraînement refaisait son propre découpage, il suffirait d'un réglage différent (graine, proportion, stratification) pour que des lignes du test servent à l'apprentissage. C'est une <b>fuite de données</b> : le score serait gonflé et faux. Avec un découpage unique produit par <code>preparer.py</code>, il y a une seule source de vérité. Chaque étape a une seule responsabilité et peut être testée ou relancée seule.</p></div>
+
+<div class="q"><b class="qn">2. Quel intérêt à structurer les exécutions en parent et enfants plutôt qu'en une seule ?</b>
+<p>Le <b>parent</b> donne la vue d'ensemble d'un passage du pipeline : réglages, métriques finales, artefacts, modèle enregistré. On compare les pipelines entre eux à ce niveau. Les <b>enfants</b> donnent le détail par étape : durée, statut, journaux. En cas d'échec, on voit immédiatement <b>quelle étape</b> a cassé, et l'étape la plus lente saute aux yeux (figure 1 : 3 à 5 s par étape, contre 30 s pour l'enregistrement du modèle). L'interface reste lisible : un pipeline par ligne, dépliable.</p></div>
+
+<div class="q"><b class="qn">3. Le seuil de validation est fixé à 0,82. Comment le choisir dans un vrai projet ?</b>
+<ul>
+  <li>Partir du <b>besoin métier</b> : coût d'une fraude manquée et d'une fausse alerte, rappel minimal exigé, capacité de l'équipe qui traite les alertes.</li>
+  <li>Se comparer à une <b>référence</b> : les règles actuelles ou le modèle en production. Un nouveau modèle n'est accepté que s'il fait au moins aussi bien (champion / challenger).</li>
+  <li>Tenir compte de l'<b>incertitude</b> de la métrique : avec environ 140 fraudes en test, le F1 varie de plusieurs centièmes selon l'échantillon (voir question 6). Le seuil doit se fixer avec une marge, mesurée par validation croisée ou bootstrap.</li>
+  <li>Combiner plusieurs critères si besoin : F1, rappel minimal, latence, taille du modèle. Les valider avec le métier et les <b>versionner</b> dans <code>params.yaml</code>.</li>
+</ul></div>
+
+<div class="q"><b class="qn">4. Que se passe-t-il si deux étudiants lancent le pipeline avec des <code>params.yaml</code> différents sans le versionner ?</b>
+<p>Ils obtiennent des modèles et des scores différents <b>sans pouvoir expliquer pourquoi</b>. Le code est identique dans Git, mais les résultats ne sont pas reproductibles (« ça marche chez moi »). MLflow ne journalise qu'une partie des réglages : le <code>seuil_f1</code>, par exemple, n'est pas enregistré. Impossible alors de savoir avec quels réglages exacts un modèle du registre a été produit, ni de le recréer. Les deux versions du registre peuvent même s'écraser en production. Solution : <code>params.yaml</code> est versionné dans Git avec le code, et chaque exécution journalise l'intégralité des paramètres et le commit.</p></div>
+
+<div class="q"><b class="qn">5. Quelle étape serait la plus coûteuse sur un vrai jeu de données, et qu'est-ce que cela implique ?</b>
+<p>L'<b>entraînement</b> : son coût croît avec le volume de données, le nombre d'arbres et la recherche d'hyperparamètres. Sur des millions de lignes, cela se compte en heures et en machines dédiées. La préparation peut aussi devenir lourde (lecture, nettoyage, jointures). Conséquences :</p>
+<ul>
+  <li>ne pas tout relancer à chaque modification, mais <b>mettre en cache</b> les étapes dont les entrées et les paramètres n'ont pas changé (c'est ce que fait <code>dvc repro</code>, et pourquoi les étapes échangent des fichiers) ;</li>
+  <li>exécuter l'entraînement sur une infrastructure adaptée (serveur, GPU, parallélisme) ;</li>
+  <li>développer sur un échantillon, et poser les garde-fous <i>avant</i> l'étape chère (validation des données).</li>
+</ul></div>
+
+<div class="q"><b class="qn">6. Avec <code>stratify=df['fraude']</code>, le F1 passe de 0,8636 à 0,7849. Le modèle est-il devenu moins bon ? Que mesure-t-on réellement ?</b>
+<p><b>Non.</b> Même algorithme, mêmes réglages : seul le jeu de test change. Vérifié : 134 fraudes en test sans stratification, 142 avec. On mesure la performance <b>sur un échantillon particulier</b> de 1 250 lignes. Avec si peu de fraudes, quelques transactions difficiles qui changent de côté suffisent à faire bouger le F1 de huit points. L'écart reflète la <b>variance de l'estimation</b>, pas la qualité du modèle. Pour une simulation sur 3 × 20 000 nouvelles transactions issues du même générateur, ce modèle obtient F1 ≈ 0,80 : 0,8636 était optimiste et 0,7849 pessimiste. Conclusions : on ne compare deux modèles que <b>sur le même jeu de test</b>, et on évalue sur plus de données (validation croisée, intervalles de confiance) avant de décider.</p></div>
+
+<h2>Livrables</h2>
+<ul class="check">
+  <li>☑ <code>src/preparer.py</code>, <code>src/entrainer.py</code>, <code>src/evaluer.py</code>, <code>pipeline.py</code>, <code>params.yaml</code>, <code>MLproject</code> (dépôt Git, commit <code>fe55eff</code>)</li>
+  <li>☑ Capture de l'exécution parente et de ses trois enfants (figure 1) et de l'exécution refusée (figure 4)</li>
+  <li>☑ Schéma du pipeline et réponses aux six questions</li>
+  <li>☑ Règle de validation démontrée dans les deux cas : accepté (v1, v2) et refusé (code 1, <code>statut=refuse</code>)</li>
+</ul>
+
+<h2>Bonus — Défis tentés</h2>
+<table>
+  <tr><th style="width:17%">Défi</th><th>Résultat</th><th style="width:40%">Analyse</th></tr>
+  <tr><td><b>1</b> — Meilleur modèle sous contraintes<br><span class="sub">≤ 2 Mo, latence ≤ 12,7 ms (38,2 / 3)</span></td>
+      <td>Base rf-300-12 : F1 0,8636 · 8,15 Mo · 37,8 ms · <b>hors contraintes</b><br>rf-60-14 : F1 0,8615 · 1,65 Mo · 8,9 ms · OK<br><b>Régression logistique sur log10(montant)</b> : F1 0,8593 · 0,003 Mo · 1,6 ms · <b>OK</b></td>
+      <td>Les données sont générées par une règle <b>linéaire en log10(montant)</b> : un modèle linéaire sur cette variable transformée est le bon choix. Sur 3 jeux « cachés » simulés, il obtient F1 ≈ 0,837 contre ≈ 0,80 pour les forêts. Il est 2 700 fois plus léger. Choix : <code>modele: logreg_log</code>.</td></tr>
+  <tr><td><b>2</b> — Seuil de coût minimal</td>
+      <td>Seuil 0,50 : 20 800 MAD (20 fraudes manquées, 16 fausses alertes)<br><b>Seuil 0,06 : 7 600 MAD</b> (2 manquées, 112 fausses alertes)<br>Économie : <b>13 200 MAD</b></td>
+      <td>Une fraude manquée coûte 20 fausses alertes, donc le seuil descend très bas. Le prix pour l'équipe : 7 fois plus d'alertes à traiter (112 contre 16). Le seuil a été choisi sur le jeu de test : il faudrait le confirmer sur un jeu de validation séparé.</td></tr>
+  <tr><td><b>3</b> — Valider les données</td>
+      <td>Fichier propre : <code>validation OK : 5000 lignes, taux de fraude 11.4%</code><br>Fichier corrompu : <code>valeurs manquantes : 25</code>, <code>montants &lt;= 0 : 40 lignes</code>, <code>nuit doit valoir 0 ou 1</code>, code de sortie 1</td>
+      <td>Contrôles ajoutés : colonnes attendues, valeurs manquantes, nuit ∈ {0, 1}, freq_24h ≥ 1, taux de fraude dans [1 %, 50 %]. <code>valider</code> est placé en tête de <code>pipeline.py</code> : des données abîmées arrêtent la chaîne avant l'entraînement.</td></tr>
+  <tr><td><b>4</b> — Reproductibilité croisée</td>
+      <td>Non réalisé (nécessite un second binôme). <code>requirements.txt</code> aux versions figées est fourni.</td>
+      <td>Premiers obstacles relevés sur un clone du dépôt : <code>data/transactions.csv</code> absent (seul le pointeur DVC est versionné, aucun <i>remote</i> configuré) et dossier <code>models/</code> absent (Git ne versionne pas les dossiers vides).</td></tr>
+</table>
+
+</body>
+</html>

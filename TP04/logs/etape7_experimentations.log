@@ -1,0 +1,42 @@
+### Etape 7 - experimentations
+$ dvc exp run -S entrainement.max_depth=8
+evaluation : {'f1': 0.8594, 'precision': 0.9016, 'recall': 0.8209}
+Ran experiment(s): jural-sike
+Experiment results have been applied to your workspace.
+$ dvc exp run -S entrainement.max_depth=16
+evaluation : {'f1': 0.8626, 'precision': 0.8828, 'recall': 0.8433}
+Ran experiment(s): hammy-hate
+Experiment results have been applied to your workspace.
+$ dvc exp run -S entrainement.n_estimators=600 -S entrainement.max_depth=20
+evaluation : {'f1': 0.8593, 'precision': 0.876, 'recall': 0.8433}
+Ran experiment(s): matte-rill
+Experiment results have been applied to your workspace.
+$ dvc exp show --only-changed
+ ──────────────────────────────────────────────────────────── 
+  Experiment                     f1   precision   recall   …  
+ ──────────────────────────────────────────────────────────── 
+  workspace                  0.8593       0.876   0.8433   …  
+  master                     0.8636      0.8769   0.8507   …  
+  ├── 0c78869 [matte-rill]   0.8593       0.876   0.8433   …  
+  ├── 08aff3d [hammy-hate]   0.8626      0.8828   0.8433   …  
+  └── c93537d [jural-sike]   0.8594      0.9016   0.8209   …  
+ ──────────────────────────────────────────────────────────── 
+$ dvc metrics diff HEAD
+Path                  Metric     HEAD    workspace    Change
+reports\metrics.json  f1         0.8636  0.8593       -0.0043
+reports\metrics.json  precision  0.8769  0.876        -0.0009
+reports\metrics.json  recall     0.8507  0.8433       -0.0074
+$ git log --oneline -3   (aucun commit cree par les experimentations)
+22341bf data: retour au jeu v1 comme version courante (reference des TP suivants)
+1b16756 data: jeu de donnees v2
+eb7e9e6 TP3 : execution complete, registre fraude (3 versions), alias, retour arriere, service HTTP
+
+$ dvc exp show --only-changed --md   (tableau complet)
+| Experiment               | f1     | precision   | recall   | entrainement.n_estimators   | entrainement.max_depth   | models\model.pkl                 |
+|--------------------------|--------|-------------|----------|-----------------------------|--------------------------|----------------------------------|
+| workspace                | 0.8593 | 0.876       | 0.8433   | 600                         | 20                       | 9b1e31991f303a820a9ae40f6bb7d5e6 |
+| master                   | 0.8636 | 0.8769      | 0.8507   | 300                         | 12                       | 5bfb2ca0ed87fb93fd167f9ed4c19e93 |
+| ├── 0c78869 [matte-rill] | 0.8593 | 0.876       | 0.8433   | 600                         | 20                       | 9b1e31991f303a820a9ae40f6bb7d5e6 |
+| ├── 08aff3d [hammy-hate] | 0.8626 | 0.8828      | 0.8433   | 300                         | 16                       | 0c4d86ed6f51cbba8518e70ac302fbb8 |
+| └── c93537d [jural-sike] | 0.8594 | 0.9016      | 0.8209   | 300                         | 8                        | 6efb73ca3d5f5fa53631be9baeb22a90 |
+

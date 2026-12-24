@@ -1,0 +1,15 @@
+﻿PS> kubectl delete -f k8s/
+deployment.apps "fraude-api" deleted from default namespace
+service "fraude-api" deleted from default namespace
+PS> kind delete cluster --name tp-mlops
+Deleting cluster "tp-mlops" ...
+Deleted nodes: ["tp-mlops-control-plane"]
+PS> docker rmi fraude-api:2.0 fraude-api:2.1
+Untagged: fraude-api:2.0
+Deleted: sha256:fbbb1927f7c52c5432e05a75dd40107d2c7854fe48767af3f3db39f323fd16aa
+Untagged: fraude-api:2.1
+Deleted: sha256:d9026cabb8a108d5d5d1d6d4e26167fd7eda3259de09ac872d5b32e67e67023b
+PS> Remove-Item fraude-api-1.0.tar
+PS> docker images fraude-api
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   84c7a201e66a        691MB          157MB        

@@ -1,0 +1,134 @@
+09:53:48.562 | INFO    | Flow run 'thistle-goldfish' - Beginning flow run 'thistle-goldfish' for flow 'reentrainement-fraude'
+09:53:48.574 | INFO    | Flow run 'thistle-goldfish' - View at http://127.0.0.1:4200/runs/flow-run/1eb7ec72-d1fd-44c5-b14c-421b6b629511
+09:54:01.276 | INFO    | Task run 'rejouer_pipeline-f5e' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+Updating lock file 'dvc.lock'
+
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.2013, 'precision': 1.0, 'recall': 0.1119}
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+        git add dvc.lock
+
+To enable auto staging, run:
+
+        dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+09:54:01.280 | INFO    | Task run 'rejouer_pipeline-f5e' - Finished in state Completed()
+09:54:01.290 | INFO    | Task run 'lire_metriques-a67' - Finished in state Completed()
+09:54:01.300 | ERROR   | Task run 'valider-1a5' - Task run failed with exception: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\HP\Downloads\tp-mlops\flow_mlops.py", line 17, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+09:54:01.306 | ERROR   | Task run 'valider-1a5' - Finished in state Failed('Task run encountered an exception ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+09:54:01.802 | ERROR   | Flow run 'thistle-goldfish' - Encountered exception during execution: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\HP\Downloads\tp-mlops\flow_mlops.py", line 27, in reentrainement
+    valider(mets)
+    ~~~~~~~^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+        task=self,
+    ...<2 lines>...
+        return_type=return_type,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ~~~~~~~~~~~~~^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\HP\Downloads\tp-mlops\flow_mlops.py", line 17, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+09:54:01.845 | INFO    | Flow run 'thistle-goldfish' - Finished in state Failed('Flow run encountered an exception: ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\flow_mlops.py", line 30, in <module>
+    reentrainement()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\flows.py", line 1887, in __call__
+    return run_flow(
+        flow=self,
+    ...<2 lines>...
+        return_type=return_type,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2268, in run_flow
+    ret_val = run_flow_sync(**kwargs)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2113, in run_flow_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ~~~~~~~~~~~~~^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 788, in result
+    raise self._raised
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\HP\Downloads\tp-mlops\flow_mlops.py", line 27, in reentrainement
+    valider(mets)
+    ~~~~~~~^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+        task=self,
+    ...<2 lines>...
+        return_type=return_type,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ~~~~~~~~~~~~~^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\HP\Downloads\tp-mlops\flow_mlops.py", line 17, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse

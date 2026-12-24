@@ -1,0 +1,6 @@
+1 processus :
+PS> python tests/charge.py http://127.0.0.1:8010/v1/predict 400 20
+400 requetes, 20 clients : 23 req/s, mediane 884.8 ms, p95 1053.8 ms
+2 processus :
+PS> python tests/charge.py http://127.0.0.1:8010/v1/predict 400 20
+400 requetes, 20 clients : 53 req/s, mediane 379.8 ms, p95 541.4 ms

@@ -1,0 +1,61 @@
+INFO:     Loading environment from '.env'
+INFO:     Started server process [27564]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:8443 (Press CTRL+C to quit)
+2026-12-04 11:40:35,340 INFO prediction id=0ec8af93 version=1.0.0 proba=0.8899 duree_ms=86.5
+2026-12-04 11:41:06,253 INFO prediction id=ddd8a3e1 version=1.0.0 proba=0.8899 duree_ms=23.6
+2026-12-04 11:46:12,524 INFO prediction id=47081074 version=1.0.0 proba=0.8899 duree_ms=34.2
+2026-12-04 11:46:12,567 INFO prediction id=8ff88e2a version=1.0.0 proba=0.8899 duree_ms=31.5
+2026-12-04 11:46:12,605 INFO prediction id=acad5139 version=1.0.0 proba=0.8899 duree_ms=31.1
+2026-12-04 11:46:12,634 INFO prediction id=acc60f59 version=1.0.0 proba=0.8899 duree_ms=21.1
+2026-12-04 11:46:12,666 INFO prediction id=aa21f949 version=1.0.0 proba=0.8899 duree_ms=24.0
+2026-12-04 11:46:12,695 INFO prediction id=8011942a version=1.0.0 proba=0.8899 duree_ms=23.0
+2026-12-04 11:46:12,724 INFO prediction id=f233c281 version=1.0.0 proba=0.8899 duree_ms=21.8
+2026-12-04 11:46:12,756 INFO prediction id=5c196e48 version=1.0.0 proba=0.8899 duree_ms=23.4
+2026-12-04 11:46:12,788 INFO prediction id=d169cd6f version=1.0.0 proba=0.8899 duree_ms=23.5
+2026-12-04 11:46:12,819 INFO prediction id=36830043 version=1.0.0 proba=0.8899 duree_ms=23.5
+2026-12-04 11:46:12,851 INFO prediction id=2164528b version=1.0.0 proba=0.8899 duree_ms=24.1
+2026-12-04 11:46:12,882 INFO prediction id=23f4d38c version=1.0.0 proba=0.8899 duree_ms=24.1
+2026-12-04 11:46:12,909 INFO prediction id=ce08c098 version=1.0.0 proba=0.8899 duree_ms=21.5
+2026-12-04 11:46:12,938 INFO prediction id=b2ee92d3 version=1.0.0 proba=0.8899 duree_ms=21.5
+2026-12-04 11:46:12,970 INFO prediction id=3b64187f version=1.0.0 proba=0.8899 duree_ms=23.7
+2026-12-04 11:46:13,002 INFO prediction id=b47777f1 version=1.0.0 proba=0.8899 duree_ms=23.4
+2026-12-04 11:46:13,033 INFO prediction id=a183e28d version=1.0.0 proba=0.8899 duree_ms=23.5
+2026-12-04 11:46:13,070 INFO prediction id=b046cb23 version=1.0.0 proba=0.8899 duree_ms=30.6
+2026-12-04 11:46:13,105 INFO prediction id=5922cae3 version=1.0.0 proba=0.8899 duree_ms=26.9
+2026-12-04 11:46:13,141 INFO prediction id=2e19d9cb version=1.0.0 proba=0.8899 duree_ms=26.8
+2026-12-04 11:46:13,178 INFO prediction id=817211b3 version=1.0.0 proba=0.8899 duree_ms=29.2
+2026-12-04 11:46:13,206 INFO prediction id=c821ccf7 version=1.0.0 proba=0.8899 duree_ms=21.3
+2026-12-04 11:46:13,235 INFO prediction id=ba3269fc version=1.0.0 proba=0.8899 duree_ms=21.2
+2026-12-04 11:46:13,266 INFO prediction id=b1a7c3e8 version=1.0.0 proba=0.8899 duree_ms=23.1
+2026-12-04 11:46:13,294 INFO prediction id=59a237c3 version=1.0.0 proba=0.8899 duree_ms=22.1
+2026-12-04 11:46:13,320 INFO prediction id=d1fe6de3 version=1.0.0 proba=0.8899 duree_ms=20.6
+2026-12-04 11:46:13,353 INFO prediction id=374bee34 version=1.0.0 proba=0.8899 duree_ms=26.0
+2026-12-04 11:46:13,382 INFO prediction id=f3389045 version=1.0.0 proba=0.8899 duree_ms=21.6
+2026-12-04 11:46:13,410 INFO prediction id=3ba1e02c version=1.0.0 proba=0.8899 duree_ms=21.9
+2026-12-04 11:46:13,437 INFO prediction id=1fdb0ebd version=1.0.0 proba=0.8899 duree_ms=20.4
+2026-12-04 11:46:13,467 INFO prediction id=f364ba92 version=1.0.0 proba=0.8899 duree_ms=21.0
+2026-12-04 11:46:13,495 INFO prediction id=fbe9b413 version=1.0.0 proba=0.8899 duree_ms=23.1
+2026-12-04 11:46:13,521 INFO prediction id=b4731e67 version=1.0.0 proba=0.8899 duree_ms=20.3
+2026-12-04 11:46:13,550 INFO prediction id=56a51660 version=1.0.0 proba=0.8899 duree_ms=21.9
+2026-12-04 11:46:13,582 INFO prediction id=eae3dd94 version=1.0.0 proba=0.8899 duree_ms=26.4
+2026-12-04 11:46:13,618 INFO prediction id=1a423011 version=1.0.0 proba=0.8899 duree_ms=28.4
+2026-12-04 11:46:13,653 INFO prediction id=2c4e92a1 version=1.0.0 proba=0.8899 duree_ms=28.6
+2026-12-04 11:46:13,697 INFO prediction id=5ed16de8 version=1.0.0 proba=0.8899 duree_ms=35.7
+2026-12-04 11:46:13,736 INFO prediction id=72542f2a version=1.0.0 proba=0.8899 duree_ms=33.4
+2026-12-04 11:46:13,772 INFO prediction id=a5f29ded version=1.0.0 proba=0.8899 duree_ms=27.6
+2026-12-04 11:46:13,800 INFO prediction id=b930825f version=1.0.0 proba=0.8899 duree_ms=20.9
+2026-12-04 11:46:13,831 INFO prediction id=bd5d1c51 version=1.0.0 proba=0.8899 duree_ms=24.9
+2026-12-04 11:46:13,865 INFO prediction id=672656cc version=1.0.0 proba=0.8899 duree_ms=26.2
+2026-12-04 11:46:13,891 INFO prediction id=d4787351 version=1.0.0 proba=0.8899 duree_ms=20.7
+2026-12-04 11:46:13,920 INFO prediction id=ed22ded9 version=1.0.0 proba=0.8899 duree_ms=20.5
+2026-12-04 11:46:13,948 INFO prediction id=9bf24fcc version=1.0.0 proba=0.8899 duree_ms=22.3
+2026-12-04 11:46:13,976 INFO prediction id=7c482a0e version=1.0.0 proba=0.8899 duree_ms=21.5
+2026-12-04 11:46:14,006 INFO prediction id=ef613435 version=1.0.0 proba=0.8899 duree_ms=22.6
+2026-12-04 11:46:14,037 INFO prediction id=a18e5fa3 version=1.0.0 proba=0.8899 duree_ms=21.7
+2026-12-04 11:46:14,065 INFO prediction id=72ed4c9d version=1.0.0 proba=0.8899 duree_ms=21.0
+2026-12-04 11:46:14,096 INFO prediction id=67fc00b8 version=1.0.0 proba=0.8899 duree_ms=25.1
+2026-12-04 11:46:14,122 INFO prediction id=7f7be1eb version=1.0.0 proba=0.8899 duree_ms=20.5
+2026-12-04 11:46:14,155 INFO prediction id=9b210351 version=1.0.0 proba=0.8899 duree_ms=23.9
+2026-12-04 11:46:14,186 INFO prediction id=9243bfc2 version=1.0.0 proba=0.8899 duree_ms=22.3

@@ -1,0 +1,1812 @@
+18:39:07.325 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+15:40:54.980 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+17:24:25.060 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+17:30:22.657 | ERROR   | prefect.server.utilities.worker_channel - Worker channel heartbeat persistence failed: work_pool=pool-tp worker_name=ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: database is locked
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 686, in _receive_loop
+    pool_updated = await _persist_worker_channel_heartbeat(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 813, in _persist_worker_channel_heartbeat
+    await models.workers.record_worker_heartbeat(
+    ...<5 lines>...
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\models\workers.py", line 1052, in record_worker_heartbeat
+    await worker_heartbeat(
+    ...<4 lines>...
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\models\workers.py", line 1035, in worker_heartbeat
+    result = await session.execute(insert_stmt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py", line 1322, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1428, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1650, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1855, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1995, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2372, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+[SQL: INSERT INTO worker (work_pool_id, name, last_heartbeat_time, heartbeat_interval_seconds, status, id, created, updated) VALUES (:work_pool_id, :name, :last_heartbeat_time, :heartbeat_interval_seconds, :status, :id, :created, :updated) ON CONFLICT (work_pool_id, name) DO UPDATE SET last_heartbeat_time = :param_1, heartbeat_interval_seconds = :param_2, status = :param_3]
+[parameters: {'work_pool_id': '7c281683-6847-4ea1-ab21-6dc56e120752', 'name': 'ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5', 'last_heartbeat_time': '2026-11-01 17:30:22.631059', 'heartbeat_interval_seconds': 30, 'status': 'ONLINE', 'id': 'b8c0922a-1dda-40c2-a1c1-c7ceb8cf4308', 'created': '2026-11-01 17:30:22.633254', 'updated': '2026-11-01 17:30:22.633288', 'param_1': '2026-11-01 17:30:22.631059', 'param_2': 30, 'param_3': 'ONLINE'}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+19:09:31.537 | ERROR   | prefect.server.utilities.worker_channel - Worker channel heartbeat persistence failed: work_pool=pool-tp worker_name=ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: database is locked
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 686, in _receive_loop
+    pool_updated = await _persist_worker_channel_heartbeat(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 813, in _persist_worker_channel_heartbeat
+    await models.workers.record_worker_heartbeat(
+    ...<5 lines>...
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\models\workers.py", line 1052, in record_worker_heartbeat
+    await worker_heartbeat(
+    ...<4 lines>...
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\models\workers.py", line 1035, in worker_heartbeat
+    result = await session.execute(insert_stmt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py", line 1322, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1428, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1650, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1855, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1995, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2372, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+[SQL: INSERT INTO worker (work_pool_id, name, last_heartbeat_time, heartbeat_interval_seconds, status, id, created, updated) VALUES (:work_pool_id, :name, :last_heartbeat_time, :heartbeat_interval_seconds, :status, :id, :created, :updated) ON CONFLICT (work_pool_id, name) DO UPDATE SET last_heartbeat_time = :param_1, heartbeat_interval_seconds = :param_2, status = :param_3]
+[parameters: {'work_pool_id': '7c281683-6847-4ea1-ab21-6dc56e120752', 'name': 'ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5', 'last_heartbeat_time': '2026-11-01 19:09:31.524663', 'heartbeat_interval_seconds': 30, 'status': 'ONLINE', 'id': '19cb0ec9-9ce8-45ac-b483-8a8904086f91', 'created': '2026-11-01 19:09:31.526865', 'updated': '2026-11-01 19:09:31.526891', 'param_1': '2026-11-01 19:09:31.524663', 'param_2': 30, 'param_3': 'ONLINE'}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+19:09:47.743 | ERROR   | prefect.server.api.workers - Worker channel setup failed due to a transient server error: work_pool=pool-tp
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\api\workers.py", line 1164, in worker_channel_connect
+    await connection.run(ready, consumer_kwargs)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 189, in run
+    await self._run(ready, consumer_kwargs)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 237, in _run
+    raise exception
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 663, in _receive_loop
+    message = await self.websocket.receive_json()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\websockets.py", line 140, in receive_json
+    raise WebSocketDisconnected('WebSocket is not connected. Need to call "accept" first.')
+starlette.websockets.WebSocketDisconnected: WebSocket is not connected. Need to call "accept" first.
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\api\workers.py", line 1164, in worker_channel_connect
+    await connection.run(ready, consumer_kwargs)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 189, in run
+    await self._run(ready, consumer_kwargs)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 237, in _run
+    raise exception
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 663, in _receive_loop
+    message = await self.websocket.receive_json()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\websockets.py", line 140, in receive_json
+    raise WebSocketDisconnected('WebSocket is not connected. Need to call "accept" first.')
+starlette.websockets.WebSocketDisconnected: WebSocket is not connected. Need to call "accept" first.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\uvicorn\protocols\websockets\websockets_sansio_impl.py", line 409, in run_asgi
+    result = await self.app(self.scope, self.receive, self.send)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\fastapi\applications.py", line 1216, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\middleware\errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\api\server.py", line 285, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\middleware\cors.py", line 79, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\routing.py", line 676, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\fastapi\routing.py", line 2786, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\routing.py", line 457, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\fastapi\applications.py", line 1216, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\middleware\errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\middleware\base.py", line 103, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\middleware\gzip.py", line 62, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\routing.py", line 676, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\fastapi\routing.py", line 2786, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\fastapi\routing.py", line 1817, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\fastapi\routing.py", line 2869, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\fastapi\routing.py", line 1845, in _handle_selected
+    await route.handle(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\routing.py", line 356, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\fastapi\routing.py", line 191, in app
+    await wrap_app_handling_exceptions(app, session)(scope, receive, send)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\fastapi\routing.py", line 188, in app
+    await func(session)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\fastapi\routing.py", line 829, in app
+    await dependant.call(**solved_result.values)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\api\workers.py", line 1202, in worker_channel_connect
+    await worker_channel_utils.close_worker_channel(
+        websocket, WorkerChannelCloseReason.TRANSIENT_SERVER_ERROR
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 728, in close_worker_channel
+    await websocket.close(code=policy.websocket_code, reason=close_reason.value)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\websockets.py", line 187, in close
+    await self.send({"type": "websocket.close", "code": code, "reason": reason or ""})
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\websockets.py", line 104, in send
+    raise WebSocketDisconnected('Cannot call "send" once a close message has been sent.')
+starlette.websockets.WebSocketDisconnected: Cannot call "send" once a close message has been sent.
+19:09:48.472 | ERROR   | asyncio - Task exception was never retrieved
+future: <Task finished name='Task-123781' coro=<WorkerChannelConnection._send_loop() done, defined at C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py:413> exception=WebSocketDisconnect()>
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\websockets.py", line 92, in send
+    await self._send(message)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\_exception_handler.py", line 39, in sender
+    await send(message)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\_exception_handler.py", line 39, in sender
+    await send(message)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\uvicorn\protocols\websockets\websockets_sansio_impl.py", line 436, in send
+    raise ClientDisconnected()
+uvicorn.protocols.utils.ClientDisconnected
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 414, in _send_loop
+    await self._send_frame(ready)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 453, in _send_frame
+    await self.websocket.send_json(frame.model_dump(mode="json"))
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\websockets.py", line 182, in send_json
+    await self.send({"type": "websocket.send", "text": text})
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\websockets.py", line 95, in send
+    raise WebSocketDisconnect(code=1006)
+starlette.websockets.WebSocketDisconnect
+02:52:13.813 | ERROR   | prefect.server.utilities.worker_channel - Worker channel heartbeat persistence failed: work_pool=pool-tp worker_name=ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: database is locked
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 686, in _receive_loop
+    pool_updated = await _persist_worker_channel_heartbeat(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 813, in _persist_worker_channel_heartbeat
+    await models.workers.record_worker_heartbeat(
+    ...<5 lines>...
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\models\workers.py", line 1052, in record_worker_heartbeat
+    await worker_heartbeat(
+    ...<4 lines>...
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\models\workers.py", line 1035, in worker_heartbeat
+    result = await session.execute(insert_stmt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py", line 1322, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1428, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1650, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1855, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1995, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2372, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+[SQL: INSERT INTO worker (work_pool_id, name, last_heartbeat_time, heartbeat_interval_seconds, status, id, created, updated) VALUES (:work_pool_id, :name, :last_heartbeat_time, :heartbeat_interval_seconds, :status, :id, :created, :updated) ON CONFLICT (work_pool_id, name) DO UPDATE SET last_heartbeat_time = :param_1, heartbeat_interval_seconds = :param_2, status = :param_3]
+[parameters: {'work_pool_id': '7c281683-6847-4ea1-ab21-6dc56e120752', 'name': 'ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5', 'last_heartbeat_time': '2026-11-03 02:52:13.641948', 'heartbeat_interval_seconds': 30, 'status': 'ONLINE', 'id': 'e5bde37b-19c8-4a15-9de9-6f6faff8227f', 'created': '2026-11-03 02:52:13.648160', 'updated': '2026-11-03 02:52:13.648337', 'param_1': '2026-11-03 02:52:13.641948', 'param_2': 30, 'param_3': 'ONLINE'}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+02:52:14.550 | ERROR   | docket.dependencies - ↩ [  5164ms] monitor_worker_health(){monitor_worker_health}
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: database is locked
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\docket\worker.py", line 1134, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+        *execution.args, **final_kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\services\foreman.py", line 60, in monitor_worker_health
+    await _mark_work_pools_as_not_ready(db=db)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\services\foreman.py", line 136, in _mark_work_pools_as_not_ready
+    await models.workers.update_work_pool(
+    ...<4 lines>...
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\models\workers.py", line 378, in update_work_pool
+    result = await session.execute(update_stmt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py", line 1676, in orm_execute_statement
+    return super().orm_execute_statement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        session,
+        ^^^^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1428, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1650, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1855, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1995, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2372, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+[SQL: UPDATE work_pool SET status=:status, last_transitioned_status_at=:last_transitioned_status_at, last_status_event_id=:last_status_event_id, updated=strftime('%Y-%m-%d %H:%M:%f000', 'now') WHERE work_pool.id = :id_1]
+[parameters: {'status': 'NOT_READY', 'last_transitioned_status_at': '2026-11-03 02:52:14.328219', 'last_status_event_id': '01a19f52-5078-75e1-b26a-e7df683f2eb1', 'id_1': '7c281683-6847-4ea1-ab21-6dc56e120752'}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+02:52:15.988 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+02:52:16.382 | ERROR   | prefect.server - Encountered error during state validation
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: database is locked
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\orchestration\rules.py", line 274, in validate_proposed_state
+    await self._validate_proposed_state()
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\orchestration\rules.py", line 329, in _validate_proposed_state
+    await self.session.flush()
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 787, in flush
+    await greenlet_spawn(self.sync_session.flush, objects=objects)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 203, in greenlet_spawn
+    result = context.switch(value)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4353, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4488, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4449, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 462, in execute
+    n.execute_aggregate(self, set_)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 758, in execute_aggregate
+    persistence.save_obj(
+    ~~~~~~~~~~~~~~~~~~~~^
+        mapper, [self.state] + [r.state for r in our_recs], uow
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 94, in save_obj
+    _emit_insert_statements(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        insert,
+        ^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1234, in _emit_insert_statements
+    result = connection.execute(
+        statement,
+        params,
+        execution_options=execution_options,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1428, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1650, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1855, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1995, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2372, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+[SQL: INSERT INTO flow_run_state (flow_run_id, type, timestamp, name, message, state_details, data, result_artifact_id, id, created, updated) VALUES (:flow_run_id, :type, :timestamp, :name, :message, :state_details, :data, :result_artifact_id, :id, :created, :updated)]
+[parameters: {'flow_run_id': '01a18c46-0aa4-7ecf-9122-78136b460735', 'type': 'SCHEDULED', 'timestamp': '2026-11-03 02:52:16.000972', 'name': 'Late', 'message': None, 'state_details': '{"flow_run_id": "01a18c46-0aa4-7ecf-9122-78136b460735", "task_run_id": null, "child_flow_run_id": null, "scheduled_time": "2026-11-02T06:00:00Z", "ca ... (190 characters truncated) ... esh_cache": null, "retriable": null, "transition_id": null, "task_parameters_id": null, "traceparent": null, "deployment_concurrency_lease_id": null}', 'data': None, 'result_artifact_id': None, 'id': '01a19f52-5700-760e-bf5e-6085379c387e', 'created': '2026-11-03 02:52:16.360997', 'updated': '2026-11-03 02:52:16.361055'}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+02:52:17.471 | ERROR   | prefect.server - Encountered error during state validation
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: database is locked
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\orchestration\rules.py", line 274, in validate_proposed_state
+    await self._validate_proposed_state()
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\orchestration\rules.py", line 329, in _validate_proposed_state
+    await self.session.flush()
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 787, in flush
+    await greenlet_spawn(self.sync_session.flush, objects=objects)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 203, in greenlet_spawn
+    result = context.switch(value)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4353, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4488, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4449, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 462, in execute
+    n.execute_aggregate(self, set_)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 758, in execute_aggregate
+    persistence.save_obj(
+    ~~~~~~~~~~~~~~~~~~~~^
+        mapper, [self.state] + [r.state for r in our_recs], uow
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 94, in save_obj
+    _emit_insert_statements(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        insert,
+        ^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1234, in _emit_insert_statements
+    result = connection.execute(
+        statement,
+        params,
+        execution_options=execution_options,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1428, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1650, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1855, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1995, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2372, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+[SQL: INSERT INTO flow_run_state (flow_run_id, type, timestamp, name, message, state_details, data, result_artifact_id, id, created, updated) VALUES (:flow_run_id, :type, :timestamp, :name, :message, :state_details, :data, :result_artifact_id, :id, :created, :updated)]
+[parameters: {'flow_run_id': '01a18c46-0aa4-7ecf-9122-78136b460735', 'type': 'SCHEDULED', 'timestamp': '2026-11-03 02:52:17.271849', 'name': 'Late', 'message': None, 'state_details': '{"flow_run_id": "01a18c46-0aa4-7ecf-9122-78136b460735", "task_run_id": null, "child_flow_run_id": null, "scheduled_time": "2026-11-02T06:00:00Z", "ca ... (190 characters truncated) ... esh_cache": null, "retriable": null, "transition_id": null, "task_parameters_id": null, "traceparent": null, "deployment_concurrency_lease_id": null}', 'data': None, 'result_artifact_id': None, 'id': '01a19f52-5bf7-745a-a1ba-ff463995466f', 'created': '2026-11-03 02:52:17.467368', 'updated': '2026-11-03 02:52:17.467445'}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+10:53:52.576 | ERROR   | prefect.server.utilities.worker_channel - Worker channel heartbeat persistence failed: work_pool=pool-tp worker_name=ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: database is locked
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 686, in _receive_loop
+    pool_updated = await _persist_worker_channel_heartbeat(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 813, in _persist_worker_channel_heartbeat
+    await models.workers.record_worker_heartbeat(
+    ...<5 lines>...
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\models\workers.py", line 1052, in record_worker_heartbeat
+    await worker_heartbeat(
+    ...<4 lines>...
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\models\workers.py", line 1035, in worker_heartbeat
+    result = await session.execute(insert_stmt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py", line 1322, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1428, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1650, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1855, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1995, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2372, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+[SQL: INSERT INTO worker (work_pool_id, name, last_heartbeat_time, heartbeat_interval_seconds, status, id, created, updated) VALUES (:work_pool_id, :name, :last_heartbeat_time, :heartbeat_interval_seconds, :status, :id, :created, :updated) ON CONFLICT (work_pool_id, name) DO UPDATE SET last_heartbeat_time = :param_1, heartbeat_interval_seconds = :param_2, status = :param_3]
+[parameters: {'work_pool_id': '7c281683-6847-4ea1-ab21-6dc56e120752', 'name': 'ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5', 'last_heartbeat_time': '2026-11-03 10:53:52.421253', 'heartbeat_interval_seconds': 30, 'status': 'ONLINE', 'id': '937b687e-d2ef-42c2-a3f0-f07d668bf79b', 'created': '2026-11-03 10:53:52.423742', 'updated': '2026-11-03 10:53:52.423790', 'param_1': '2026-11-03 10:53:52.421253', 'param_2': 30, 'param_3': 'ONLINE'}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+10:53:53.620 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+11:34:22.841 | ERROR   | docket.dependencies - ↩ [  1084ms] monitor_worker_health(){monitor_worker_health}
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: database is locked
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\docket\worker.py", line 1134, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+        *execution.args, **final_kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\services\foreman.py", line 60, in monitor_worker_health
+    await _mark_work_pools_as_not_ready(db=db)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\services\foreman.py", line 136, in _mark_work_pools_as_not_ready
+    await models.workers.update_work_pool(
+    ...<4 lines>...
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\models\workers.py", line 378, in update_work_pool
+    result = await session.execute(update_stmt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py", line 1676, in orm_execute_statement
+    return super().orm_execute_statement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        session,
+        ^^^^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1428, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1650, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1855, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1995, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2372, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+[SQL: UPDATE work_pool SET status=:status, last_transitioned_status_at=:last_transitioned_status_at, last_status_event_id=:last_status_event_id, updated=strftime('%Y-%m-%d %H:%M:%f000', 'now') WHERE work_pool.id = :id_1]
+[parameters: {'status': 'NOT_READY', 'last_transitioned_status_at': '2026-11-04 11:34:22.553070', 'last_status_event_id': '01a1a656-b456-7371-8b06-2e9483165e92', 'id_1': '7c281683-6847-4ea1-ab21-6dc56e120752'}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+11:34:23.230 | ERROR   | prefect.server.utilities.worker_channel - Worker channel heartbeat persistence failed: work_pool=pool-tp worker_name=ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: database is locked
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 686, in _receive_loop
+    pool_updated = await _persist_worker_channel_heartbeat(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 813, in _persist_worker_channel_heartbeat
+    await models.workers.record_worker_heartbeat(
+    ...<5 lines>...
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\models\workers.py", line 1052, in record_worker_heartbeat
+    await worker_heartbeat(
+    ...<4 lines>...
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\models\workers.py", line 1035, in worker_heartbeat
+    result = await session.execute(insert_stmt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py", line 1322, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1428, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1650, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1855, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1995, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2372, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+[SQL: INSERT INTO worker (work_pool_id, name, last_heartbeat_time, heartbeat_interval_seconds, status, id, created, updated) VALUES (:work_pool_id, :name, :last_heartbeat_time, :heartbeat_interval_seconds, :status, :id, :created, :updated) ON CONFLICT (work_pool_id, name) DO UPDATE SET last_heartbeat_time = :param_1, heartbeat_interval_seconds = :param_2, status = :param_3]
+[parameters: {'work_pool_id': '7c281683-6847-4ea1-ab21-6dc56e120752', 'name': 'ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5', 'last_heartbeat_time': '2026-11-04 11:34:23.177209', 'heartbeat_interval_seconds': 30, 'status': 'ONLINE', 'id': '1229ff01-736a-481c-8fcd-b02893c683f4', 'created': '2026-11-04 11:34:23.181770', 'updated': '2026-11-04 11:34:23.181847', 'param_1': '2026-11-04 11:34:23.177209', 'param_2': 30, 'param_3': 'ONLINE'}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+11:34:25.248 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+11:34:52.815 | ERROR   | asyncio - Task exception was never retrieved
+future: <Task finished name='Task-171139' coro=<WorkerChannelConnection._receive_loop() done, defined at C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py:660> exception=WebSocketDisconnected('WebSocket is not connected. Need to call "accept" first.')>
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 663, in _receive_loop
+    message = await self.websocket.receive_json()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\starlette\websockets.py", line 140, in receive_json
+    raise WebSocketDisconnected('WebSocket is not connected. Need to call "accept" first.')
+starlette.websockets.WebSocketDisconnected: WebSocket is not connected. Need to call "accept" first.
+13:54:24.604 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+13:59:13.495 | ERROR   | prefect.server.utilities.worker_channel - Worker channel heartbeat persistence failed: work_pool=pool-tp worker_name=ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: database is locked
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 686, in _receive_loop
+    pool_updated = await _persist_worker_channel_heartbeat(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\utilities\worker_channel.py", line 813, in _persist_worker_channel_heartbeat
+    await models.workers.record_worker_heartbeat(
+    ...<5 lines>...
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\models\workers.py", line 1052, in record_worker_heartbeat
+    await worker_heartbeat(
+    ...<4 lines>...
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\prefect\server\models\workers.py", line 1035, in worker_heartbeat
+    result = await session.execute(insert_stmt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 449, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py", line 1322, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1428, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1650, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1855, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1995, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2372, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1976, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 213, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 373, in _handle_exception
+    raise error
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py", line 195, in execute
+    self.await_(_cursor.execute(operation, parameters))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\aiosqlite\core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+[SQL: INSERT INTO worker (work_pool_id, name, last_heartbeat_time, heartbeat_interval_seconds, status, id, created, updated) VALUES (:work_pool_id, :name, :last_heartbeat_time, :heartbeat_interval_seconds, :status, :id, :created, :updated) ON CONFLICT (work_pool_id, name) DO UPDATE SET last_heartbeat_time = :param_1, heartbeat_interval_seconds = :param_2, status = :param_3]
+[parameters: {'work_pool_id': '7c281683-6847-4ea1-ab21-6dc56e120752', 'name': 'ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5', 'last_heartbeat_time': '2026-11-04 13:59:13.476876', 'heartbeat_interval_seconds': 30, 'status': 'ONLINE', 'id': '73b7c2b9-07e4-418c-80ed-2eb550a2fe0b', 'created': '2026-11-04 13:59:13.478608', 'updated': '2026-11-04 13:59:13.478625', 'param_1': '2026-11-04 13:59:13.476876', 'param_2': 30, 'param_3': 'ONLINE'}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+14:04:24.670 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+14:14:24.879 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+14:24:25.028 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+14:34:25.122 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+14:44:25.202 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+14:54:25.473 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+15:04:25.733 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+15:14:25.714 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+15:24:29.435 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+15:34:25.923 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+15:44:25.864 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+15:54:26.125 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+16:04:26.443 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed
+16:14:26.530 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: [Errno 11001] getaddrinfo failed

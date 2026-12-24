@@ -1,0 +1,6 @@
+python src/train_complet.py 200 8
+F1 = 0.8549
+python src/train_complet.py 300 12
+F1 = 0.8636
+python src/train_complet.py 500 16
+F1 = 0.8669

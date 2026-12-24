@@ -1,0 +1,25 @@
+﻿PS> docker run -d --name fraude -p 8000:8000 fraude-api:1.0
+2376617b563a113ed1e9efde3eaa713adab439976fbbc680c51b719c88bbac97
+PS> docker ps --filter name=fraude
+CONTAINER ID   IMAGE            COMMAND                  CREATED          STATUS         PORTS                                         NAMES
+2376617b563a   fraude-api:1.0   "uvicorn api.main:ap…"   16 seconds ago   Up 4 seconds   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   fraude
+PS> Invoke-RestMethod http://localhost:8000/health
+
+statut version hote        
+------ ------- ----        
+ok     1.0     2376617b563a
+
+
+
+PS> Invoke-RestMethod -Method Post -Uri http://localhost:8000/predict -ContentType application/json -Body '{"montant": 1800, "anciennete": 30, "freq_24h": 4, "nuit": 1}'
+
+fraude probabilite version hote        
+------ ----------- ------- ----        
+  True      0.8899 1.0     2376617b563a
+
+
+
+PS> requete incomplete (sans nuit) -> code HTTP
+422
+PS> GET /docs
+200

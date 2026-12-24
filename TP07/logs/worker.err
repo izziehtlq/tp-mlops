@@ -1,0 +1,84 @@
+09:56:11.569 | INFO    | prefect.flow_runs.worker - Worker 'ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5' submitting flow run '19a9fed2-81d5-44f5-942f-9b0d42adfb14'
+09:56:12.299 | INFO    | prefect.flow_runs.worker - Flow run 'speedy-terrier' submitted to infrastructure
+09:56:16.161 | INFO    | Flow run 'speedy-terrier' - Running 1 deployment pull step(s)
+09:56:16.171 | INFO    | Flow run 'speedy-terrier' - Executing deployment step: set_working_directory
+09:56:16.794 | INFO    | Flow run 'speedy-terrier' - Deployment step 'set_working_directory' completed successfully
+09:56:17.043 | INFO    | Flow run 'speedy-terrier' - All deployment steps completed successfully
+09:56:21.533 | INFO    | Flow run 'speedy-terrier' - Beginning flow run 'speedy-terrier' for flow 'reentrainement-fraude'
+09:56:21.545 | INFO    | Flow run 'speedy-terrier' - View at http://127.0.0.1:4200/runs/flow-run/19a9fed2-81d5-44f5-942f-9b0d42adfb14
+09:56:24.586 | INFO    | Task run 'rejouer_pipeline-d4b' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+
+09:56:24.590 | INFO    | Task run 'rejouer_pipeline-d4b' - Finished in state Completed()
+09:56:24.598 | INFO    | Task run 'lire_metriques-5f0' - Finished in state Completed()
+09:56:24.607 | INFO    | Task run 'valider-254' - F1 0.8636 >= 0.82 : modele accepte
+09:56:24.611 | INFO    | Task run 'valider-254' - Finished in state Completed()
+09:56:24.617 | INFO    | Task run 'notifier-0de' - NOTIFICATION equipe : nouveau modele F1=0.8636
+09:56:24.620 | INFO    | Task run 'notifier-0de' - Finished in state Completed()
+09:56:24.916 | INFO    | Flow run 'speedy-terrier' - Finished in state Completed()
+09:58:54.791 | INFO    | prefect.flow_runs.worker - Worker 'ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5' submitting flow run '01df7a60-654f-4b50-b2a2-055300483430'
+09:58:55.434 | INFO    | prefect.flow_runs.worker - Flow run 'celadon-wapiti' submitted to infrastructure
+09:58:59.259 | INFO    | Flow run 'celadon-wapiti' - Running 1 deployment pull step(s)
+09:58:59.271 | INFO    | Flow run 'celadon-wapiti' - Executing deployment step: set_working_directory
+09:58:59.881 | INFO    | Flow run 'celadon-wapiti' - Deployment step 'set_working_directory' completed successfully
+09:59:00.123 | INFO    | Flow run 'celadon-wapiti' - All deployment steps completed successfully
+09:59:04.634 | INFO    | Flow run 'celadon-wapiti' - Beginning flow run 'celadon-wapiti' for flow 'reentrainement-fraude'
+09:59:04.646 | INFO    | Flow run 'celadon-wapiti' - View at http://127.0.0.1:4200/runs/flow-run/01df7a60-654f-4b50-b2a2-055300483430
+09:59:07.585 | INFO    | Task run 'rejouer_pipeline-08f' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+
+09:59:07.589 | INFO    | Task run 'rejouer_pipeline-08f' - Finished in state Completed()
+09:59:07.598 | INFO    | Task run 'lire_metriques-ff8' - Finished in state Completed()
+09:59:07.607 | INFO    | Task run 'valider-808' - F1 0.8636 >= 0.82 : modele accepte
+09:59:07.611 | INFO    | Task run 'valider-808' - Finished in state Completed()
+09:59:07.618 | INFO    | Task run 'notifier-6e5' - NOTIFICATION equipe : nouveau modele F1=0.8636
+09:59:07.621 | INFO    | Task run 'notifier-6e5' - Finished in state Completed()
+09:59:08.024 | INFO    | Flow run 'celadon-wapiti' - Finished in state Completed()
+10:01:31.041 | INFO    | prefect.flow_runs.worker - Worker 'ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5' submitting flow run '7fce0874-8dd9-4de1-b9cf-e63682c241aa'
+10:01:31.750 | INFO    | prefect.flow_runs.worker - Flow run 'jade-koel' submitted to infrastructure
+10:01:36.156 | INFO    | Flow run 'jade-koel' - Running 1 deployment pull step(s)
+10:01:36.168 | INFO    | Flow run 'jade-koel' - Executing deployment step: set_working_directory
+10:01:36.795 | INFO    | Flow run 'jade-koel' - Deployment step 'set_working_directory' completed successfully
+10:01:37.049 | INFO    | Flow run 'jade-koel' - All deployment steps completed successfully
+10:01:41.804 | INFO    | Flow run 'jade-koel' - Beginning flow run 'jade-koel' for flow 'reentrainement-fraude'
+10:01:41.817 | INFO    | Flow run 'jade-koel' - View at http://127.0.0.1:4200/runs/flow-run/7fce0874-8dd9-4de1-b9cf-e63682c241aa
+10:01:45.196 | INFO    | Task run 'rejouer_pipeline-6d9' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+
+10:01:45.201 | INFO    | Task run 'rejouer_pipeline-6d9' - Finished in state Completed()
+10:01:45.209 | INFO    | Task run 'lire_metriques-9a5' - Finished in state Completed()
+10:01:45.217 | INFO    | Task run 'valider-5c4' - F1 0.8636 >= 0.82 : modele accepte
+10:01:45.221 | INFO    | Task run 'valider-5c4' - Finished in state Completed()
+10:01:45.227 | INFO    | Task run 'notifier-c6b' - NOTIFICATION equipe : nouveau modele F1=0.8636
+10:01:45.231 | INFO    | Task run 'notifier-c6b' - Finished in state Completed()
+10:01:46.226 | INFO    | Flow run 'jade-koel' - Finished in state Completed()
+02:52:16.790 | INFO    | prefect.flow_runs.worker - Worker 'ProcessWorker 33e3f32a-9da0-4200-99a7-3c41ae5f74a5' submitting flow run '01a18c46-0aa4-7ecf-9122-78136b460735'
+02:52:19.143 | INFO    | prefect.flow_runs.worker - Flow run 'puzzling-albatross' submitted to infrastructure
+02:52:32.121 | INFO    | Flow run 'puzzling-albatross' - Running 1 deployment pull step(s)
+02:52:32.142 | INFO    | Flow run 'puzzling-albatross' - Executing deployment step: set_working_directory
+02:52:32.892 | INFO    | Flow run 'puzzling-albatross' - Deployment step 'set_working_directory' completed successfully
+02:52:33.172 | INFO    | Flow run 'puzzling-albatross' - All deployment steps completed successfully
+02:52:39.062 | INFO    | Flow run 'puzzling-albatross' - Beginning flow run 'puzzling-albatross' for flow 'reentrainement-fraude'
+02:52:39.082 | INFO    | Flow run 'puzzling-albatross' - View at http://127.0.0.1:4200/runs/flow-run/01a18c46-0aa4-7ecf-9122-78136b460735
+02:52:44.724 | INFO    | Task run 'rejouer_pipeline-99d' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+
+02:52:44.731 | INFO    | Task run 'rejouer_pipeline-99d' - Finished in state Completed()
+02:52:44.751 | INFO    | Task run 'lire_metriques-8e2' - Finished in state Completed()
+02:52:44.764 | INFO    | Task run 'valider-767' - F1 0.8636 >= 0.82 : modele accepte
+02:52:44.769 | INFO    | Task run 'valider-767' - Finished in state Completed()
+02:52:44.779 | INFO    | Task run 'notifier-506' - NOTIFICATION equipe : nouveau modele F1=0.8636
+02:52:44.785 | INFO    | Task run 'notifier-506' - Finished in state Completed()
+02:52:46.438 | INFO    | Flow run 'puzzling-albatross' - Finished in state Completed()

@@ -1,0 +1,14 @@
+### Etape 9 - site Django (http://localhost:8001), API en service
+Benali                : Fraude probable : probabilite 0,8899 - modele 1.0.0, reference dc73d206
+montant -5 (serveur)  : Assurez-vous que cette valeur est supérieure ou égale à 0.01.
+250, 84, 1, jour      : Transaction normale : probabilite 0,0 - modele 1.0.0, reference 871f1655
+12000, 2, 15, nuit    : Fraude probable : probabilite 1,0 - modele 1.0.0, reference 44388492
+--- journal de l'API (terminal 1)
+2026-12-24 21:37:01,665 INFO prediction id=dc73d206 version=1.0.0 proba=0.8899 duree_ms=69.5
+2026-12-24 21:37:03,895 INFO prediction id=871f1655 version=1.0.0 proba=0.0000 duree_ms=71.4
+2026-12-24 21:37:06,114 INFO prediction id=44388492 version=1.0.0 proba=1.0000 duree_ms=90.4
+--- historique (base du site Django)
+
+24/12/2026 21:37 12000.0 2 15 nuit 1.0 fraude 44388492
+24/12/2026 21:37 250.0 84 1 jour 0.0 normale 871f1655
+24/12/2026 21:37 1800.0 30 4 nuit 0.8899 fraude dc73d206

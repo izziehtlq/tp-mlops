@@ -1,0 +1,238 @@
+﻿.venv\Scripts\mlflow.exe : 
+At line:4 char:1
++ .venv\Scripts\mlflow.exe models serve -m 'models:/fraude-flaml@produc ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]
+Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00, 23.44it/s]
+Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 36.54it/s]
+Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 54.43it/s]
+Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 57.18it/s]
+Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 70.95it/s]
+Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 83.10it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 93.07it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 92.83it/s]
+2026/10/30 09:15:42 INFO mlflow.models.flavor_backend_registry: Selected backend for flavor 'python_function'
+
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]
+Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00, 68.90it/s]
+Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 52.91it/s]
+Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 76.89it/s]
+Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 79.33it/s]
+Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 92.52it/s]
+Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 104.48it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 111.56it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 111.00it/s]
+2026/10/30 09:15:42 INFO mlflow.pyfunc.backend: === Running command 'uvicorn --host 127.0.0.1 --port 8101 --workers 1 
+mlflow.pyfunc.scoring_server.app:app'
+INFO:     Started server process [23364]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55618 - "GET /ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55622 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55623 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55624 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55625 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55626 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55627 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55628 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55629 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55630 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55631 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55632 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55633 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55634 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55635 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55636 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55637 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55638 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55639 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55640 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55641 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55642 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55643 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55644 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55645 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55646 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55648 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55649 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55650 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55651 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55652 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55653 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55654 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55655 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55656 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55657 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55658 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55659 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55660 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55661 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55662 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55663 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55664 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55665 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55666 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55667 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55668 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55669 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55670 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55671 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55672 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55674 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55675 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55676 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55677 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55678 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55679 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55680 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55681 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55682 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55683 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55684 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55685 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55686 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55687 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55688 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55689 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55690 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55691 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55692 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55693 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55694 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55695 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55696 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55697 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55698 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55699 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55700 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55701 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55702 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55703 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55704 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55705 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55706 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55707 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55708 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55709 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55710 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55711 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55712 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55713 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55714 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55716 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55717 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55718 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55719 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55720 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55721 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55722 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55723 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55724 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55726 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55727 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55728 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55729 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55730 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55731 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55732 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55733 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55734 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55735 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55736 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55737 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55738 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55739 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55740 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55741 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55742 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55743 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55744 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55745 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55746 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55747 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55748 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55749 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55750 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55751 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55752 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55753 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55754 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55755 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55756 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55757 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55758 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55759 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55760 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55761 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55762 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55763 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55764 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55765 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55766 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55767 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55768 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55769 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55770 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55771 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55772 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55773 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55774 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55775 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55776 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59473 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59474 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59475 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59476 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59477 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59478 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59479 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59480 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59481 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59482 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59483 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59484 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59485 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59486 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59487 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59488 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59489 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59490 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59491 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59492 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59493 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59495 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59496 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59497 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59498 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59499 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59500 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59501 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59502 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59503 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59504 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59505 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59506 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59507 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59508 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59509 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59511 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59512 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59513 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59514 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59515 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59516 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59517 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59518 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59519 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59520 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59521 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59522 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59523 - "POST /invocations HTTP/1.1" 200 OK

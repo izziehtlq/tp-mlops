@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "TP7 MLOps - Modele + Prefect",
+    "description": "Appels des API du TP 7 : le modele FLAML servi par MLflow (port 8101) et l'API Prefect (port 4200). Memes appels que les noeuds http request de Node-RED.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "modele_url", "value": "http://127.0.0.1:8101" },
+    { "key": "prefect_url", "value": "http://127.0.0.1:4200/api" },
+    { "key": "deployment_id", "value": "2f52285d-9954-46ef-8212-17ea469ed97c" },
+    { "key": "flow_run_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Modele - ping",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Le modele repond (200)', () => pm.response.to.have.status(200));"
+      ] } }],
+      "request": { "method": "GET", "url": "{{modele_url}}/ping" }
+    },
+    {
+      "name": "2. Modele - transaction suspecte (8500 MAD la nuit)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Statut 200', () => pm.response.to.have.status(200));",
+        "pm.test('Fraude predite (1)', () => pm.expect(pm.response.json().predictions[0]).to.eql(1));"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"dataframe_records\": [\n    {\"montant\": 8500.0, \"anciennete\": 3, \"freq_24h\": 9, \"nuit\": 1}\n  ]\n}" },
+        "url": "{{modele_url}}/invocations"
+      }
+    },
+    {
+      "name": "3. Modele - transaction normale (45 MAD le jour)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Statut 200', () => pm.response.to.have.status(200));",
+        "pm.test('Transaction normale (0)', () => pm.expect(pm.response.json().predictions[0]).to.eql(0));"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"dataframe_records\": [\n    {\"montant\": 45.0, \"anciennete\": 60, \"freq_24h\": 1, \"nuit\": 0}\n  ]\n}" },
+        "url": "{{modele_url}}/invocations"
+      }
+    },
+    {
+      "name": "4. Prefect - sante du serveur",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Prefect est en marche', () => pm.expect(pm.response.json()).to.eql(true));"
+      ] } }],
+      "request": { "method": "GET", "url": "{{prefect_url}}/health" }
+    },
+    {
+      "name": "5. Prefect - lancer le reentrainement",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Execution creee (201)', () => pm.response.to.have.status(201));",
+        "const run = pm.response.json();",
+        "pm.collectionVariables.set('flow_run_id', run.id);",
+        "console.log('Execution ' + run.name + ' creee, etat : ' + run.state.name);"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{}" },
+        "url": "{{prefect_url}}/deployments/{{deployment_id}}/create_flow_run"
+      }
+    },
+    {
+      "name": "6. Prefect - etat de l'execution lancee",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "const run = pm.response.json();",
+        "pm.test('Etat : ' + run.state.name, () => pm.expect(run.state.name).to.be.a('string'));"
+      ] } }],
+      "request": { "method": "GET", "url": "{{prefect_url}}/flow_runs/{{flow_run_id}}" }
+    },
+    {
+      "name": "7. Prefect - dernieres executions",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"limit\": 5,\n  \"sort\": \"START_TIME_DESC\",\n  \"flow_runs\": {\"state\": {\"type\": {\"not_any_\": [\"SCHEDULED\"]}}}\n}" },
+        "url": "{{prefect_url}}/flow_runs/filter"
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+### Etape 5 - pipeline dvc.yaml
+stages:
+  preparer:
+    cmd: python src/preparer.py
+    deps:
+      - src/preparer.py
+      - data/transactions.csv
+    params:
+      - preparation
+    outs:
+      - data/prepare
+  entrainer:
+    cmd: python src/entrainer.py
+    deps:
+      - src/entrainer.py
+      - data/prepare/train.csv
+    params:
+      - entrainement
+    outs:
+      - models/model.pkl
+  evaluer:
+    cmd: python src/evaluer.py
+    deps:
+      - src/evaluer.py
+      - data/prepare/test.csv
+      - models/model.pkl
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    plots:
+      - reports/confusion.png:
+          cache: false
+$ dvc repro --force   (premiere execution : tout tourne)
+Verifying data sources in stage: 'data\transactions.csv.dvc'
+Running stage 'preparer':
+> python src/preparer.py
+preparation : 3750 lignes train / 1250 lignes test
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.8636, 'precision': 0.8769, 'recall': 0.8507}
+	git add 'data\transactions.csv.dvc'
+To enable auto staging, run:
+	dvc config core.autostage true
+$ dvc dag
+    +---------------------------+  
+    | data\transactions.csv.dvc |  
+    +---------------------------+  
+                  *                
+                  *                
+                  *                
+            +----------+           
+            | preparer |           
+            +----------+           
+           ***         ***         
+          *               *        
+        **                 ***     
++-----------+                 *    
+| entrainer |              ***     
++-----------+             *        
+           ***         ***         
+              *       *            
+               **   **             
+             +---------+           
+             | evaluer |           
+             +---------+           

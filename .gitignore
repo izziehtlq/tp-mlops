@@ -1,0 +1,12 @@
+/*.pdf
+.env
+*.pem
+*.key
+node_modules/
+__pycache__/
+*.pyc
+db.sqlite3
+*.pkl
+mlflow.db
+mlartifacts/
+.claude/

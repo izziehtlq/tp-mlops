@@ -1,0 +1,20 @@
+﻿PS> docker rmi fraude-api:1.1 fraude-api:mauvais
+Untagged: fraude-api:1.1
+Deleted: sha256:04d360ff80c0eecb32668d8e02eaa2151982abae4650aeeb4e4322ec4bb7abba
+Untagged: fraude-api:mauvais
+Deleted: sha256:5d728a16a870adf1e3943c16e9c3ba1c767f56ffb1ac47745733f13a443242a3
+===== Etape 10
+PS> docker images fraude-api:1.0
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   84c7a201e66a        691MB          157MB        
+PS> docker save -o fraude-api-1.0.tar fraude-api:1.0
+PS> (Get-Item fraude-api-1.0.tar).Length / 1MB
+150
+PS> docker rmi fraude-api:1.0
+Untagged: fraude-api:1.0
+Deleted: sha256:84c7a201e66a4fdfa47bf5afcbfc21d53c9b2f40cd522bed504797a3f22676d9
+PS> docker load -i fraude-api-1.0.tar
+Loaded image: fraude-api:1.0
+PS> docker images fraude-api:1.0
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   84c7a201e66a        691MB          157MB        

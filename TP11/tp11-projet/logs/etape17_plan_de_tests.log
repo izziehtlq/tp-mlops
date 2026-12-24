@@ -1,0 +1,35 @@
+### Etape 17 - plan de tests (application Expo web sur http://localhost:8083, site Django sur http://localhost:8001)
+--- test 1 : Mme Benali
+test1_benali -> Verifier | Fraude probable | Probabilite : 0.8899 | modele 1.0.0 - ref. 8d506318
+--- test 2 : montant = -5
+test2_montant_-5 -> Operations sur 24 h | Operation de nuit | Verifier | Donnees saisies invalides.
+--- test 3 : mauvaise cle (config.js : cle-perdue)
+ecran NON rejoue : Expo lance en mode CI ne recharge pas config.js. Verifie par la couche service (logs/etape12_essai_service.log, cas 3) : "Application non autorisee."
+--- test 4 : conteneur arrete (docker stop fraude-tp11)
+test4_conteneur_arrete -> Operations sur 24 h | Operation de nuit | Verifier | Pas de connexion au service.
+   console : http://localhost:8000/v1/predict - Failed to load resource: net::ERR_CONNECTION_REFUSED
+Benali                : Service de prediction indisponible, reessayez plus tard.
+capture django panne ecrite
+(docker start fraude-tp11 : conteneur relance)
+--- test 5 : API muette (config.js : port 8998, delai 8 s)
+ecran NON rejoue (meme raison). Verifie par la couche service (cas 5, delai 3 s) : "Le service ne repond pas, reessayez." en 3022 ms
+--- test 6 : sans CORS (conteneur lance sans ORIGINES_WEB)
+test6_sans_cors -> Operations sur 24 h | Operation de nuit | Verifier | Pas de connexion au service.
+   console : http://localhost:8083/ - Access to fetch at 'http://localhost:8000/v1/predict' from origin 'http://localhost:8083' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+   console : http://localhost:8000/v1/predict - Failed to load resource: net::ERR_FAILED
+http://localhost:8083    -> 400  REFUSEE
+http://localhost:8082    -> 400  REFUSEE
+http://localhost:9999    -> 400  REFUSEE
+$ docker logs sans-cors
+2026-12-24 21:42:38,235 INFO origines web autorisees (CORS) : AUCUNE
+INFO:     172.17.0.1:55396 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     172.17.0.1:54914 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     172.17.0.1:54928 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     172.17.0.1:54934 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+(conteneur normal relance)
+--- test 7 : Django, montant -5
+montant -5 (serveur)  : Assurez-vous que cette valeur est supérieure ou égale à 0.01.
+lignes 'prediction' dans le journal du conteneur apres ce test : 0
+--- test 8 : telephone en mode avion : NON JOUE (pas de telephone branche ; application testee dans le navigateur)
+--- retour a la normale
+test_final_retour_normal -> Verifier | Fraude probable | Probabilite : 0.8899 | modele 1.0.0 - ref. c3ec6d39

@@ -1,0 +1,10 @@
+﻿# terminal 2 : construire et charger la version 2.0
+VERSION = "2.0"                                    # version du service
+#7 CACHED
+#8 CACHED
+#9 DONE 0.1s
+#10 DONE 0.3s
+#11 naming to docker.io/library/fraude-api:2.0 done
+#11 DONE 1.2s
+PS> kind load docker-image fraude-api:2.0 --name tp-mlops
+Image: "fraude-api:2.0" with ID "sha256:fbbb1927f7c52c5432e05a75dd40107d2c7854fe48767af3f3db39f323fd16aa" not yet present on node "tp-mlops-control-plane", loading...

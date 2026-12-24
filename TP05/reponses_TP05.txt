@@ -1,0 +1,148 @@
+TP 5 - Explorer les plateformes AutoML et low-code
+MLOps - Deploiement d'applications intelligentes
+Etudiant : LIQ Hatim
+Reponses aux questions du compte rendu
+==============================================================================
+
+Resultats obtenus sur mon poste
+-------------------------------
+- Reference (src/reference.py, regression logistique) : F1 = 0,7407.
+- FLAML (src/automl.py, journalise dans MLflow) : 10 s -> LightGBM, F1 0,8514 ;
+  60 s -> XGBoost, F1 0,8359 ; 120 s -> XGBoost, F1 0,8550. Historique : reports/flaml.log.
+  L'enonce annonce 0,8636 : la recherche est limitee par le temps, donc le resultat
+  depend de la vitesse de la machine.
+- Orange (workflows/fraude-tp5.ows, 3 750 / 1 250 lignes, 142 fraudes dans le test) :
+  par defaut : logistique 0,779 ; kNN 0,478 ; arbre 0,739 ; foret (10 arbres) 0,801 ;
+  Gradient Boosting 0,837.
+  apres amelioration : kNN normalise 0,785 ; foret 100 arbres 0,829 ; GB 0,837.
+  Matrice du Gradient Boosting : 1 093 / 15 / 29 / 113 (comme dans l'enonce).
+  Ces valeurs ont ete rejouees sans interface avec le Python d'Orange
+  (src/rejouer_orange.py, reports/tp5_orange_rejoue.log).
+- KNIME : workflow exporte dans knime/. Les valeurs des Scorers n'ont pas ete relevees
+  dans un fichier, je ne les recopie donc pas ici (voir reports/comparatif.md).
+- Tableau comparatif : reports/comparatif.md.
+
+
+1. Dans Orange, le kNN obtient 0,904 d'exactitude (CA) mais 0,478 de F1. Expliquez cet
+   ecart, puis pourquoi la normalisation le fait passer a 0,780.
+
+Le jeu est desequilibre : 11,4 % de fraudes seulement. Un modele qui repondrait
+toujours "normal" aurait deja 88,6 % d'exactitude. L'exactitude du kNN (0,904) est donc
+a peine meilleure que ce modele naif : elle est portee par les transactions normales.
+Le F1, lui, ne regarde que la classe fraude (precision et rappel) : 0,478 montre que le
+kNN rate beaucoup de fraudes.
+Pourquoi il les rate : le kNN mesure des distances entre les lignes. Sans
+normalisation, le montant (des centaines ou milliers de MAD) ecrase les autres
+variables : nuit vaut 0 ou 1, freq_24h quelques unites. Deux transactions sont
+"voisines" uniquement si leurs montants sont proches, et l'information nuit /
+frequence / anciennete est ignoree. En normalisant, toutes les variables sont a la meme
+echelle et comptent toutes dans la distance : le F1 monte a 0,785 sur mon poste
+(0,780 dans l'enonce).
+
+
+2. Sans "Replicable training", le F1 de la foret aleatoire change d'une execution a
+   l'autre. Pourquoi est-ce un probleme en MLOps ? Citez le reglage equivalent dans
+   KNIME et dans scikit-learn / FLAML.
+
+La foret tire au hasard les lignes et les variables de chaque arbre. Sans graine fixe,
+chaque execution donne un modele different. En MLOps c'est un probleme car :
+- on ne peut pas reproduire un resultat (audit, verification par un collegue) ;
+- on ne peut pas comparer deux essais : un ecart de 0,005 vient-il du reglage ou du
+  hasard ?
+- un controle automatique (seuil de F1) peut passer une fois et echouer la suivante ;
+- le modele reentraine n'est pas celui qui a ete valide.
+Reglages equivalents : dans KNIME, la case "Use static random seed" des noeuds
+(Partitioning, Random Forest Learner) ; dans scikit-learn, random_state=42 ; dans
+FLAML, seed=... dans automl.fit (et un budget fixe en nombre d'essais plutot qu'en
+temps si on veut un resultat identique).
+
+
+3. Matrice du Gradient Boosting (Orange) : 29 fraudes manquees, 15 fausses alertes.
+   Laquelle de ces erreurs coute le plus cher a une banque ? Quel reglage permettrait
+   de deplacer l'equilibre ?
+
+La fraude manquee coute le plus cher : la banque perd le montant de la transaction
+(et la confiance du client). Une fausse alerte coute un appel ou un SMS de
+verification et un client derange quelques minutes. Dans le defi du TP 2 j'avais
+chiffre : 1 000 MAD par fraude manquee contre 50 MAD par fausse alerte.
+Le reglage est le seuil de decision. Par defaut le modele dit "fraude" si la
+probabilite depasse 0,5. En baissant le seuil (0,3 par exemple) on attrape plus de
+fraudes (rappel en hausse) au prix de plus de fausses alertes (precision en baisse).
+On choisit le seuil qui minimise le cout total. On peut aussi ponderer les classes
+(class_weight) a l'entrainement. Attention a ne pas trop baisser : trop de fausses
+alertes fatiguent les clients et les analystes.
+
+
+4. Pourquoi KNIME exige-t-il le noeud Number to String ? Quel est le geste equivalent
+   dans Orange, et que se passe-t-il si on l'oublie ?
+
+Dans le CSV la colonne fraude contient 0 et 1 : KNIME la lit comme un nombre entier.
+Or les noeuds de classification (Learner, Scorer) demandent une cible nominale (du
+texte). Number to String transforme 0 / 1 en "0" / "1" pour que KNIME comprenne qu'il
+s'agit de deux classes.
+Dans Orange, le geste equivalent est de declarer la colonne fraude comme
+"categorical" avec le role "target" (dans le widget File ou Select Columns).
+Si on l'oublie : KNIME refuse de configurer le Learner (pas de colonne cible
+possible) ou traite le probleme comme une regression ; Orange considere la cible comme
+numerique, lance une regression et Test and Score affiche MSE / R2 au lieu de F1,
+et les modeles de classification signalent une erreur.
+
+
+5. Comparez le composant AutoML de KNIME et FLAML : qu'est-ce qui est automatise,
+   qu'est-ce qui reste a votre charge, et quelle trace de la recherche chacun
+   laisse-t-il ?
+
+Automatise par les deux : le choix de l'algorithme et le reglage de ses
+hyperparametres, avec validation interne, puis l'entrainement du meilleur modele.
+Le composant KNIME gere en plus une partie de la preparation (valeurs manquantes,
+encodage, normalisation) et affiche une vue comparant les modeles essayes. FLAML se
+pilote par un budget de temps et une metrique.
+Reste a ma charge dans les deux cas : comprendre et nettoyer les donnees, definir la
+cible et son type, faire le partage train / test et garder un test jamais vu, choisir
+la metrique (F1 et non l'exactitude), fixer la graine, verifier qu'il n'y a pas de
+fuite, puis tout ce qui vient apres : explication, deploiement, surveillance.
+Trace : FLAML ecrit un journal texte (reports/flaml.log : une ligne JSON par essai
+avec l'algorithme, la configuration, la perte et le temps) et mon script journalise
+les parametres et le F1 dans MLflow ; c'est lisible, versionnable et comparable.
+KNIME garde la trace dans le workflow lui-meme (vue interactive du composant, tables
+de sortie) : visible en ouvrant KNIME, mais difficile a comparer d'une execution a
+l'autre ou a relire dans Git.
+
+
+6. Comment versionneriez-vous fraude-tp5.ows, tp5-fraude.knwf et fraude-gb.pkcls
+   (TP 4 et 4 bis) ? Que manque-t-il a Orange et a KNIME Analytics Platform pour servir
+   le modele en production ?
+
+- fraude-tp5.ows : petit fichier XML (description du workflow) -> dans Git, avec un
+  commit par modification importante.
+- tp5-fraude.knwf : archive zip. Exportee sans les donnees elle est petite (46 Ko) et
+  peut aller dans Git ; exportee avec les donnees elle est lourde (plusieurs Mo) ->
+  DVC, ou Git LFS.
+- fraude-gb.pkcls : modele binaire (pickle) -> DVC (ou artefact MLflow / registre de
+  modeles), jamais directement dans Git : on commite seulement le pointeur .dvc.
+Le jeu de donnees reste versionne par DVC, et on note dans le message de commit quelle
+version des donnees a servi.
+Ce qui manque pour la production : un service de prediction (API REST) et son
+conteneur, un registre de modeles avec versions et alias, l'execution automatique sans
+interface graphique (planification, pipeline CI), des tests, le suivi (journaux,
+latence, derive). Le .pkcls ne se charge qu'avec la meme version d'Orange. Pour KNIME
+il faut le produit serveur payant (KNIME Business Hub) pour deployer ; l'Analytics
+Platform seule est un outil de bureau.
+
+
+7. Le reglage manuel (0,8669) et FLAML (0,8636) battent Orange et KNIME sur ce jeu.
+   Cela remet-il en cause l'interet du low-code ? Pour quel public et quel usage le
+   recommanderiez-vous ?
+
+Non. L'ecart est faible (0,837 pour Orange contre 0,8669, soit 3 points de F1), obtenu
+sur un petit jeu et avec les reglages par defaut ; sur mon poste FLAML n'a d'ailleurs
+fait que 0,8359 a 0,8550. L'interet du low-code n'est pas le dernier millieme de
+score mais la rapidite et la lisibilite : en quelques minutes, sans code, on voit les
+donnees, on compare cinq modeles et on montre une matrice de confusion a quelqu'un qui
+ne programme pas.
+Je le recommande pour : les analystes metier, les etudiants, les experts du domaine
+(ici la fraude) ; l'exploration d'un nouveau jeu, le prototype, la formation, la
+discussion avec le metier, et pour obtenir vite un score de reference.
+Je ne le recommande pas pour la production : difficile a versionner, a tester, a
+automatiser et a deployer. Dans un projet MLOps, le low-code sert a explorer et a
+convaincre ; le code (scripts + MLflow + DVC) sert a industrialiser.

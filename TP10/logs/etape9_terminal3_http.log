@@ -1,0 +1,3 @@
+﻿PS> python appel.py POST http://localhost:9001/v1/predict --cle admin
+200 OK
+{"fraude":true,"probabilite":0.8899}

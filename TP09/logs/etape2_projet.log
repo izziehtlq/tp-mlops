@@ -1,0 +1,4 @@
+﻿PS> .venv\Scripts\python.exe -c "import sklearn; print(sklearn.__version__)"
+1.9.1
+PS> New-Item -ItemType Directory -Force fraude-api\api, fraude-api\models | Out-Null
+PS> Copy-Item models\model.pkl fraude-api\models

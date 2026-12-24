@@ -1,0 +1,42 @@
+﻿PS> kubectl apply -f k8s/
+deployment.apps/fraude-api created
+service/fraude-api created
+PS> kubectl get pods -w  (releve toutes les 2 s jusqu'a 2/2 prets)
+  0s  fraude-api-7b597b698c-rps46   0/1   ContainerCreating   0     0s
+  0s  fraude-api-7b597b698c-zqw49   0/1   ContainerCreating   0     0s
+  2s  fraude-api-7b597b698c-rps46   0/1   Running   0     3s
+  2s  fraude-api-7b597b698c-zqw49   0/1   Running   0     3s
+  4s  fraude-api-7b597b698c-rps46   0/1   Running   0     5s
+  4s  fraude-api-7b597b698c-zqw49   0/1   Running   0     5s
+  6s  fraude-api-7b597b698c-rps46   0/1   Running   0     7s
+  6s  fraude-api-7b597b698c-zqw49   0/1   Running   0     7s
+  8s  fraude-api-7b597b698c-rps46   0/1   Running   0     10s
+  8s  fraude-api-7b597b698c-zqw49   0/1   Running   0     10s
+ 10s  fraude-api-7b597b698c-rps46   1/1   Running   0     12s
+ 10s  fraude-api-7b597b698c-zqw49   1/1   Running   0     12s
+PS> kubectl get deployments,services,pods
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/fraude-api   2/2     2            2           12s
+
+NAME                 TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE
+service/fraude-api   ClusterIP   10.96.136.4   <none>        80/TCP    12s
+service/kubernetes   ClusterIP   10.96.0.1     <none>        443/TCP   110s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/fraude-api-7b597b698c-rps46   1/1     Running   0          12s
+pod/fraude-api-7b597b698c-zqw49   1/1     Running   0          12s
+PS> kubectl describe pod fraude-api-7b597b698c-rps46  (fin : Events)
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  13s                default-scheduler  Successfully assigned default/fraude-api-7b597b698c-rps46 to tp-mlops-control-plane
+  Normal   Pulled     12s                kubelet            spec.containers{api}: Container image "fraude-api:1.0" already present on machine and can be accessed by the pod
+  Normal   Created    12s                kubelet            spec.containers{api}: Container created
+  Normal   Started    12s                kubelet            spec.containers{api}: Container started
+  Warning  Unhealthy  11s (x2 over 12s)  kubelet            spec.containers{api}: Readiness probe failed: Get "http://10.244.0.5:8000/health": dial tcp 10.244.0.5:8000: connect: connection refused
+PS> kubectl logs fraude-api-7b597b698c-rps46
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     10.244.0.1:39968 - "GET /health HTTP/1.1" 200 OK

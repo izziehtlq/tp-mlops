@@ -1,0 +1,106 @@
+TP 4 - Versionner les donnees avec DVC
+MLOps - Deploiement d'applications intelligentes
+Etudiant : LIQ Hatim
+Reponses aux questions du compte rendu
+==============================================================================
+
+Resultats obtenus sur mon poste (DVC 3.67.1, stockage distant local C:\dvcstore)
+---------------------------------------------------------------------------------
+- Gros fichier : gros.csv = 33 Mo. Le dossier .git passe de 8 Mo a 21 Mo apres le
+  commit, et reste a 21 Mo apres suppression du fichier et retour arriere
+  (logs/etape1_gros_fichier.log).
+- Pointeur data/transactions.csv.dvc (102 octets) : v1 md5 cf9f6f86c141e7df32c61715c493483f,
+  taille 85 902 ; v2 md5 21e203794a21e494f757ce4d886c6265, taille 86 374.
+- Retour arriere v1 <-> v2 : la premiere ligne passe de 493.42 a 641.45 (montants x 1,3)
+  puis revient a 493.42 avec git checkout + dvc checkout.
+- Pipeline dvc.yaml en 3 etapes (preparer, entrainer, evaluer) : premier dvc repro,
+  les 3 etapes tournent, F1 = 0,8636 ; second dvc repro, tout est saute (cache).
+- max_depth 12 -> 6 : seules entrainer et evaluer sont rejouees, F1 = 0,8306
+  (precision 0,9035, rappel 0,7687).
+- dvc exp : profondeur 8 -> 0,8594 ; profondeur 16 -> 0,8626 ; 600 arbres / profondeur 20
+  -> 0,8593. Aucun commit Git cree par les experimentations.
+- Clone + dvc pull : 5 fichiers recuperes, md5 identique (cf9f6f86...) des deux cotes.
+- Tags Git : v1, v2, v3.
+Remarque : sur mon poste la premiere ligne du jeu est "493.42,4,3,0,0" et le md5 n'est
+pas celui de l'enonce (le jeu a ete genere localement au TP 1) ; le raisonnement est le
+meme. A la fin du TP j'ai remis le jeu v1 comme version courante pour que les TP
+suivants gardent les memes valeurs de reference.
+
+
+1. Pourquoi la taille du depot .git ne redescend-elle pas apres suppression du gros
+   fichier ?
+
+Git garde tout l'historique. Quand on commite un fichier, son contenu est stocke comme
+objet dans .git/objects. Supprimer le fichier (ou meme annuler le commit avec reset)
+enleve seulement la reference : l'objet reste dans le depot, pour pouvoir revenir en
+arriere. Mesure : .git est passe de 8 Mo a 21 Mo avec gros.csv (33 Mo, compresse) et
+est reste a 21 Mo apres suppression.
+Pour vraiment recuperer la place il faudrait reecrire l'historique et lancer un
+nettoyage (git gc --prune), ce qui est penible et dangereux sur un depot partage. Et
+chaque clone telecharge tout cet historique. C'est pour cela qu'on ne met pas les
+donnees dans Git.
+
+
+2. Que contient le fichier .dvc, et ou se trouvent reellement les donnees ?
+
+Le fichier data/transactions.csv.dvc est un petit fichier texte (102 octets) qui
+contient l'empreinte md5 du fichier (cf9f6f86...), sa taille (85 902 octets), l'algorithme
+de hachage et son chemin. C'est un pointeur : c'est lui que Git versionne.
+Les donnees elles-memes sont :
+- dans le dossier de travail (data/transactions.csv), ignore par Git grace au
+  .gitignore ajoute par DVC ;
+- dans le cache local .dvc/cache, rangees par leur md5 ;
+- dans le stockage distant (ici C:\dvcstore, en entreprise un S3 / Azure / GCS),
+  apres dvc push.
+
+
+3. Un collegue lance git checkout v1 mais oublie dvc checkout. Que risque-t-il
+   concretement ?
+
+Git remet le code et le pointeur .dvc de la v1, mais le fichier CSV du dossier de
+travail reste celui de la v2. Le collegue travaille alors avec le code v1 sur les
+donnees v2 sans le savoir : il entraine un modele, obtient un score, et croit avoir
+reproduit la v1. Les resultats ne correspondent a aucune version reelle et ne sont pas
+reproductibles.
+Dans mon essai la difference est visible (493.42 en v1 contre 641.45 en v2 sur la
+premiere ligne), mais sur un vrai jeu elle passerait inapercue. Le seul signal est
+dvc status, qui indique que le fichier ne correspond plus au pointeur. La bonne
+habitude : toujours enchainer git checkout puis dvc checkout (ou installer les hooks
+avec dvc install pour que ce soit automatique).
+
+
+4. Vous modifiez uniquement max_depth. Pourquoi l'etape de preparation n'est-elle pas
+   rejouee ?
+
+Dans dvc.yaml chaque etape declare ses dependances (deps), ses parametres (params) et
+ses sorties (outs). dvc.lock garde l'empreinte de chacun. A chaque dvc repro, DVC
+compare les empreintes actuelles a celles de dvc.lock et ne rejoue que les etapes dont
+une entree a change, plus celles qui en dependent.
+L'etape preparer depend de data/transactions.csv, de src/preparer.py et des parametres
+de decoupage. max_depth n'en fait pas partie : rien n'a change pour elle, DVC la saute
+et reprend ses sorties dans le cache. max_depth est declare dans l'etape entrainer :
+elle est rejouee, son modele change, donc evaluer (qui depend du modele) est rejouee
+aussi. C'est ce que montre logs/ : avec max_depth = 6, seules entrainer et evaluer
+tournent et le F1 passe a 0,8306.
+Interet : on ne refait pas un calcul long et inutile, et on est sur que le jeu de test
+est reste le meme.
+
+
+5. DVC et MLflow se recouvrent-ils ? Precisez ce que chacun apporte et pourquoi on
+   utilise les deux.
+
+Ils se recouvrent un peu (les deux savent suivre des parametres et des metriques et
+comparer des essais : dvc exp show ressemble au tableau des executions MLflow), mais
+leur role principal est different.
+- DVC versionne les donnees et les gros fichiers avec Git (pointeur + stockage
+  distant) et decrit le pipeline (dvc.yaml) pour le rejouer a l'identique, en ne
+  refaisant que le necessaire. Il repond a : "avec quelles donnees et quelles etapes
+  ce resultat a-t-il ete produit, et comment le refaire ?"
+- MLflow garde l'historique des executions (parametres, metriques, artefacts), offre
+  une interface pour les comparer, un registre de modeles avec versions et alias, et
+  sait servir le modele. Il repond a : "quel essai est le meilleur, quel modele est en
+  production, et comment le servir ?"
+On utilise les deux ensemble : DVC garantit la reproductibilite des donnees et du
+pipeline, MLflow gere le suivi et le cycle de vie du modele. Le lien entre les deux se
+fait par les tags : on journalise dans MLflow le commit Git et le md5 DVC des donnees
+(TP 3), ce qui permet de remonter d'un modele en production jusqu'aux donnees exactes.

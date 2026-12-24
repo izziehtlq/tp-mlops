@@ -1,0 +1,36 @@
+﻿python : INFO:     Loading environment from '.env'
+At line:4 char:1
++ python -m uvicorn api.main:app --host 0.0.0.0 --port 8000 --env-file  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO:     Loadi...ent from '.env':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-24 21:34:22,715 INFO origines web autorisees (CORS) : ['http://localhost:8083', 'http://localhost:8082']
+INFO:     Started server process [22768]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51488 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51491 - "GET /health HTTP/1.1" 200 OK
+2026-12-24 21:35:02,177 INFO prediction id=0877dbb1 version=1.0.0 proba=0.8899 duree_ms=259.1
+INFO:     127.0.0.1:63273 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59362 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50574 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50576 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+2026-12-24 21:36:30,321 INFO prediction id=29372764 version=1.0.0 proba=0.8899 duree_ms=61.2
+INFO:     127.0.0.1:50886 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50888 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:50886 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+2026-12-24 21:37:01,665 INFO prediction id=dc73d206 version=1.0.0 proba=0.8899 duree_ms=69.5
+INFO:     127.0.0.1:51114 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-24 21:37:03,895 INFO prediction id=871f1655 version=1.0.0 proba=0.0000 duree_ms=71.4
+INFO:     127.0.0.1:51116 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-24 21:37:06,114 INFO prediction id=44388492 version=1.0.0 proba=1.0000 duree_ms=90.4
+INFO:     127.0.0.1:51119 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-24 21:37:47,634 INFO prediction id=8f3a7ea6 version=1.0.0 proba=0.8899 duree_ms=72.9
+INFO:     127.0.0.1:51467 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56813 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+2026-12-24 21:38:18,147 INFO prediction id=d4fc8d6d version=1.0.0 proba=0.8899 duree_ms=79.0
+INFO:     127.0.0.1:56813 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60745 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60745 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Content

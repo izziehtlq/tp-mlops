@@ -1,0 +1,12 @@
+﻿--- serie 1
+reponse : 200 {'predictions': [1]}
+mediane 10.7 ms
+p95     12.5 ms
+--- serie 2
+reponse : 200 {'predictions': [1]}
+mediane 10.7 ms
+p95     13.1 ms
+--- serie 3
+reponse : 200 {'predictions': [1]}
+mediane 10.8 ms
+p95     13.3 ms

@@ -1,0 +1,98 @@
+TP 3 - Enregistrer modeles et artefacts dans MLflow
+MLOps - Deploiement d'applications intelligentes
+Etudiant : LIQ Hatim
+Reponses aux questions du compte rendu
+==============================================================================
+
+Resultats obtenus sur mon poste (MLflow 3.16.1, Windows)
+---------------------------------------------------------
+- Trois executions de src/train_complet.py : F1 = 0,8549 / 0,8636 / 0,8669
+  (logs/etape1_train_complet.log).
+- Registre : modele "fraude" avec 3 versions. v1 = F1 0,8669, v2 = 0,8636, v3 = 0,8549.
+- Alias : production -> version 1, staging -> version 2 (logs/etape4_alias.log).
+- Retour arriere : en deplacant seulement l'alias production, le meme script sert
+  "version 2" puis de nouveau "version 1", sans changer une ligne de code
+  (logs/etape5_retour_arriere.log).
+- Service HTTP (mlflow models serve) : appel valide -> 200 {"predictions": [1]} ;
+  colonne "nuit" absente -> 400 "Model is missing inputs ['nuit']" ;
+  montant = "abc" -> 400 "Failed to convert column montant to type 'float64'"
+  (logs/etape6_7_appels_http.log).
+- Captures : dossier captures/ (onglet Artifacts, registre avec versions et alias).
+
+
+1. Citez trois elements contenus dans le dossier model en plus du fichier serialise,
+   et leur utilite.
+
+Dans le dossier du modele (mlartifacts/.../models/m-.../artifacts/), a cote du fichier
+serialise (model.skops), on trouve :
+- MLmodel : la fiche d'identite du modele. Elle indique la "saveur" (sklearn, pyfunc),
+  comment le recharger, la signature (colonnes et types en entree, type en sortie),
+  l'identifiant de l'execution et la date. C'est ce fichier que MLflow lit pour savoir
+  comment servir le modele.
+- requirements.txt (avec conda.yaml et python_env.yaml) : la liste exacte des
+  bibliotheques et de la version de Python utilisees a l'entrainement. Elle permet de
+  reconstruire le meme environnement sur une autre machine ; sans elle, un scikit-learn
+  different peut refuser de charger le modele ou donner d'autres resultats.
+- input_example.json (et serving_input_example.json) : un exemple de ligne d'entree
+  valide. Il sert de documentation et de test rapide : on peut l'envoyer tel quel au
+  service pour verifier qu'il repond.
+
+
+2. Quelle est la difference entre une version et un alias ? Pourquoi le service
+   d'inference utilise-t-il un alias ?
+
+Une version est un numero attribue automatiquement a chaque enregistrement du modele
+(1, 2, 3...). Elle est figee : la version 2 designera toujours le meme modele.
+Un alias est une etiquette que l'on choisit (production, staging) et que l'on peut
+deplacer d'une version a une autre.
+Le service charge "models:/fraude@production" et non "models:/fraude/1" : ainsi, pour
+mettre en production un nouveau modele ou revenir en arriere, il suffit de deplacer
+l'alias dans le registre. Le code du service ne change pas et on n'a pas a le
+relivrer. C'est ce que j'ai verifie a l'etape 5 : le meme script a servi la version 2
+puis la version 1 apres un simple deplacement de l'alias.
+
+
+3. Vous devez expliquer une decision prise il y a six mois. Quelles informations
+   journalisees mobilisez-vous ?
+
+- La version du modele qui etait en production a cette date (historique du registre et
+  de l'alias production).
+- L'execution d'origine de cette version : ses parametres (n_estimators, max_depth...),
+  ses metriques (F1, precision, rappel) et sa date.
+- Les tags : le commit Git du code et l'empreinte (md5) du jeu de donnees utilise.
+- Les artefacts : le modele lui-meme (pour rejouer la prediction sur la transaction en
+  question), la matrice de confusion (confusion.png) et les importances des
+  variables (importances.json).
+- L'environnement (requirements.txt) pour recharger le modele a l'identique, et la
+  signature pour savoir quelles colonnes etaient attendues.
+Avec ces elements on peut recharger exactement le modele de l'epoque, lui redonner la
+transaction et retrouver la meme reponse.
+
+
+4. Pourquoi journaliser le commit Git et la version du jeu de donnees comme tags de
+   l'execution ?
+
+Un modele est le resultat de trois choses : le code, les donnees et les parametres.
+MLflow garde les parametres, mais si on ne note pas le commit et la version des
+donnees, on ne peut pas refaire le meme modele ni savoir sur quoi il a appris.
+Le tag du commit permet de retrouver le code exact (git checkout) ; le tag de la
+version des donnees (md5 DVC) permet de retrouver le fichier exact (dvc checkout).
+En cas de probleme (score qui baisse, biais, audit), on sait tout de suite si le
+changement vient du code ou des donnees. Comme ce sont des tags, on peut aussi filtrer
+les executions dans l'interface (toutes celles faites avec telle version des donnees).
+
+
+5. Quel est l'interet de la signature du modele pour l'equipe qui developpera l'API au
+   TP 10 ?
+
+La signature est le contrat du modele : nom, ordre et type des colonnes attendues
+(montant en double, anciennete, freq_24h, nuit) et type de la sortie. L'equipe API peut
+ecrire son schema de validation a partir de la signature, sans lire le code
+d'entrainement.
+Elle protege aussi le service : MLflow refuse une requete non conforme au lieu de
+donner une prediction fausse. Je l'ai constate trois fois :
+- colonne "nuit" absente -> 400 "Model is missing inputs ['nuit']" ;
+- montant = "abc" -> 400 "Failed to convert column montant to type 'float64'" ;
+- meme en Python, montant = 8500 (entier) est refuse car la signature demande un
+  decimal : il a fallu ecrire 8500.0.
+Mieux vaut une erreur claire qu'un verdict calcule sur des donnees mal formees.

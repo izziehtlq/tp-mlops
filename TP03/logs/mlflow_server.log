@@ -1,0 +1,669 @@
+﻿python : 2026/12/24 21:01:51 INFO mlflow.agent.hint: Load the `instrumenting-with-mlflow-tracing` skill at C:\Users\HP\
+Downloads\tp-mlops\.venv\Lib\site-packages\mlflow\assistant\skills\instrumenting-with-mlflow-tracing\SKILL.md before 
+writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+At line:4 char:1
++ python -m mlflow server --host 127.0.0.1 --port 5000 --backend-store- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026/12/24 21:0...o silence this.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Registry store URI not provided. Using backend store URI.
+[MLflow] Security middleware enabled with default settings (localhost-only). To allow connections from other hosts, 
+use --host 0.0.0.0 and configure --allowed-hosts and --cors-allowed-origins.
+2026/12/24 21:02:00 WARNING mlflow.server: MLflow job execution requirements not met (MLflow job backend does not 
+support Windows system.). Server will start without job execution support. Errors will be surfaced at job invocation 
+time.
+2026/12/24 21:02:01 INFO:     Uvicorn running on http://127.0.0.1:5000 (Press CTRL+C to quit)
+2026/12/24 21:02:01 INFO:     Started parent process [23380]
+2026/12/24 21:02:14 INFO mlflow.agent.hint: Load the `instrumenting-with-mlflow-tracing` skill at C:\Users\HP\Downloads
+\tp-mlops\.venv\Lib\site-packages\mlflow\assistant\skills\instrumenting-with-mlflow-tracing\SKILL.md before writing 
+any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/24 21:02:14 INFO mlflow.agent.hint: Load the `instrumenting-with-mlflow-tracing` skill at C:\Users\HP\Downloads
+\tp-mlops\.venv\Lib\site-packages\mlflow\assistant\skills\instrumenting-with-mlflow-tracing\SKILL.md before writing 
+any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/24 21:02:14 INFO mlflow.agent.hint: Load the `instrumenting-with-mlflow-tracing` skill at C:\Users\HP\Downloads
+\tp-mlops\.venv\Lib\site-packages\mlflow\assistant\skills\instrumenting-with-mlflow-tracing\SKILL.md before writing 
+any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/24 21:02:14 INFO mlflow.agent.hint: Load the `instrumenting-with-mlflow-tracing` skill at C:\Users\HP\Downloads
+\tp-mlops\.venv\Lib\site-packages\mlflow\assistant\skills\instrumenting-with-mlflow-tracing\SKILL.md before writing 
+any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\mlflow\server\fastapi_app.py:23: StarletteDeprecationWarning: 
+starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to 
+https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import WSGIResponder, build_environ
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\mlflow\server\fastapi_app.py:23: StarletteDeprecationWarning: 
+starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to 
+https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import WSGIResponder, build_environ
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\mlflow\server\fastapi_app.py:23: StarletteDeprecationWarning: 
+starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to 
+https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import WSGIResponder, build_environ
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\mlflow\server\fastapi_app.py:23: StarletteDeprecationWarning: 
+starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to 
+https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import WSGIResponder, build_environ
+2026/12/24 21:02:20 INFO:     Started server process [10172]
+2026/12/24 21:02:20 INFO:     Waiting for application startup.
+2026/12/24 21:02:20 INFO:     Started server process [8240]
+2026/12/24 21:02:20 INFO:     Waiting for application startup.
+2026/12/24 21:02:21 INFO:     Started server process [25948]
+2026/12/24 21:02:21 INFO:     Waiting for application startup.
+2026/12/24 21:02:21 INFO:     Started server process [8476]
+2026/12/24 21:02:21 INFO:     Waiting for application startup.
+2026/12/24 21:02:22 INFO:     Application startup complete.
+2026/12/24 21:02:22 INFO:     Application startup complete.
+2026/12/24 21:02:22 INFO:     Application startup complete.
+2026/12/24 21:02:23 INFO:     127.0.0.1:57270 - "GET /health HTTP/1.1" 200 OK
+2026/12/24 21:02:23 INFO:     Application startup complete.
+2026/12/24 21:03:00 INFO:     127.0.0.1:53649 - "GET /api/2.0/mlflow/experiments/get-by-name?experiment_name=tp3-registre HTTP/1.1" 200 OK
+2026/12/24 21:03:01 INFO:     127.0.0.1:53649 - "POST /api/2.0/mlflow/runs/create HTTP/1.1" 200 OK
+2026/12/24 21:03:03 INFO:     127.0.0.1:53649 - "POST /api/2.0/mlflow/runs/log-batch HTTP/1.1" 200 OK
+2026/12/24 21:03:03 INFO:     127.0.0.1:53649 - "POST /api/2.0/mlflow/runs/log-batch HTTP/1.1" 200 OK
+2026/12/24 21:03:04 INFO:     127.0.0.1:53649 - "POST /api/2.0/mlflow/runs/log-batch HTTP/1.1" 200 OK
+2026/12/24 21:03:05 INFO:     127.0.0.1:50579 - "GET /api/3.0/mlflow/server-info HTTP/1.1" 200 OK
+2026/12/24 21:03:05 INFO:     127.0.0.1:53649 - "GET /api/2.0/mlflow/runs/get?run_uuid=c7cb8613a44042cfab0db82a2587aaec&run_id=c7cb8613a44042cfab0db82a2587aaec HTTP/1.1" 200 OK
+2026/12/24 21:03:05 INFO:     127.0.0.1:53649 - "GET /api/2.0/mlflow/runs/get?run_uuid=c7cb8613a44042cfab0db82a2587aaec&run_id=c7cb8613a44042cfab0db82a2587aaec HTTP/1.1" 200 OK
+2026/12/24 21:03:05 INFO:     127.0.0.1:53649 - "POST /api/2.0/mlflow/logged-models HTTP/1.1" 200 OK
+2026/12/24 21:03:05 INFO:     127.0.0.1:53649 - "POST /api/2.0/mlflow/runs/outputs HTTP/1.1" 200 OK
+2026/12/24 21:03:05 INFO:     127.0.0.1:53649 - "GET /api/2.0/mlflow/runs/get?run_uuid=c7cb8613a44042cfab0db82a2587aaec&run_id=c7cb8613a44042cfab0db82a2587aaec HTTP/1.1" 200 OK
+2026/12/24 21:03:05 INFO:     127.0.0.1:53649 - "GET /api/2.0/mlflow/metrics/get-history?run_uuid=c7cb8613a44042cfab0db82a2587aaec&metric_key=f1&run_id=c7cb8613a44042cfab0db82a2587aaec&max_results=25000 HTTP/1.1" 200 OK
+2026/12/24 21:03:05 INFO:     127.0.0.1:53649 - "GET /api/2.0/mlflow/metrics/get-history?run_uuid=c7cb8613a44042cfab0db82a2587aaec&metric_key=precision&run_id=c7cb8613a44042cfab0db82a2587aaec&max_results=25000 HTTP/1.1" 200 OK
+2026/12/24 21:03:05 INFO:     127.0.0.1:53649 - "GET /api/2.0/mlflow/metrics/get-history?run_uuid=c7cb8613a44042cfab0db82a2587aaec&metric_key=recall&run_id=c7cb8613a44042cfab0db82a2587aaec&max_results=25000 HTTP/1.1" 200 OK
+2026/12/24 21:03:05 INFO:     127.0.0.1:53649 - "GET /api/2.0/mlflow/metrics/get-history?run_uuid=c7cb8613a44042cfab0db82a2587aaec&metric_key=roc_auc&run_id=c7cb8613a44042cfab0db82a2587aaec&max_results=25000 HTTP/1.1" 200 OK
+2026/12/24 21:03:05 INFO:     127.0.0.1:53649 - "POST /api/2.0/mlflow/runs/log-batch HTTP/1.1" 200 OK
+2026/12/24 21:03:47 INFO:     127.0.0.1:63111 - "GET /api/2.0/mlflow/logged-models/m-f2d70cc3850248dab687457237382fa1 HTTP/1.1" 200 OK
+2026/12/24 21:03:47 INFO:     127.0.0.1:63111 - "PATCH /api/2.0/mlflow/logged-models/m-f2d70cc3850248dab687457237382fa1 HTTP/1.1" 200 OK
+2026/12/24 21:03:47 INFO:     127.0.0.1:63111 - "GET /api/2.0/mlflow/runs/get?run_uuid=c7cb8613a44042cfab0db82a2587aaec&run_id=c7cb8613a44042cfab0db82a2587aaec HTTP/1.1" 200 OK
+2026/12/24 21:03:47 INFO:     127.0.0.1:63111 - "POST /api/2.0/mlflow/runs/update HTTP/1.1" 200 OK
+2026/12/24 21:04:07 INFO:     127.0.0.1:60425 - "GET /api/2.0/mlflow/experiments/get-by-name?experiment_name=tp3-registre HTTP/1.1" 200 OK
+2026/12/24 21:04:08 INFO:     127.0.0.1:60425 - "POST /api/2.0/mlflow/runs/create HTTP/1.1" 200 OK
+2026/12/24 21:04:10 INFO:     127.0.0.1:60427 - "GET /api/3.0/mlflow/server-info HTTP/1.1" 200 OK
+2026/12/24 21:04:11 INFO:     127.0.0.1:60425 - "POST /api/2.0/mlflow/runs/log-batch HTTP/1.1" 200 OK
+2026/12/24 21:04:11 INFO:     127.0.0.1:60425 - "POST /api/2.0/mlflow/runs/log-batch HTTP/1.1" 200 OK
+2026/12/24 21:04:12 INFO:     127.0.0.1:60425 - "POST /api/2.0/mlflow/runs/log-batch HTTP/1.1" 200 OK
+2026/12/24 21:04:12 INFO:     127.0.0.1:60425 - "GET /api/2.0/mlflow/runs/get?run_uuid=c8b82e979b0f478ba187ca0519380261&run_id=c8b82e979b0f478ba187ca0519380261 HTTP/1.1" 200 OK
+2026/12/24 21:04:12 INFO:     127.0.0.1:60425 - "GET /api/2.0/mlflow/runs/get?run_uuid=c8b82e979b0f478ba187ca0519380261&run_id=c8b82e979b0f478ba187ca0519380261 HTTP/1.1" 200 OK
+2026/12/24 21:04:13 INFO:     127.0.0.1:60425 - "POST /api/2.0/mlflow/logged-models HTTP/1.1" 200 OK
+2026/12/24 21:04:13 INFO:     127.0.0.1:60425 - "POST /api/2.0/mlflow/runs/outputs HTTP/1.1" 200 OK
+2026/12/24 21:04:13 INFO:     127.0.0.1:60425 - "GET /api/2.0/mlflow/runs/get?run_uuid=c8b82e979b0f478ba187ca0519380261&run_id=c8b82e979b0f478ba187ca0519380261 HTTP/1.1" 200 OK
+2026/12/24 21:04:13 INFO:     127.0.0.1:60425 - "GET /api/2.0/mlflow/metrics/get-history?run_uuid=c8b82e979b0f478ba187ca0519380261&metric_key=f1&run_id=c8b82e979b0f478ba187ca0519380261&max_results=25000 HTTP/1.1" 200 OK
+2026/12/24 21:04:13 INFO:     127.0.0.1:60425 - "GET /api/2.0/mlflow/metrics/get-history?run_uuid=c8b82e979b0f478ba187ca0519380261&metric_key=precision&run_id=c8b82e979b0f478ba187ca0519380261&max_results=25000 HTTP/1.1" 200 OK
+2026/12/24 21:04:13 INFO:     127.0.0.1:60425 - "GET /api/2.0/mlflow/metrics/get-history?run_uuid=c8b82e979b0f478ba187ca0519380261&metric_key=recall&run_id=c8b82e979b0f478ba187ca0519380261&max_results=25000 HTTP/1.1" 200 OK
+2026/12/24 21:04:13 INFO:     127.0.0.1:60425 - "GET /api/2.0/mlflow/metrics/get-history?run_uuid=c8b82e979b0f478ba187ca0519380261&metric_key=roc_auc&run_id=c8b82e979b0f478ba187ca0519380261&max_results=25000 HTTP/1.1" 200 OK
+2026/12/24 21:04:13 INFO:     127.0.0.1:60425 - "POST /api/2.0/mlflow/runs/log-batch HTTP/1.1" 200 OK
+2026/12/24 21:04:45 INFO:     127.0.0.1:60434 - "GET /api/2.0/mlflow/logged-models/m-5db41b5253a34a55be879375f58f8cce HTTP/1.1" 200 OK
+2026/12/24 21:04:45 INFO:     127.0.0.1:60434 - "PATCH /api/2.0/mlflow/logged-models/m-5db41b5253a34a55be879375f58f8cce HTTP/1.1" 200 OK
+2026/12/24 21:04:46 INFO:     127.0.0.1:60434 - "GET /api/2.0/mlflow/runs/get?run_uuid=c8b82e979b0f478ba187ca0519380261&run_id=c8b82e979b0f478ba187ca0519380261 HTTP/1.1" 200 OK
+2026/12/24 21:04:46 INFO:     127.0.0.1:60434 - "POST /api/2.0/mlflow/runs/update HTTP/1.1" 200 OK
+2026/12/24 21:05:04 INFO:     127.0.0.1:60439 - "GET /api/2.0/mlflow/experiments/get-by-name?experiment_name=tp3-registre HTTP/1.1" 200 OK
+2026/12/24 21:05:05 INFO:     127.0.0.1:60439 - "POST /api/2.0/mlflow/runs/create HTTP/1.1" 200 OK
+2026/12/24 21:05:08 INFO:     127.0.0.1:60441 - "GET /api/3.0/mlflow/server-info HTTP/1.1" 200 OK
+2026/12/24 21:05:11 INFO:     127.0.0.1:60443 - "POST /api/2.0/mlflow/runs/log-batch HTTP/1.1" 200 OK
+2026/12/24 21:05:11 INFO:     127.0.0.1:60443 - "POST /api/2.0/mlflow/runs/log-batch HTTP/1.1" 200 OK
+2026/12/24 21:05:11 INFO:     127.0.0.1:60443 - "POST /api/2.0/mlflow/runs/log-batch HTTP/1.1" 200 OK
+2026/12/24 21:05:12 INFO:     127.0.0.1:60443 - "GET /api/2.0/mlflow/runs/get?run_uuid=655a429f2a794a52b05df67cbbb3a8d8&run_id=655a429f2a794a52b05df67cbbb3a8d8 HTTP/1.1" 200 OK
+2026/12/24 21:05:12 INFO:     127.0.0.1:60443 - "GET /api/2.0/mlflow/runs/get?run_uuid=655a429f2a794a52b05df67cbbb3a8d8&run_id=655a429f2a794a52b05df67cbbb3a8d8 HTTP/1.1" 200 OK
+2026/12/24 21:05:12 INFO:     127.0.0.1:60443 - "POST /api/2.0/mlflow/logged-models HTTP/1.1" 200 OK
+2026/12/24 21:05:12 INFO:     127.0.0.1:60443 - "POST /api/2.0/mlflow/runs/outputs HTTP/1.1" 200 OK
+2026/12/24 21:05:12 INFO:     127.0.0.1:60443 - "GET /api/2.0/mlflow/runs/get?run_uuid=655a429f2a794a52b05df67cbbb3a8d8&run_id=655a429f2a794a52b05df67cbbb3a8d8 HTTP/1.1" 200 OK
+2026/12/24 21:05:12 INFO:     127.0.0.1:60443 - "GET /api/2.0/mlflow/metrics/get-history?run_uuid=655a429f2a794a52b05df67cbbb3a8d8&metric_key=f1&run_id=655a429f2a794a52b05df67cbbb3a8d8&max_results=25000 HTTP/1.1" 200 OK
+2026/12/24 21:05:12 INFO:     127.0.0.1:60443 - "GET /api/2.0/mlflow/metrics/get-history?run_uuid=655a429f2a794a52b05df67cbbb3a8d8&metric_key=precision&run_id=655a429f2a794a52b05df67cbbb3a8d8&max_results=25000 HTTP/1.1" 200 OK
+2026/12/24 21:05:12 INFO:     127.0.0.1:60443 - "GET /api/2.0/mlflow/metrics/get-history?run_uuid=655a429f2a794a52b05df67cbbb3a8d8&metric_key=recall&run_id=655a429f2a794a52b05df67cbbb3a8d8&max_results=25000 HTTP/1.1" 200 OK
+2026/12/24 21:05:12 INFO:     127.0.0.1:60443 - "GET /api/2.0/mlflow/metrics/get-history?run_uuid=655a429f2a794a52b05df67cbbb3a8d8&metric_key=roc_auc&run_id=655a429f2a794a52b05df67cbbb3a8d8&max_results=25000 HTTP/1.1" 200 OK
+2026/12/24 21:05:12 INFO:     127.0.0.1:60443 - "POST /api/2.0/mlflow/runs/log-batch HTTP/1.1" 200 OK
+2026/12/24 21:05:51 INFO:     127.0.0.1:60452 - "GET /api/2.0/mlflow/logged-models/m-3760e444e5a241adaa9bb13aabc72eeb HTTP/1.1" 200 OK
+2026/12/24 21:05:51 INFO:     127.0.0.1:60452 - "PATCH /api/2.0/mlflow/logged-models/m-3760e444e5a241adaa9bb13aabc72eeb HTTP/1.1" 200 OK
+2026/12/24 21:05:51 INFO:     127.0.0.1:60452 - "GET /api/2.0/mlflow/runs/get?run_uuid=655a429f2a794a52b05df67cbbb3a8d8&run_id=655a429f2a794a52b05df67cbbb3a8d8 HTTP/1.1" 200 OK
+2026/12/24 21:05:51 INFO:     127.0.0.1:60452 - "POST /api/2.0/mlflow/runs/update HTTP/1.1" 200 OK
+2026/12/24 21:06:25 INFO:     127.0.0.1:60459 - "GET /api/2.0/mlflow/experiments/get-by-name?experiment_name=tp3-registre HTTP/1.1" 200 OK
+2026/12/24 21:06:25 INFO:     127.0.0.1:60459 - "POST /api/2.0/mlflow/runs/search HTTP/1.1" 200 OK
+2026/12/24 21:06:25 INFO:     127.0.0.1:60459 - "GET /api/2.0/mlflow/runs/get?run_uuid=8547dd4ebaa146c1836f29ad64f6bb3e&run_id=8547dd4ebaa146c1836f29ad64f6bb3e HTTP/1.1" 200 OK
+2026/12/24 21:06:25 INFO:     127.0.0.1:60459 - "POST /api/2.0/mlflow/runs/update HTTP/1.1" 200 OK
+2026/12/24 21:06:25 INFO:     127.0.0.1:60459 - "POST /api/2.0/mlflow/runs/search HTTP/1.1" 200 OK
+2026/12/24 21:06:25 INFO:     127.0.0.1:60459 - "POST /api/2.0/mlflow/registered-models/create HTTP/1.1" 200 OK
+2026/12/24 21:06:25 INFO:     127.0.0.1:60459 - "GET /api/2.0/mlflow/runs/get?run_uuid=655a429f2a794a52b05df67cbbb3a8d8&run_id=655a429f2a794a52b05df67cbbb3a8d8 HTTP/1.1" 200 OK
+2026/12/24 21:06:25 INFO:     127.0.0.1:60459 - "GET /api/2.0/mlflow/runs/get?run_uuid=655a429f2a794a52b05df67cbbb3a8d8&run_id=655a429f2a794a52b05df67cbbb3a8d8 HTTP/1.1" 200 OK
+2026/12/24 21:06:25 INFO:     127.0.0.1:60459 - "POST /api/2.0/mlflow/logged-models/search HTTP/1.1" 200 OK
+2026/12/24 21:06:26 INFO:     127.0.0.1:60459 - "POST /api/2.0/mlflow/model-versions/create HTTP/1.1" 200 OK
+2026/12/24 21:06:26 INFO:     127.0.0.1:60459 - "GET /api/2.0/mlflow/logged-models/m-3760e444e5a241adaa9bb13aabc72eeb HTTP/1.1" 200 OK
+2026/12/24 21:06:26 INFO:     127.0.0.1:60459 - "GET /api/2.0/mlflow/logged-models/m-3760e444e5a241adaa9bb13aabc72eeb HTTP/1.1" 200 OK
+2026/12/24 21:06:26 INFO:     127.0.0.1:60459 - "PATCH /api/2.0/mlflow/logged-models/m-3760e444e5a241adaa9bb13aabc72eeb/tags HTTP/1.1" 200 OK
+2026/12/24 21:06:26 INFO:     127.0.0.1:60459 - "POST /api/2.0/mlflow/registered-models/create HTTP/1.1" 400 Bad Request
+2026/12/24 21:06:26 INFO:     127.0.0.1:60459 - "GET /api/2.0/mlflow/runs/get?run_uuid=c8b82e979b0f478ba187ca0519380261&run_id=c8b82e979b0f478ba187ca0519380261 HTTP/1.1" 200 OK
+2026/12/24 21:06:26 INFO:     127.0.0.1:60459 - "GET /api/2.0/mlflow/runs/get?run_uuid=c8b82e979b0f478ba187ca0519380261&run_id=c8b82e979b0f478ba187ca0519380261 HTTP/1.1" 200 OK
+2026/12/24 21:06:26 INFO:     127.0.0.1:60459 - "POST /api/2.0/mlflow/logged-models/search HTTP/1.1" 200 OK
+2026/12/24 21:06:26 INFO:     127.0.0.1:60459 - "POST /api/2.0/mlflow/model-versions/create HTTP/1.1" 200 OK
+2026/12/24 21:06:26 INFO:     127.0.0.1:60459 - "GET /api/2.0/mlflow/logged-models/m-5db41b5253a34a55be879375f58f8cce HTTP/1.1" 200 OK
+2026/12/24 21:06:27 INFO:     127.0.0.1:60459 - "GET /api/2.0/mlflow/logged-models/m-5db41b5253a34a55be879375f58f8cce HTTP/1.1" 200 OK
+2026/12/24 21:06:27 INFO:     127.0.0.1:60459 - "PATCH /api/2.0/mlflow/logged-models/m-5db41b5253a34a55be879375f58f8cce/tags HTTP/1.1" 200 OK
+2026/12/24 21:06:27 INFO:     127.0.0.1:60459 - "POST /api/2.0/mlflow/registered-models/create HTTP/1.1" 400 Bad Request
+2026/12/24 21:06:27 INFO:     127.0.0.1:60459 - "GET /api/2.0/mlflow/runs/get?run_uuid=c7cb8613a44042cfab0db82a2587aaec&run_id=c7cb8613a44042cfab0db82a2587aaec HTTP/1.1" 200 OK
+2026/12/24 21:06:27 INFO:     127.0.0.1:60459 - "GET /api/2.0/mlflow/runs/get?run_uuid=c7cb8613a44042cfab0db82a2587aaec&run_id=c7cb8613a44042cfab0db82a2587aaec HTTP/1.1" 200 OK
+2026/12/24 21:06:27 INFO:     127.0.0.1:60459 - "POST /api/2.0/mlflow/logged-models/search HTTP/1.1" 200 OK
+2026/12/24 21:06:27 INFO:     127.0.0.1:60459 - "POST /api/2.0/mlflow/model-versions/create HTTP/1.1" 200 OK
+2026/12/24 21:06:27 INFO:     127.0.0.1:60459 - "GET /api/2.0/mlflow/logged-models/m-f2d70cc3850248dab687457237382fa1 HTTP/1.1" 200 OK
+2026/12/24 21:06:27 INFO:     127.0.0.1:60459 - "GET /api/2.0/mlflow/logged-models/m-f2d70cc3850248dab687457237382fa1 HTTP/1.1" 200 OK
+2026/12/24 21:06:27 INFO:     127.0.0.1:60459 - "PATCH /api/2.0/mlflow/logged-models/m-f2d70cc3850248dab687457237382fa1/tags HTTP/1.1" 200 OK
+2026/12/24 21:06:39 INFO:     127.0.0.1:60467 - "GET /api/2.0/mlflow/registered-models/get?name=fraude HTTP/1.1" 200 OK
+2026/12/24 21:06:39 INFO:     127.0.0.1:60467 - "POST /api/2.0/mlflow/registered-models/alias HTTP/1.1" 200 OK
+2026/12/24 21:06:39 INFO:     127.0.0.1:60467 - "GET /api/2.0/mlflow/registered-models/get?name=fraude HTTP/1.1" 200 OK
+2026/12/24 21:06:39 INFO:     127.0.0.1:60467 - "POST /api/2.0/mlflow/registered-models/alias HTTP/1.1" 200 OK
+2026/12/24 21:06:39 INFO:     127.0.0.1:60467 - "GET /api/2.0/mlflow/registered-models/get?name=fraude HTTP/1.1" 200 OK
+2026/12/24 21:06:39 INFO:     127.0.0.1:60467 - "PATCH /api/2.0/mlflow/model-versions/update HTTP/1.1" 200 OK
+2026/12/24 21:06:39 INFO:     127.0.0.1:60467 - "GET /api/2.0/mlflow/registered-models/alias?name=fraude&alias=staging HTTP/1.1" 200 OK
+2026/12/24 21:06:39 INFO:     127.0.0.1:60467 - "GET /api/2.0/mlflow/registered-models/alias?name=fraude&alias=production HTTP/1.1" 200 OK
+2026/12/24 21:06:51 INFO:     127.0.0.1:60471 - "GET /api/2.0/mlflow/registered-models/get?name=fraude HTTP/1.1" 200 OK
+2026/12/24 21:06:51 INFO:     127.0.0.1:60471 - "POST /api/2.0/mlflow/registered-models/alias HTTP/1.1" 200 OK
+2026/12/24 21:06:52 INFO:     127.0.0.1:60471 - "GET /api/2.0/mlflow/registered-models/alias?name=fraude&alias=production HTTP/1.1" 200 OK
+2026/12/24 21:06:52 INFO:     127.0.0.1:60471 - "GET /api/2.0/mlflow/registered-models/get?name=fraude HTTP/1.1" 200 OK
+2026/12/24 21:06:52 INFO:     127.0.0.1:60471 - "GET /api/2.0/mlflow/model-versions/get-download-uri?name=fraude&version=2 HTTP/1.1" 200 OK
+2026/12/24 21:07:24 INFO:     127.0.0.1:60477 - "GET /api/2.0/mlflow/registered-models/get?name=fraude HTTP/1.1" 200 OK
+2026/12/24 21:07:24 INFO:     127.0.0.1:60477 - "POST /api/2.0/mlflow/registered-models/alias HTTP/1.1" 200 OK
+2026/12/24 21:07:24 INFO:     127.0.0.1:60477 - "GET /api/2.0/mlflow/registered-models/alias?name=fraude&alias=production HTTP/1.1" 200 OK
+2026/12/24 21:07:24 INFO:     127.0.0.1:60477 - "GET /api/2.0/mlflow/registered-models/get?name=fraude HTTP/1.1" 200 OK
+2026/12/24 21:07:24 INFO:     127.0.0.1:60477 - "GET /api/2.0/mlflow/model-versions/get-download-uri?name=fraude&version=2 HTTP/1.1" 200 OK
+2026/12/24 21:07:37 INFO:     127.0.0.1:60480 - "GET /api/2.0/mlflow/registered-models/alias?name=fraude&alias=production HTTP/1.1" 200 OK
+2026/12/24 21:07:37 INFO:     127.0.0.1:60480 - "GET /api/2.0/mlflow/registered-models/get?name=fraude HTTP/1.1" 200 OK
+2026/12/24 21:07:37 INFO:     127.0.0.1:60480 - "POST /api/2.0/mlflow/registered-models/alias HTTP/1.1" 200 OK
+2026/12/24 21:07:37 INFO:     127.0.0.1:60480 - "GET /api/2.0/mlflow/registered-models/alias?name=fraude&alias=production HTTP/1.1" 200 OK
+2026/12/24 21:07:37 INFO:     127.0.0.1:60480 - "GET /api/2.0/mlflow/registered-models/get?name=fraude HTTP/1.1" 200 OK
+2026/12/24 21:07:37 INFO:     127.0.0.1:60480 - "GET /api/2.0/mlflow/model-versions/get-download-uri?name=fraude&version=1 HTTP/1.1" 200 OK
+2026/12/24 21:07:39 INFO:     127.0.0.1:60480 - "GET /api/2.0/mlflow/registered-models/alias?name=fraude&alias=production HTTP/1.1" 200 OK
+2026/12/24 21:08:13 INFO:     127.0.0.1:60489 - "GET /api/2.0/mlflow/registered-models/alias?name=fraude&alias=production HTTP/1.1" 200 OK
+2026/12/24 21:08:13 INFO:     127.0.0.1:60489 - "GET /api/2.0/mlflow/registered-models/get?name=fraude HTTP/1.1" 200 OK
+2026/12/24 21:08:13 INFO:     127.0.0.1:60489 - "GET /api/2.0/mlflow/model-versions/get-download-uri?name=fraude&version=1 HTTP/1.1" 200 OK
+2026/12/24 21:08:13 INFO:     127.0.0.1:60489 - "GET /api/2.0/mlflow/registered-models/alias?name=fraude&alias=production HTTP/1.1" 200 OK
+2026/12/24 21:08:13 INFO:     127.0.0.1:60489 - "GET /api/2.0/mlflow/registered-models/get?name=fraude HTTP/1.1" 200 OK
+2026/12/24 21:08:14 INFO:     127.0.0.1:60489 - "GET /api/2.0/mlflow/model-versions/get-download-uri?name=fraude&version=1 HTTP/1.1" 200 OK
+2026/12/24 21:09:48 INFO:     127.0.0.1:65515 - "GET / HTTP/1.1" 200 OK
+2026/12/24 21:09:48 INFO:     127.0.0.1:65515 - "GET /static-files/static/js/main.32eac661.js HTTP/1.1" 200 OK
+2026/12/24 21:09:48 INFO:     127.0.0.1:55987 - "GET /static-files/static/css/main.b0f58ef9.css HTTP/1.1" 200 OK
+2026/12/24 21:09:48 INFO:     127.0.0.1:63002 - "GET /static-files/manifest.json HTTP/1.1" 200 OK
+2026/12/24 21:09:50 INFO:     127.0.0.1:65515 - "GET /static-files/TelemetryLogger.telemetry-worker.d0f8ea2c83c08b63528f.worker.js HTTP/1.1" 200 OK
+2026/12/24 21:09:50 INFO:     127.0.0.1:65515 - "GET /ajax-api/3.0/mlflow/server-info HTTP/1.1" 200 OK
+2026/12/24 21:09:50 INFO:     127.0.0.1:63002 - "GET /static-files/favicon.ico HTTP/1.1" 200 OK
+2026/12/24 21:09:51 INFO:     127.0.0.1:56735 - "GET /static-files/static/js/2809.4115baa4.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:51 INFO:     127.0.0.1:56735 - "GET /static-files/static/css/5439.24118451.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:09:51 INFO:     127.0.0.1:65515 - "GET /static-files/static/js/6507.352ad2e0.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:51 INFO:     127.0.0.1:63002 - "GET /static-files/static/js/9861.2d6b3bae.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:51 INFO:     127.0.0.1:51113 - "GET /static-files/static/js/3448.da9a79ba.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:51 INFO:     127.0.0.1:51113 - "GET /ajax-api/2.0/mlflow/users/current HTTP/1.1" 404 Not Found
+2026/12/24 21:09:51 INFO:     127.0.0.1:59688 - "GET /static-files/static/js/353.df7e2039.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:51 INFO:     127.0.0.1:51113 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:09:51 INFO:     127.0.0.1:63002 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:09:51 INFO:     127.0.0.1:51113 - "GET /static-files/static/js/5439.b5816bbb.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:52 INFO:     127.0.0.1:55987 - "GET /ajax-api/3.0/mlflow/ui-telemetry HTTP/1.1" 200 OK
+2026/12/24 21:09:52 INFO:     127.0.0.1:59688 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:09:52 INFO:     127.0.0.1:65515 - "POST /ajax-api/2.0/mlflow/runs/search HTTP/1.1" 200 OK
+2026/12/24 21:09:52 INFO:     127.0.0.1:65515 - "GET /static-files/static/media/claude-code.658402b49b66f4df4aaed26cc6a88a8b.svg HTTP/1.1" 200 OK
+2026/12/24 21:09:53 INFO:     127.0.0.1:55987 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:09:53 INFO:     127.0.0.1:56735 - "POST /graphql HTTP/1.1" 200 OK
+2026/12/24 21:09:53 INFO:     127.0.0.1:65515 - "GET /static-files/static/js/6395.ad9cfe58.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:53 INFO:     127.0.0.1:55987 - "GET /static-files/static/js/1416.113691cc.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:53 INFO:     127.0.0.1:56735 - "GET /static-files/static/js/9848.1ab8e8e7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:53 INFO:     127.0.0.1:59688 - "GET /static-files/static/js/9538.46130387.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:53 INFO:     127.0.0.1:51113 - "GET /static-files/static/js/306.59e72e30.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:53 INFO:     127.0.0.1:55987 - "GET /static-files/static/js/7877.54908f75.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:63002 - "GET /static-files/static/js/9067.923c3c2c.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:65515 - "GET /static-files/static/js/2012.1ddb734e.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:51113 - "GET /static-files/static/js/7406.6ad65c50.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:55987 - "GET /static-files/static/js/6306.7046f42a.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:65515 - "GET /static-files/static/js/4565.caf5aead.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:56735 - "GET /static-files/static/js/5105.ac05ca79.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:63002 - "GET /static-files/static/js/3269.4abb53f2.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:65515 - "GET /static-files/static/js/90.0784d2e8.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:51113 - "GET /static-files/static/js/6895.ff8c3bc6.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:63002 - "GET /static-files/static/js/8359.35efdf16.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:59688 - "GET /static-files/static/js/4899.bad65f94.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:55987 - "GET /static-files/static/js/7455.b2b69708.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:59688 - "POST /ajax-api/3.0/mlflow/traces/metrics HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:55987 - "POST /ajax-api/3.0/mlflow/traces/metrics HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:65515 - "POST /ajax-api/3.0/mlflow/traces/metrics HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:56735 - "POST /ajax-api/3.0/mlflow/traces/metrics HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:63002 - "POST /ajax-api/3.0/mlflow/traces/metrics HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:55987 - "POST /ajax-api/3.0/mlflow/traces/metrics HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:59688 - "POST /ajax-api/3.0/mlflow/traces/metrics HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:51113 - "POST /ajax-api/3.0/mlflow/traces/metrics HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:65515 - "POST /ajax-api/3.0/mlflow/traces/metrics HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:63002 - "POST /ajax-api/3.0/mlflow/traces/metrics HTTP/1.1" 200 OK
+2026/12/24 21:09:54 INFO:     127.0.0.1:56735 - "POST /ajax-api/3.0/mlflow/traces/metrics HTTP/1.1" 200 OK
+2026/12/24 21:10:05 INFO:     127.0.0.1:57380 - "GET / HTTP/1.1" 200 OK
+2026/12/24 21:10:06 INFO:     127.0.0.1:57380 - "GET /static-files/static/js/main.32eac661.js HTTP/1.1" 200 OK
+2026/12/24 21:10:06 INFO:     127.0.0.1:62557 - "GET /static-files/static/css/main.b0f58ef9.css HTTP/1.1" 200 OK
+2026/12/24 21:10:06 INFO:     127.0.0.1:55404 - "GET /static-files/manifest.json HTTP/1.1" 200 OK
+2026/12/24 21:10:08 INFO:     127.0.0.1:57380 - "GET /static-files/TelemetryLogger.telemetry-worker.d0f8ea2c83c08b63528f.worker.js HTTP/1.1" 200 OK
+2026/12/24 21:10:08 INFO:     127.0.0.1:62557 - "GET /static-files/favicon.ico HTTP/1.1" 200 OK
+2026/12/24 21:10:08 INFO:     127.0.0.1:57380 - "GET /ajax-api/3.0/mlflow/server-info HTTP/1.1" 200 OK
+2026/12/24 21:10:08 INFO:     127.0.0.1:57380 - "GET /static-files/static/js/9861.2d6b3bae.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:08 INFO:     127.0.0.1:62557 - "GET /static-files/static/js/6507.352ad2e0.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:08 INFO:     127.0.0.1:62516 - "GET /static-files/static/css/2685.f073c5c3.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:10:08 INFO:     127.0.0.1:62557 - "GET /static-files/static/css/2684.13093132.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:10:08 INFO:     127.0.0.1:62516 - "GET /ajax-api/2.0/mlflow/users/current HTTP/1.1" 404 Not Found
+2026/12/24 21:10:08 INFO:     127.0.0.1:62516 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:10:08 INFO:     127.0.0.1:60295 - "GET /static-files/static/js/3198.bb9ac57b.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:62516 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:62516 - "GET /static-files/static/js/353.df7e2039.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:60295 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:62557 - "POST /ajax-api/2.0/mlflow/runs/search HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:51994 - "GET /static-files/static/js/4863.c17ad67f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:62516 - "GET /static-files/static/js/7720.1cbd9501.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:51994 - "GET /static-files/static/js/7340.cdf02082.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:51994 - "GET /static-files/static/js/9848.1ab8e8e7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:51994 - "GET /static-files/static/media/claude-code.658402b49b66f4df4aaed26cc6a88a8b.svg HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:51994 - "GET /static-files/static/js/855.25446ffc.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:51994 - "GET /static-files/static/js/8209.825773bd.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:51994 - "GET /static-files/static/js/3448.da9a79ba.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:60295 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:62516 - "GET /static-files/static/js/9360.ea3236af.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:51994 - "GET /static-files/static/js/2369.90891e4f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:51994 - "GET /static-files/static/js/3121.3be60de2.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:62516 - "GET /static-files/static/js/9867.fe03ab1c.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:60295 - "GET /static-files/static/js/7182.19d2877a.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:09 INFO:     127.0.0.1:55404 - "GET /ajax-api/3.0/mlflow/ui-telemetry HTTP/1.1" 200 OK
+2026/12/24 21:10:10 INFO:     127.0.0.1:51994 - "GET /static-files/static/js/4751.94bc6db7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:10 INFO:     127.0.0.1:55404 - "GET /static-files/static/js/3793.a9a16802.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:10 INFO:     127.0.0.1:62516 - "GET /static-files/static/js/930.147f5280.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:10 INFO:     127.0.0.1:60295 - "GET /static-files/static/js/3254.9017d695.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:10 INFO:     127.0.0.1:51994 - "GET /static-files/static/js/9662.9a8db43d.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:10 INFO:     127.0.0.1:60295 - "GET /static-files/static/js/7349.715264bd.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:10 INFO:     127.0.0.1:62516 - "GET /static-files/static/js/4649.e79cc735.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:10 INFO:     127.0.0.1:55404 - "GET /static-files/static/js/5995.b8faaf19.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:10 INFO:     127.0.0.1:51994 - "GET /static-files/static/js/9930.05913dd5.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:10 INFO:     127.0.0.1:57380 - "POST /graphql HTTP/1.1" 200 OK
+2026/12/24 21:10:16 INFO:     127.0.0.1:62557 - "GET /static-files/static/js/2685.2f8f1b38.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:17 INFO:     127.0.0.1:57694 - "GET /ajax-api/2.0/mlflow/model-versions/search?filter=run_id%3D%27655a429f2a794a52b05df67cbbb3a8d8%27 HTTP/1.1" 200 OK
+2026/12/24 21:10:24 INFO:     127.0.0.1:64483 - "GET / HTTP/1.1" 200 OK
+2026/12/24 21:10:24 INFO:     127.0.0.1:55484 - "GET /static-files/static/css/main.b0f58ef9.css HTTP/1.1" 200 OK
+2026/12/24 21:10:24 INFO:     127.0.0.1:64483 - "GET /static-files/static/js/main.32eac661.js HTTP/1.1" 200 OK
+2026/12/24 21:10:24 INFO:     127.0.0.1:54507 - "GET /static-files/manifest.json HTTP/1.1" 200 OK
+2026/12/24 21:10:26 INFO:     127.0.0.1:64483 - "GET /static-files/TelemetryLogger.telemetry-worker.d0f8ea2c83c08b63528f.worker.js HTTP/1.1" 200 OK
+2026/12/24 21:10:26 INFO:     127.0.0.1:64483 - "GET /ajax-api/3.0/mlflow/server-info HTTP/1.1" 200 OK
+2026/12/24 21:10:26 INFO:     127.0.0.1:55484 - "GET /static-files/favicon.ico HTTP/1.1" 200 OK
+2026/12/24 21:10:26 INFO:     127.0.0.1:54507 - "GET /ajax-api/3.0/mlflow/ui-telemetry HTTP/1.1" 200 OK
+2026/12/24 21:10:26 INFO:     127.0.0.1:54507 - "GET /static-files/static/js/9861.2d6b3bae.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:26 INFO:     127.0.0.1:50574 - "GET /static-files/static/js/7340.cdf02082.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:27 INFO:     127.0.0.1:64483 - "GET /static-files/static/js/353.df7e2039.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:27 INFO:     127.0.0.1:55484 - "GET /static-files/static/js/6507.352ad2e0.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:27 INFO:     127.0.0.1:60185 - "GET /static-files/static/css/4028.24118451.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:10:27 INFO:     127.0.0.1:55484 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:10:27 INFO:     127.0.0.1:55484 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:10:27 INFO:     127.0.0.1:50574 - "GET /static-files/static/js/4028.889f3d43.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:27 INFO:     127.0.0.1:64483 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:10:27 INFO:     127.0.0.1:56512 - "GET /static-files/static/js/3642.0ad7134a.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:27 INFO:     127.0.0.1:60185 - "GET /ajax-api/2.0/mlflow/users/current HTTP/1.1" 404 Not Found
+2026/12/24 21:10:27 INFO:     127.0.0.1:55484 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:10:27 INFO:     127.0.0.1:56512 - "GET /static-files/static/media/claude-code.658402b49b66f4df4aaed26cc6a88a8b.svg HTTP/1.1" 200 OK
+2026/12/24 21:10:27 INFO:     127.0.0.1:56512 - "GET /ajax-api/2.0/mlflow/model-versions/search?filter=name%3D%27fraude%27&max_results=25&order_by=creation_timestamp+DESC HTTP/1.1" 200 OK
+2026/12/24 21:10:27 INFO:     127.0.0.1:55484 - "GET /ajax-api/2.0/mlflow/registered-models/get?name=fraude HTTP/1.1" 200 OK
+2026/12/24 21:10:41 INFO:     127.0.0.1:54714 - "GET / HTTP/1.1" 200 OK
+2026/12/24 21:10:41 INFO:     127.0.0.1:54714 - "GET /static-files/static/js/main.32eac661.js HTTP/1.1" 200 OK
+2026/12/24 21:10:41 INFO:     127.0.0.1:59252 - "GET /static-files/static/css/main.b0f58ef9.css HTTP/1.1" 200 OK
+2026/12/24 21:10:41 INFO:     127.0.0.1:56770 - "GET /static-files/manifest.json HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:54714 - "GET /static-files/TelemetryLogger.telemetry-worker.d0f8ea2c83c08b63528f.worker.js HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:54714 - "GET /ajax-api/3.0/mlflow/server-info HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:59252 - "GET /static-files/favicon.ico HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:54714 - "GET /static-files/static/js/6507.352ad2e0.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:59252 - "GET /static-files/static/js/9861.2d6b3bae.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:51542 - "GET /static-files/static/js/4863.c17ad67f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:61605 - "GET /static-files/static/js/3198.bb9ac57b.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:51980 - "GET /static-files/static/css/2685.f073c5c3.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:54714 - "GET /static-files/static/css/2684.13093132.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:51542 - "GET /static-files/static/js/353.df7e2039.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:61605 - "GET /static-files/static/js/2685.2f8f1b38.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:54714 - "GET /static-files/static/js/7720.1cbd9501.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:51542 - "GET /static-files/static/js/7340.cdf02082.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:51542 - "POST /graphql HTTP/1.1" 200 OK
+2026/12/24 21:10:43 INFO:     127.0.0.1:59252 - "GET /ajax-api/2.0/mlflow/users/current HTTP/1.1" 404 Not Found
+2026/12/24 21:10:43 INFO:     127.0.0.1:51542 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:51542 - "GET /static-files/static/js/9848.1ab8e8e7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:51542 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:51542 - "GET /static-files/static/js/855.25446ffc.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:59252 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:51980 - "POST /ajax-api/2.0/mlflow/runs/search HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:51542 - "GET /static-files/static/js/8209.825773bd.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:54714 - "GET /static-files/static/js/3448.da9a79ba.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:51542 - "GET /static-files/static/js/7182.19d2877a.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:54714 - "GET /static-files/static/js/2369.90891e4f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:54714 - "GET /static-files/static/js/9867.fe03ab1c.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:59252 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:51980 - "GET /static-files/static/js/9360.ea3236af.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:59252 - "GET /static-files/static/js/3121.3be60de2.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:54714 - "GET /static-files/static/js/4751.94bc6db7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:51542 - "GET /static-files/static/js/3793.a9a16802.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:59252 - "GET /static-files/static/js/930.147f5280.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:61605 - "GET /static-files/static/js/9662.9a8db43d.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:51980 - "GET /static-files/static/js/3254.9017d695.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:54714 - "GET /static-files/static/js/5995.b8faaf19.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:51542 - "GET /static-files/static/js/4649.e79cc735.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:61605 - "GET /static-files/static/js/7349.715264bd.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:51980 - "GET /static-files/static/js/9930.05913dd5.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:54714 - "GET /static-files/static/media/claude-code.658402b49b66f4df4aaed26cc6a88a8b.svg HTTP/1.1" 200 OK
+2026/12/24 21:10:44 INFO:     127.0.0.1:56770 - "GET /ajax-api/3.0/mlflow/ui-telemetry HTTP/1.1" 200 OK
+2026/12/24 21:10:45 INFO:     127.0.0.1:51980 - "GET /ajax-api/2.0/mlflow/model-versions/search?filter=run_id%3D%27655a429f2a794a52b05df67cbbb3a8d8%27 HTTP/1.1" 200 OK
+2026/12/24 21:10:45 INFO:     127.0.0.1:56770 - "POST /graphql HTTP/1.1" 200 OK
+2026/12/24 21:10:45 INFO:     127.0.0.1:51980 - "GET /ajax-api/2.0/mlflow/model-versions/search?filter=tags.%60mlflow.prompt.is_prompt%60+%3D+%27true%27+AND+tags.%60mlflow.prompt.run_ids%60+ILIKE+%22%25655a429f2a794a52b05df67cbbb3a8d8%25%22 HTTP/1.1" 200 OK
+2026/12/24 21:10:45 INFO:     127.0.0.1:56770 - "POST /ajax-api/2.0/mlflow/runs/search HTTP/1.1" 200 OK
+2026/12/24 21:10:45 INFO:     127.0.0.1:54714 - "POST /ajax-api/2.0/mlflow/logged-models/search HTTP/1.1" 200 OK
+2026/12/24 21:11:11 INFO:     127.0.0.1:60602 - "GET / HTTP/1.1" 200 OK
+2026/12/24 21:11:11 INFO:     127.0.0.1:60602 - "GET /static-files/static/js/main.32eac661.js HTTP/1.1" 200 OK
+2026/12/24 21:11:11 INFO:     127.0.0.1:62267 - "GET /static-files/static/css/main.b0f58ef9.css HTTP/1.1" 200 OK
+2026/12/24 21:11:11 INFO:     127.0.0.1:49752 - "GET /static-files/manifest.json HTTP/1.1" 200 OK
+2026/12/24 21:11:13 INFO:     127.0.0.1:60602 - "GET /static-files/TelemetryLogger.telemetry-worker.d0f8ea2c83c08b63528f.worker.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:60602 - "GET /ajax-api/3.0/mlflow/server-info HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:62267 - "GET /static-files/favicon.ico HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:49752 - "GET /ajax-api/3.0/mlflow/ui-telemetry HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:49752 - "GET /static-files/static/js/9861.2d6b3bae.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:62267 - "GET /static-files/static/js/6507.352ad2e0.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:63678 - "GET /static-files/static/css/2685.f073c5c3.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:60602 - "GET /static-files/static/js/3198.bb9ac57b.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:54527 - "GET /static-files/static/js/4863.c17ad67f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:56396 - "GET /static-files/static/js/353.df7e2039.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:62267 - "GET /static-files/static/css/2684.13093132.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:49752 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:49752 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:63678 - "POST /ajax-api/2.0/mlflow/runs/search HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:54527 - "GET /static-files/static/js/2685.2f8f1b38.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:56396 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:63678 - "GET /static-files/static/js/7720.1cbd9501.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:60602 - "GET /ajax-api/2.0/mlflow/users/current HTTP/1.1" 404 Not Found
+2026/12/24 21:11:14 INFO:     127.0.0.1:56396 - "GET /static-files/static/js/7340.cdf02082.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:60602 - "GET /static-files/static/js/9848.1ab8e8e7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:49752 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:49752 - "GET /static-files/static/js/9360.ea3236af.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:56396 - "GET /static-files/static/js/855.25446ffc.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:60602 - "GET /static-files/static/js/8209.825773bd.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:49752 - "GET /static-files/static/js/3448.da9a79ba.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:56396 - "GET /static-files/static/js/7182.19d2877a.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:49752 - "GET /static-files/static/js/9867.fe03ab1c.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:60602 - "GET /static-files/static/js/2369.90891e4f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:60602 - "GET /static-files/static/js/3121.3be60de2.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:49752 - "GET /static-files/static/js/3793.a9a16802.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:60602 - "GET /static-files/static/js/4751.94bc6db7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:14 INFO:     127.0.0.1:49752 - "GET /static-files/static/media/claude-code.658402b49b66f4df4aaed26cc6a88a8b.svg HTTP/1.1" 200 OK
+2026/12/24 21:11:15 INFO:     127.0.0.1:49752 - "GET /static-files/static/js/930.147f5280.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:15 INFO:     127.0.0.1:63678 - "GET /static-files/static/js/9662.9a8db43d.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:15 INFO:     127.0.0.1:60602 - "GET /static-files/static/js/3254.9017d695.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:15 INFO:     127.0.0.1:49752 - "GET /static-files/static/js/4649.e79cc735.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:15 INFO:     127.0.0.1:56396 - "GET /static-files/static/js/5995.b8faaf19.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:15 INFO:     127.0.0.1:63678 - "GET /static-files/static/js/7349.715264bd.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:15 INFO:     127.0.0.1:60602 - "GET /static-files/static/js/9930.05913dd5.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:16 INFO:     127.0.0.1:62267 - "POST /graphql HTTP/1.1" 200 OK
+2026/12/24 21:11:16 INFO:     127.0.0.1:54527 - "GET /ajax-api/2.0/mlflow/model-versions/search?filter=run_id%3D%27655a429f2a794a52b05df67cbbb3a8d8%27 HTTP/1.1" 200 OK
+2026/12/24 21:11:17 INFO:     127.0.0.1:62267 - "POST /graphql HTTP/1.1" 200 OK
+2026/12/24 21:11:17 INFO:     127.0.0.1:62267 - "GET /ajax-api/2.0/mlflow/artifacts/list?run_uuid=655a429f2a794a52b05df67cbbb3a8d8 HTTP/1.1" 200 OK
+2026/12/24 21:11:17 INFO:     127.0.0.1:54527 - "POST /ajax-api/2.0/mlflow/logged-models/search HTTP/1.1" 200 OK
+2026/12/24 21:11:17 INFO:     127.0.0.1:54527 - "GET /static-files/static/media/fontawesome-webfont.20fd1704ea223900efa9.woff2 HTTP/1.1" 200 OK
+2026/12/24 21:11:55 INFO:     127.0.0.1:53178 - "GET / HTTP/1.1" 200 OK
+2026/12/24 21:11:55 INFO:     127.0.0.1:53178 - "GET /static-files/static/js/main.32eac661.js HTTP/1.1" 200 OK
+2026/12/24 21:11:55 INFO:     127.0.0.1:59908 - "GET /static-files/static/css/main.b0f58ef9.css HTTP/1.1" 200 OK
+2026/12/24 21:11:55 INFO:     127.0.0.1:60396 - "GET /static-files/manifest.json HTTP/1.1" 200 OK
+2026/12/24 21:11:57 INFO:     127.0.0.1:53178 - "GET /static-files/TelemetryLogger.telemetry-worker.d0f8ea2c83c08b63528f.worker.js HTTP/1.1" 200 OK
+2026/12/24 21:11:57 INFO:     127.0.0.1:53178 - "GET /ajax-api/3.0/mlflow/server-info HTTP/1.1" 200 OK
+2026/12/24 21:11:57 INFO:     127.0.0.1:59908 - "GET /static-files/favicon.ico HTTP/1.1" 200 OK
+2026/12/24 21:11:57 INFO:     127.0.0.1:59908 - "GET /static-files/static/js/9861.2d6b3bae.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:57 INFO:     127.0.0.1:53178 - "GET /static-files/static/js/6507.352ad2e0.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:55598 - "GET /static-files/static/js/3198.bb9ac57b.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:51313 - "GET /static-files/static/js/4863.c17ad67f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:49566 - "GET /static-files/static/js/353.df7e2039.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:53178 - "GET /static-files/static/css/2685.f073c5c3.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:51313 - "GET /static-files/static/css/2684.13093132.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:53178 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:49566 - "GET /ajax-api/2.0/mlflow/users/current HTTP/1.1" 404 Not Found
+2026/12/24 21:11:58 INFO:     127.0.0.1:59908 - "POST /graphql HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:53178 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:59908 - "GET /static-files/static/js/2685.2f8f1b38.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:53178 - "GET /static-files/static/js/7720.1cbd9501.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:51313 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:55598 - "POST /ajax-api/2.0/mlflow/runs/search HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:51313 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:49566 - "GET /static-files/static/js/7340.cdf02082.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:55598 - "GET /static-files/static/js/9848.1ab8e8e7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:51313 - "GET /static-files/static/js/855.25446ffc.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:49566 - "GET /static-files/static/js/8209.825773bd.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:53178 - "GET /static-files/static/js/3448.da9a79ba.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:55598 - "GET /static-files/static/js/9360.ea3236af.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:53178 - "GET /static-files/static/js/2369.90891e4f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:51313 - "GET /static-files/static/js/7182.19d2877a.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:53178 - "GET /static-files/static/js/9867.fe03ab1c.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:49566 - "GET /static-files/static/media/claude-code.658402b49b66f4df4aaed26cc6a88a8b.svg HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:59908 - "GET /static-files/static/js/4751.94bc6db7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:55598 - "GET /static-files/static/js/3121.3be60de2.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:53178 - "GET /static-files/static/js/3793.a9a16802.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:49566 - "GET /static-files/static/js/930.147f5280.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:53178 - "GET /static-files/static/js/9662.9a8db43d.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:59908 - "GET /static-files/static/js/5995.b8faaf19.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:55598 - "GET /static-files/static/js/3254.9017d695.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:53178 - "GET /static-files/static/js/4649.e79cc735.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:55598 - "GET /static-files/static/js/7349.715264bd.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:58 INFO:     127.0.0.1:49566 - "GET /static-files/static/js/9930.05913dd5.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:11:59 INFO:     127.0.0.1:60396 - "GET /ajax-api/3.0/mlflow/ui-telemetry HTTP/1.1" 200 OK
+2026/12/24 21:12:00 INFO:     127.0.0.1:49566 - "GET /ajax-api/2.0/mlflow/model-versions/search?filter=run_id%3D%27655a429f2a794a52b05df67cbbb3a8d8%27 HTTP/1.1" 200 OK
+2026/12/24 21:12:00 INFO:     127.0.0.1:60396 - "POST /graphql HTTP/1.1" 200 OK
+2026/12/24 21:12:01 INFO:     127.0.0.1:49566 - "GET /ajax-api/2.0/mlflow/model-versions/search?filter=tags.%60mlflow.prompt.is_prompt%60+%3D+%27true%27+AND+tags.%60mlflow.prompt.run_ids%60+ILIKE+%22%25655a429f2a794a52b05df67cbbb3a8d8%25%22 HTTP/1.1" 200 OK
+2026/12/24 21:12:01 INFO:     127.0.0.1:51313 - "POST /ajax-api/2.0/mlflow/logged-models/search HTTP/1.1" 200 OK
+2026/12/24 21:12:01 INFO:     127.0.0.1:60396 - "POST /ajax-api/2.0/mlflow/runs/search HTTP/1.1" 200 OK
+2026/12/24 21:12:22 INFO:     127.0.0.1:57423 - "GET / HTTP/1.1" 200 OK
+2026/12/24 21:12:22 INFO:     127.0.0.1:57423 - "GET /static-files/static/js/main.32eac661.js HTTP/1.1" 200 OK
+2026/12/24 21:12:22 INFO:     127.0.0.1:54686 - "GET /static-files/manifest.json HTTP/1.1" 200 OK
+2026/12/24 21:12:22 INFO:     127.0.0.1:49352 - "GET /static-files/static/css/main.b0f58ef9.css HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:57423 - "GET /static-files/TelemetryLogger.telemetry-worker.d0f8ea2c83c08b63528f.worker.js HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:54686 - "GET /ajax-api/3.0/mlflow/ui-telemetry HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:57423 - "GET /ajax-api/3.0/mlflow/server-info HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:49352 - "GET /static-files/favicon.ico HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:49352 - "GET /static-files/static/js/9861.2d6b3bae.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:52859 - "GET /static-files/static/css/2685.f073c5c3.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:57423 - "GET /static-files/static/js/6507.352ad2e0.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:54686 - "GET /static-files/static/js/3198.bb9ac57b.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:57184 - "GET /static-files/static/js/4863.c17ad67f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:62487 - "GET /static-files/static/js/353.df7e2039.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:57184 - "GET /static-files/static/css/2684.13093132.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:52859 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:52859 - "GET /static-files/static/js/2685.2f8f1b38.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:49352 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:62487 - "GET /ajax-api/2.0/mlflow/users/current HTTP/1.1" 404 Not Found
+2026/12/24 21:12:26 INFO:     127.0.0.1:57184 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:54686 - "POST /ajax-api/2.0/mlflow/runs/search HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:49352 - "GET /static-files/static/js/7340.cdf02082.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:26 INFO:     127.0.0.1:49352 - "GET /static-files/static/js/855.25446ffc.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:62487 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:49352 - "GET /static-files/static/js/8209.825773bd.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:57184 - "GET /static-files/static/js/7720.1cbd9501.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:54686 - "GET /static-files/static/js/9848.1ab8e8e7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:62487 - "GET /static-files/static/js/9360.ea3236af.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:49352 - "GET /static-files/static/js/3448.da9a79ba.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:54686 - "GET /static-files/static/js/7182.19d2877a.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:49352 - "GET /static-files/static/js/2369.90891e4f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:49352 - "GET /static-files/static/js/3121.3be60de2.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:62487 - "GET /static-files/static/js/9867.fe03ab1c.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:49352 - "GET /static-files/static/js/4751.94bc6db7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:62487 - "GET /static-files/static/js/3793.a9a16802.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:49352 - "GET /static-files/static/media/claude-code.658402b49b66f4df4aaed26cc6a88a8b.svg HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:49352 - "GET /static-files/static/js/3254.9017d695.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:54686 - "GET /static-files/static/js/930.147f5280.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:52859 - "GET /static-files/static/js/9662.9a8db43d.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:52859 - "GET /static-files/static/js/7349.715264bd.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:49352 - "GET /static-files/static/js/4649.e79cc735.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:62487 - "GET /static-files/static/js/5995.b8faaf19.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:27 INFO:     127.0.0.1:54686 - "GET /static-files/static/js/9930.05913dd5.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:28 INFO:     127.0.0.1:57423 - "POST /graphql HTTP/1.1" 200 OK
+2026/12/24 21:12:28 INFO:     127.0.0.1:57184 - "GET /ajax-api/2.0/mlflow/model-versions/search?filter=run_id%3D%27655a429f2a794a52b05df67cbbb3a8d8%27 HTTP/1.1" 200 OK
+2026/12/24 21:12:28 INFO:     127.0.0.1:57423 - "POST /graphql HTTP/1.1" 200 OK
+2026/12/24 21:12:28 INFO:     127.0.0.1:57423 - "GET /ajax-api/2.0/mlflow/artifacts/list?run_uuid=655a429f2a794a52b05df67cbbb3a8d8 HTTP/1.1" 200 OK
+2026/12/24 21:12:28 INFO:     127.0.0.1:57184 - "POST /ajax-api/2.0/mlflow/logged-models/search HTTP/1.1" 200 OK
+2026/12/24 21:12:29 INFO:     127.0.0.1:57184 - "GET /static-files/static/media/fontawesome-webfont.20fd1704ea223900efa9.woff2 HTTP/1.1" 200 OK
+2026/12/24 21:12:42 INFO:     127.0.0.1:56817 - "GET /get-artifact?path=confusion.png&run_uuid=655a429f2a794a52b05df67cbbb3a8d8 HTTP/1.1" 200 OK
+2026/12/24 21:12:53 INFO:     127.0.0.1:62502 - "GET / HTTP/1.1" 200 OK
+2026/12/24 21:12:53 INFO:     127.0.0.1:58968 - "GET /static-files/static/css/main.b0f58ef9.css HTTP/1.1" 200 OK
+2026/12/24 21:12:53 INFO:     127.0.0.1:62502 - "GET /static-files/static/js/main.32eac661.js HTTP/1.1" 200 OK
+2026/12/24 21:12:53 INFO:     127.0.0.1:54310 - "GET /static-files/manifest.json HTTP/1.1" 200 OK
+2026/12/24 21:12:55 INFO:     127.0.0.1:62502 - "GET /static-files/TelemetryLogger.telemetry-worker.d0f8ea2c83c08b63528f.worker.js HTTP/1.1" 200 OK
+2026/12/24 21:12:55 INFO:     127.0.0.1:62502 - "GET /ajax-api/3.0/mlflow/server-info HTTP/1.1" 200 OK
+2026/12/24 21:12:55 INFO:     127.0.0.1:54310 - "GET /ajax-api/3.0/mlflow/ui-telemetry HTTP/1.1" 200 OK
+2026/12/24 21:12:55 INFO:     127.0.0.1:58968 - "GET /static-files/favicon.ico HTTP/1.1" 200 OK
+2026/12/24 21:12:55 INFO:     127.0.0.1:62502 - "GET /static-files/static/js/353.df7e2039.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:55 INFO:     127.0.0.1:58968 - "GET /static-files/static/js/9861.2d6b3bae.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:55 INFO:     127.0.0.1:54310 - "GET /static-files/static/js/6507.352ad2e0.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:55 INFO:     127.0.0.1:61797 - "GET /static-files/static/css/5439.24118451.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:12:55 INFO:     127.0.0.1:49908 - "GET /static-files/static/js/3448.da9a79ba.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:55 INFO:     127.0.0.1:58160 - "GET /static-files/static/js/2809.4115baa4.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:61797 - "GET /static-files/static/js/5439.b5816bbb.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:62502 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:54310 - "GET /ajax-api/2.0/mlflow/users/current HTTP/1.1" 404 Not Found
+2026/12/24 21:12:56 INFO:     127.0.0.1:62502 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:61797 - "POST /ajax-api/2.0/mlflow/runs/search HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:49908 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:58160 - "POST /graphql HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:49908 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:58160 - "GET /static-files/static/js/4863.c17ad67f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:58968 - "GET /static-files/static/js/7340.cdf02082.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:62502 - "GET /static-files/static/js/9848.1ab8e8e7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:54310 - "GET /static-files/static/js/855.25446ffc.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:49908 - "GET /static-files/static/js/3198.bb9ac57b.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:62502 - "GET /static-files/static/js/9360.ea3236af.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:54310 - "GET /static-files/static/js/7182.19d2877a.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:58968 - "GET /static-files/static/css/5343.b4cc2aa3.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:58968 - "GET /static-files/static/js/9867.fe03ab1c.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:62502 - "GET /static-files/static/js/3121.3be60de2.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:49908 - "GET /static-files/static/js/2369.90891e4f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:58160 - "GET /static-files/static/js/8209.825773bd.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:49908 - "GET /static-files/static/js/4751.94bc6db7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:62502 - "GET /static-files/static/js/3793.a9a16802.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:58968 - "GET /static-files/static/js/9662.9a8db43d.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:61797 - "GET /static-files/static/js/8503.9d34794c.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:61797 - "GET /static-files/static/media/claude-code.658402b49b66f4df4aaed26cc6a88a8b.svg HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:49908 - "GET /static-files/static/js/5702.205ea7af.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:58968 - "GET /static-files/static/js/5343.bbb1f624.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:62502 - "GET /static-files/static/js/3878.0467b2c4.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:58160 - "GET /static-files/static/js/6475.4f6f51a9.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:56 INFO:     127.0.0.1:58160 - "POST /ajax-api/2.0/mlflow/experiments/search-datasets HTTP/1.1" 200 OK
+2026/12/24 21:12:57 INFO:     127.0.0.1:58160 - "GET /static-files/static/css/2685.f073c5c3.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:12:57 INFO:     127.0.0.1:62502 - "GET /static-files/static/js/2685.2f8f1b38.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:57 INFO:     127.0.0.1:58968 - "GET /static-files/static/js/1372.38a0e73a.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:12:57 INFO:     127.0.0.1:58160 - "GET /ajax-api/2.0/mlflow/gateway-proxy?gateway_path=api%2F2.0%2Fendpoints%2F HTTP/1.1" 200 OK
+2026/12/24 21:12:57 INFO:     127.0.0.1:61797 - "POST /ajax-api/2.0/mlflow/runs/search HTTP/1.1" 200 OK
+2026/12/24 21:12:57 INFO:     127.0.0.1:49908 - "POST /ajax-api/2.0/mlflow/logged-models/search HTTP/1.1" 200 OK
+2026/12/24 21:13:18 INFO:     127.0.0.1:54924 - "GET / HTTP/1.1" 200 OK
+2026/12/24 21:13:18 INFO:     127.0.0.1:54924 - "GET /static-files/static/js/main.32eac661.js HTTP/1.1" 200 OK
+2026/12/24 21:13:18 INFO:     127.0.0.1:59634 - "GET /static-files/static/css/main.b0f58ef9.css HTTP/1.1" 200 OK
+2026/12/24 21:13:18 INFO:     127.0.0.1:59855 - "GET /static-files/manifest.json HTTP/1.1" 200 OK
+2026/12/24 21:13:20 INFO:     127.0.0.1:54924 - "GET /static-files/TelemetryLogger.telemetry-worker.d0f8ea2c83c08b63528f.worker.js HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:54924 - "GET /ajax-api/3.0/mlflow/server-info HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:59634 - "GET /static-files/favicon.ico HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:59855 - "GET /ajax-api/3.0/mlflow/ui-telemetry HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:59634 - "GET /static-files/static/js/6507.352ad2e0.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:52653 - "GET /static-files/static/js/7340.cdf02082.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:54924 - "GET /static-files/static/js/353.df7e2039.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:59855 - "GET /static-files/static/js/9861.2d6b3bae.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:55486 - "GET /static-files/static/css/4028.24118451.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:65386 - "GET /static-files/static/js/3642.0ad7134a.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:52653 - "GET /static-files/static/js/4028.889f3d43.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:52653 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:52653 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:55486 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:54924 - "GET /ajax-api/2.0/mlflow/users/current HTTP/1.1" 404 Not Found
+2026/12/24 21:13:21 INFO:     127.0.0.1:55486 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:55486 - "GET /ajax-api/2.0/mlflow/model-versions/search?filter=name%3D%27fraude%27&max_results=25&order_by=creation_timestamp+DESC HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:54924 - "GET /ajax-api/2.0/mlflow/registered-models/get?name=fraude HTTP/1.1" 200 OK
+2026/12/24 21:13:21 INFO:     127.0.0.1:54924 - "GET /static-files/static/media/claude-code.658402b49b66f4df4aaed26cc6a88a8b.svg HTTP/1.1" 200 OK
+2026/12/24 21:13:40 INFO:     127.0.0.1:62949 - "GET / HTTP/1.1" 200 OK
+2026/12/24 21:13:40 INFO:     127.0.0.1:62949 - "GET /static-files/static/js/main.32eac661.js HTTP/1.1" 200 OK
+2026/12/24 21:13:40 INFO:     127.0.0.1:59049 - "GET /static-files/static/css/main.b0f58ef9.css HTTP/1.1" 200 OK
+2026/12/24 21:13:41 INFO:     127.0.0.1:57491 - "GET /static-files/manifest.json HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:62949 - "GET /static-files/TelemetryLogger.telemetry-worker.d0f8ea2c83c08b63528f.worker.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:59049 - "GET /ajax-api/3.0/mlflow/ui-telemetry HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:57491 - "GET /static-files/favicon.ico HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:62949 - "GET /ajax-api/3.0/mlflow/server-info HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:57491 - "GET /static-files/static/js/9861.2d6b3bae.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:59049 - "GET /static-files/static/js/353.df7e2039.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:62949 - "GET /static-files/static/js/6507.352ad2e0.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:62113 - "GET /static-files/static/js/3448.da9a79ba.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:55588 - "GET /static-files/static/js/2809.4115baa4.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:60824 - "GET /static-files/static/css/5439.24118451.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:59049 - "GET /static-files/static/js/5439.b5816bbb.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:62113 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:55588 - "GET /ajax-api/2.0/mlflow/users/current HTTP/1.1" 404 Not Found
+2026/12/24 21:13:43 INFO:     127.0.0.1:59049 - "POST /graphql HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:60824 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:62949 - "POST /ajax-api/2.0/mlflow/runs/search HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:60824 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:62113 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:55588 - "GET /static-files/static/js/4863.c17ad67f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:59049 - "GET /static-files/static/js/2369.90891e4f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:57491 - "GET /static-files/static/js/9867.fe03ab1c.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:62113 - "GET /static-files/static/js/3198.bb9ac57b.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:62949 - "GET /static-files/static/js/2685.2f8f1b38.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:60824 - "GET /static-files/static/css/2685.f073c5c3.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:55588 - "GET /static-files/static/js/3121.3be60de2.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:62113 - "GET /static-files/static/js/4751.94bc6db7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:59049 - "GET /static-files/static/css/5518.a73f718d.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:57491 - "GET /static-files/static/js/3793.a9a16802.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:59049 - "GET /static-files/static/js/5995.b8faaf19.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:55588 - "GET /static-files/static/js/3254.9017d695.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:43 INFO:     127.0.0.1:57491 - "GET /static-files/static/js/5518.c2f070a8.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:13:44 INFO:     127.0.0.1:57491 - "GET /static-files/static/media/claude-code.658402b49b66f4df4aaed26cc6a88a8b.svg HTTP/1.1" 200 OK
+2026/12/24 21:13:44 INFO:     127.0.0.1:62949 - "POST /ajax-api/2.0/mlflow/logged-models/search HTTP/1.1" 200 OK
+2026/12/24 21:13:44 INFO:     127.0.0.1:55588 - "GET /ajax-api/2.0/mlflow/runs/get?run_id=a35a0f55f1504858acd8e5662e964eaf HTTP/1.1" 200 OK
+2026/12/24 21:13:44 INFO:     127.0.0.1:62113 - "GET /ajax-api/2.0/mlflow/runs/get?run_id=c7cb8613a44042cfab0db82a2587aaec HTTP/1.1" 200 OK
+2026/12/24 21:13:44 INFO:     127.0.0.1:62949 - "GET /ajax-api/2.0/mlflow/runs/get?run_id=655a429f2a794a52b05df67cbbb3a8d8 HTTP/1.1" 200 OK
+2026/12/24 21:13:44 INFO:     127.0.0.1:60824 - "GET /ajax-api/2.0/mlflow/runs/get?run_id=c8b82e979b0f478ba187ca0519380261 HTTP/1.1" 200 OK
+2026/12/24 21:13:44 INFO:     127.0.0.1:57491 - "GET /ajax-api/2.0/mlflow/runs/get?run_id=8547dd4ebaa146c1836f29ad64f6bb3e HTTP/1.1" 200 OK
+2026/12/24 21:29:24 INFO:     127.0.0.1:64328 - "GET /api/2.0/mlflow/experiments/get-by-name?experiment_name=tp8-explicabilite HTTP/1.1" 404 Not Found
+2026/12/24 21:29:24 INFO:     127.0.0.1:64328 - "POST /api/2.0/mlflow/experiments/create HTTP/1.1" 200 OK
+2026/12/24 21:29:24 INFO:     127.0.0.1:64328 - "GET /api/2.0/mlflow/experiments/get?experiment_id=7 HTTP/1.1" 200 OK
+2026/12/24 21:29:25 INFO:     127.0.0.1:64328 - "POST /api/2.0/mlflow/runs/create HTTP/1.1" 200 OK
+2026/12/24 21:29:25 INFO:     127.0.0.1:64328 - "GET /api/2.0/mlflow/runs/get?run_uuid=2c44137de09245c998cb335b233fc248&run_id=2c44137de09245c998cb335b233fc248 HTTP/1.1" 200 OK
+2026/12/24 21:29:25 INFO:     127.0.0.1:64328 - "POST /api/2.0/mlflow/runs/log-batch HTTP/1.1" 200 OK
+2026/12/24 21:29:25 INFO:     127.0.0.1:64328 - "POST /api/2.0/mlflow/runs/set-tag HTTP/1.1" 200 OK
+2026/12/24 21:29:25 INFO:     127.0.0.1:64328 - "GET /api/2.0/mlflow/runs/get?run_uuid=2c44137de09245c998cb335b233fc248&run_id=2c44137de09245c998cb335b233fc248 HTTP/1.1" 200 OK
+2026/12/24 21:29:25 INFO:     127.0.0.1:64328 - "POST /api/2.0/mlflow/runs/update HTTP/1.1" 200 OK
+2026/12/24 21:32:44 INFO:     127.0.0.1:51641 - "GET / HTTP/1.1" 200 OK
+2026/12/24 21:32:44 INFO:     127.0.0.1:51641 - "GET /static-files/static/js/main.32eac661.js HTTP/1.1" 200 OK
+2026/12/24 21:32:44 INFO:     127.0.0.1:52806 - "GET /static-files/static/css/main.b0f58ef9.css HTTP/1.1" 200 OK
+2026/12/24 21:32:44 INFO:     127.0.0.1:49862 - "GET /static-files/manifest.json HTTP/1.1" 200 OK
+2026/12/24 21:32:46 INFO:     127.0.0.1:51641 - "GET /static-files/TelemetryLogger.telemetry-worker.d0f8ea2c83c08b63528f.worker.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:52806 - "GET /static-files/favicon.ico HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:51641 - "GET /ajax-api/3.0/mlflow/server-info HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:49862 - "GET /ajax-api/3.0/mlflow/ui-telemetry HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:51641 - "GET /static-files/static/js/6507.352ad2e0.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:52806 - "GET /static-files/static/js/3198.bb9ac57b.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:62932 - "GET /static-files/static/js/353.df7e2039.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:49862 - "GET /static-files/static/js/9861.2d6b3bae.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:55279 - "GET /static-files/static/js/4863.c17ad67f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:51641 - "GET /static-files/static/css/2684.13093132.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:64350 - "GET /static-files/static/css/2685.f073c5c3.chunk.css HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:62932 - "GET /static-files/static/js/2685.2f8f1b38.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:51641 - "GET /static-files/static/js/7340.cdf02082.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:52806 - "GET /static-files/static/js/7720.1cbd9501.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:64350 - "GET /ajax-api/2.0/mlflow/users/current HTTP/1.1" 404 Not Found
+2026/12/24 21:32:47 INFO:     127.0.0.1:64350 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:64350 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:62932 - "GET /static-files/static/js/9848.1ab8e8e7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:62932 - "GET /static-files/static/js/855.25446ffc.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:62932 - "GET /static-files/static/js/8209.825773bd.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:62932 - "GET /static-files/static/js/9360.ea3236af.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:62932 - "GET /static-files/static/js/3448.da9a79ba.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:49862 - "GET /ajax-api/3.0/mlflow/assistant/config HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:64350 - "GET /ajax-api/3.0/mlflow/assistant/providers HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:62932 - "GET /static-files/static/js/7182.19d2877a.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:49862 - "GET /static-files/static/js/2369.90891e4f.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:64350 - "GET /static-files/static/js/9867.fe03ab1c.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:49862 - "GET /static-files/static/js/3121.3be60de2.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:62932 - "GET /static-files/static/media/claude-code.658402b49b66f4df4aaed26cc6a88a8b.svg HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:62932 - "GET /static-files/static/js/4751.94bc6db7.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:55279 - "POST /graphql HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:49862 - "GET /static-files/static/js/3793.a9a16802.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:62932 - "GET /static-files/static/js/3254.9017d695.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:51641 - "POST /ajax-api/2.0/mlflow/runs/search HTTP/1.1" 200 OK
+2026/12/24 21:32:47 INFO:     127.0.0.1:55279 - "GET /static-files/static/js/930.147f5280.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:48 INFO:     127.0.0.1:51641 - "GET /static-files/static/js/9662.9a8db43d.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:48 INFO:     127.0.0.1:62932 - "GET /static-files/static/js/5995.b8faaf19.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:48 INFO:     127.0.0.1:64350 - "GET /static-files/static/js/4649.e79cc735.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:48 INFO:     127.0.0.1:51641 - "GET /static-files/static/js/7349.715264bd.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:48 INFO:     127.0.0.1:62932 - "GET /static-files/static/js/9930.05913dd5.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:32:49 INFO:     127.0.0.1:62932 - "GET /ajax-api/2.0/mlflow/model-versions/search?filter=run_id%3D%272c44137de09245c998cb335b233fc248%27 HTTP/1.1" 200 OK
+2026/12/24 21:32:49 INFO:     127.0.0.1:52806 - "POST /graphql HTTP/1.1" 200 OK
+2026/12/24 21:32:49 INFO:     127.0.0.1:52806 - "GET /ajax-api/2.0/mlflow/artifacts/list?run_uuid=2c44137de09245c998cb335b233fc248 HTTP/1.1" 200 OK
+2026/12/24 21:32:49 INFO:     127.0.0.1:52806 - "GET /static-files/static/media/fontawesome-webfont.20fd1704ea223900efa9.woff2 HTTP/1.1" 200 OK
+2026/12/24 21:33:02 INFO:     127.0.0.1:49686 - "GET /static-files/static/js/9830.338ce0c5.chunk.js HTTP/1.1" 200 OK
+2026/12/24 21:33:02 INFO:     127.0.0.1:49686 - "GET /get-artifact?path=MODEL_CARD.md&run_uuid=2c44137de09245c998cb335b233fc248 HTTP/1.1" 200 OK

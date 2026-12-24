@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Compte rendu TP1 MLOps</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --accent:#0b6bcb; --ok:#1a7f37; --warn:#9a6700; --bg-code:#f4f6f9; --term:#0f1724; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.45; margin: 0; background:#fff; }
+  h1 { font-size: 21pt; margin: 0 0 4px; }
+  h2 { font-size: 14pt; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--accent); }
+  h3 { font-size: 11.5pt; margin: 14px 0 6px; }
+  p { margin: 5px 0; }
+  .sub { color: var(--muted); font-size: 10pt; }
+  .cover { border-left: 5px solid var(--accent); padding: 4px 0 4px 14px; margin-bottom: 14px; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; margin-top: 10px; font-size: 10pt; }
+  .meta b { display:inline-block; min-width: 72px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.6pt; }
+  th, td { border: 1px solid var(--line); padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #eef2f8; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.best td { background: #e9f6ec; font-weight: 600; }
+  pre { margin: 6px 0; padding: 8px 10px; border-radius: 5px; font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; line-height: 1.35; white-space: pre-wrap; word-break: break-word; }
+  pre.code { background: var(--bg-code); border: 1px solid var(--line); }
+  pre.term { background: var(--term); color: #d7e2f0; }
+  pre.term .ok { color: #7ee2a0; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: var(--bg-code); padding: 0 3px; border-radius: 3px; }
+  figure { margin: 8px 0 12px; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 3px; }
+  .step { break-inside: auto; }
+  .note { border-left: 4px solid var(--warn); background: #fff8e6; padding: 6px 10px; margin: 8px 0; font-size: 9.8pt; break-inside: avoid; }
+  .good { border-left: 4px solid var(--ok); background: #eef8f1; padding: 6px 10px; margin: 8px 0; font-size: 9.8pt; break-inside: avoid; }
+  .pb { break-before: page; }
+  .q { margin: 8px 0 10px; break-inside: avoid; }
+  .q b.qn { color: var(--accent); }
+  ul { margin: 4px 0 6px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  .check li { list-style: none; margin-left: -16px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="sub">Déploiement d'applications intelligentes · MLOps · Partie 2</div>
+  <h1>Compte rendu — TP 1</h1>
+  <div style="font-size:13pt">Découvrir la boîte à outils MLOps (MLflow + DVC)</div>
+  <div class="meta">
+    <div style="grid-column:1/3"><b>Binôme :</b> ______________________________ et ______________________________</div>
+    <div><b>Date :</b> 9 octobre 2026</div>
+    <div><b>Poste :</b> Windows 11 Pro · PowerShell 5.1</div>
+    <div><b>Dépôt :</b> <code>tp-mlops</code> · commit <code>b8d4de8</code></div>
+  </div>
+</div>
+
+<h2>Synthèse</h2>
+<p>La chaîne d'outils MLOps est installée et fonctionnelle. Les trois fonctions d'une boîte à outils MLOps ont été mises en œuvre :</p>
+<ul>
+  <li><b>Suivi des exécutions</b> : 5 entraînements RandomForest journalisés dans MLflow et comparés (meilleur F1 = <b>0.8669</b> pour <code>rf-500-16</code>).</li>
+  <li><b>Gestion des versions de modèles</b> : ce modèle est enregistré dans le registre sous <code>fraude-tp1</code> (version 1, alias <code>@production</code>) puis rechargé par son alias.</li>
+  <li><b>Automatisation</b> : le script <code>run_tp1.ps1</code> rejoue tout le TP en une commande avec des résultats identiques.</li>
+</ul>
+<p>Le jeu de données est versionné avec DVC, et le dépôt Git contient un premier commit.</p>
+
+<h3>Environnement</h3>
+<table>
+  <tr><th>Outil</th><th>Version</th><th>Outil</th><th>Version</th></tr>
+  <tr><td>Python</td><td>3.13.3</td><td>scikit-learn</td><td>1.9.1</td></tr>
+  <tr><td>MLflow</td><td>3.16.1 <span class="sub">(alignée sur le binôme)</span></td><td>pandas</td><td>3.0.6</td></tr>
+  <tr><td>DVC</td><td>3.67.1</td><td>numpy</td><td>2.5.3</td></tr>
+  <tr><td>Git</td><td>2.50.1</td><td>Navigateur</td><td>Microsoft Edge</td></tr>
+</table>
+
+<!-- ============================ INSTALLATION ============================ -->
+<h2>Installation</h2>
+<pre class="code">python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install --upgrade pip -q
+pip install mlflow dvc scikit-learn pandas numpy joblib
+pip install mlflow==3.16.1          # même version que le reste du groupe
+New-Item -ItemType Directory -Force data, models, src | Out-Null
+mlflow --version ; dvc --version</pre>
+<pre class="term">mlflow, version 3.16.1
+3.67.1</pre>
+<p>L'environnement virtuel <code>.venv</code> isole les dépendances du projet. Les dossiers <code>data/</code>, <code>models/</code> et <code>src/</code> structurent le projet.</p>
+
+<!-- ============================ ETAPE 1 ============================ -->
+<h2>Étape 1 — Générer le jeu de données</h2>
+<p>Le script <code>donnees.py</code> génère 5000 transactions synthétiques (montant, ancienneté, fréquence sur 24 h, paiement de nuit) et une étiquette <code>fraude</code>. La graine fixe <code>default_rng(7)</code> garantit le même jeu pour toute la promotion.</p>
+<pre class="term">PS&gt; python donnees.py
+<span class="ok">data/transactions.csv ecrit : 5000 lignes, 568 fraudes</span>
+
+montant,anciennete,freq_24h,nuit,fraude
+493.42,4,3,0,0
+684.45,72,6,0,0
+364.47,104,4,0,0</pre>
+<div class="good">Résultat identique à l'énoncé (568 fraudes, soit 11,4 %).</div>
+
+<!-- ============================ ETAPE 2 ============================ -->
+<h2>Étape 2 — Démarrer le serveur de suivi MLflow</h2>
+<pre class="code">mlflow server --host 127.0.0.1 --port 5000 `
+  --backend-store-uri sqlite:///mlflow.db `
+  --default-artifact-root ./mlartifacts</pre>
+<pre class="term">INFO:     Uvicorn running on http://127.0.0.1:5000 (Press CTRL+C to quit)
+PS&gt; curl http://127.0.0.1:5000/health   →  <span class="ok">OK</span>
+PS&gt; curl http://127.0.0.1:5000/version  →  <span class="ok">3.16.1</span></pre>
+<p>Les métadonnées des exécutions (paramètres, métriques) sont stockées dans la base SQLite <code>mlflow.db</code>. Les artefacts (modèles, graphiques) sont stockés dans le dossier <code>mlartifacts/</code>.</p>
+
+<!-- ============================ ETAPE 3 ============================ -->
+<h2>Étape 3 — Premier entraînement instrumenté</h2>
+<p><code>src/train.py</code> entraîne une forêt aléatoire. Trois lignes suffisent à le tracer : <code>set_tracking_uri</code> (le serveur), <code>set_experiment('tp1-decouverte')</code> et <code>mlflow.sklearn.autolog()</code>. La métrique de comparaison <code>f1_test</code> est calculée sur 25 % des données mises de côté et journalisée avec <code>log_metric</code>.</p>
+<pre class="term">PS&gt; python src/train.py 200 8
+<span class="ok">F1 = 0.8549</span>
+🏃 View run rf-200-8 at: http://127.0.0.1:5000/#/experiments/1/runs/b2b35068e79747fd9634288cefc22062</pre>
+<figure>
+  <img src="captures/04_execution_rf-200-8.png" alt="Page de l'exécution rf-200-8">
+  <figcaption>Figure 1 — Exécution <code>rf-200-8</code> : 8 métriques (dont <code>f1_test</code> = 0.8549) et 19 paramètres capturés automatiquement.</figcaption>
+</figure>
+
+<!-- ============================ ETAPE 4 ============================ -->
+<h2 class="pb">Étape 4 — Série de 5 exécutions et comparaison</h2>
+<pre class="code">foreach ($p in '100 4', '200 8', '300 12', '500 16', '600 24') {
+    $a = $p -split ' '
+    python src/train.py $a[0] $a[1]
+}</pre>
+<table>
+  <tr><th>Exécution</th><th>n_estimators</th><th>max_depth</th><th>F1 test obtenu</th><th>F1 attendu</th><th>Durée</th></tr>
+  <tr><td>rf-100-4</td><td class="num">100</td><td class="num">4</td><td class="num">0.6634</td><td class="num">0.6634</td><td class="num">10.0 s</td></tr>
+  <tr><td>rf-200-8</td><td class="num">200</td><td class="num">8</td><td class="num">0.8549</td><td class="num">0.8549</td><td class="num">10.7 s</td></tr>
+  <tr><td>rf-300-12</td><td class="num">300</td><td class="num">12</td><td class="num">0.8636</td><td class="num">0.8636</td><td class="num">11.6 s</td></tr>
+  <tr class="best"><td>rf-500-16 ★</td><td class="num">500</td><td class="num">16</td><td class="num">0.8669</td><td class="num">0.8669</td><td class="num">12.2 s</td></tr>
+  <tr><td>rf-600-24</td><td class="num">600</td><td class="num">24</td><td class="num">0.8636</td><td class="num">0.8631</td><td class="num">13.4 s</td></tr>
+</table>
+<p><b>Analyse :</b> le modèle <code>100-4</code> est trop simple (sous-apprentissage). Au-delà de 300 arbres, le F1 plafonne autour de 0.864–0.867 alors que la durée continue d'augmenter : « le gain s'écrase après 300 arbres ». Le petit écart sur <code>rf-600-24</code> (0.8636 au lieu de 0.8631) vient vraisemblablement d'une version de scikit-learn différente de celle du corrigé.</p>
+<figure>
+  <img src="captures/02_selection.png" alt="Sélection des 5 exécutions">
+  <figcaption>Figure 2 — Expérience <code>tp1-decouverte</code> : sélection des 5 exécutions de l'étape 4 avant de cliquer sur <b>Compare</b>.</figcaption>
+</figure>
+<figure>
+  <img src="captures/03_comparaison.png" alt="Comparaison des 5 exécutions">
+  <figcaption>Figure 3 — Vue <b>Compare</b> : coordonnées parallèles <code>max_depth</code> → <code>n_estimators</code> → <code>f1_test</code>.</figcaption>
+</figure>
+<figure>
+  <img src="captures/03b_comparaison_tableau.png" alt="Tableau de comparaison">
+  <figcaption>Figure 4 — Paramètres et métriques côte à côte. Seul <code>max_depth</code> et <code>n_estimators</code> diffèrent ; <code>f1_test</code> est maximal pour <code>rf-500-16</code> (0.867).</figcaption>
+</figure>
+
+<!-- ============================ ETAPE 5 ============================ -->
+<h2 class="pb">Étape 5 — Enregistrer la meilleure exécution dans le registre</h2>
+<pre class="code">RUN_ID = 'ad493291aa00498cafc68fddfddb3919'          # rf-500-16
+mv = mlflow.register_model(f'runs:/{RUN_ID}/model', 'fraude-tp1')
+MlflowClient().set_registered_model_alias('fraude-tp1', 'production', mv.version)</pre>
+<pre class="term"><span class="ok">Successfully registered model 'fraude-tp1'.</span>
+Created version '1' of model 'fraude-tp1'.
+<span class="ok">version 1 promue en production</span></pre>
+<figure>
+  <img src="captures/05_registre_liste.png" alt="Registre des modèles">
+  <figcaption>Figure 5 — <b>Model registry</b> : le modèle <code>fraude-tp1</code> avec l'alias <code>@production → Version 1</code>.</figcaption>
+</figure>
+<figure>
+  <img src="captures/06_registre_fraude-tp1.png" alt="Détail du modèle fraude-tp1">
+  <figcaption>Figure 6 — Détail de <code>fraude-tp1</code> : Version 1, alias <code>@production</code>.</figcaption>
+</figure>
+<div class="note">Dans MLflow 3.16, l'onglet « Models » de l'énoncé s'appelle <b>Model registry</b>. Il n'apparaît dans le menu qu'en mode <b>Model training</b> (sélecteur en haut à gauche), pas en mode GenAI.</div>
+
+<!-- ============================ ETAPE 6 ============================ -->
+<h2>Étape 6 — Recharger le modèle par son alias</h2>
+<pre class="code">m = mlflow.pyfunc.load_model('models:/fraude-tp1@production')   # chargement par ALIAS
+X = pd.DataFrame([{'montant': 8500.0, 'anciennete': 3, 'freq_24h': 9, 'nuit': 1}])
+print('prediction :', m.predict(X))</pre>
+<pre class="term"><span class="ok">prediction : [1]</span>        # 1 = transaction suspecte</pre>
+<div class="note">Avec <code>'montant': 8500</code> (entier) comme dans l'énoncé, MLflow refuse la prédiction : <i>« Incompatible input types for column montant. Can not safely convert int64 to float64 »</i>. La <b>signature</b> enregistrée avec le modèle impose un <code>double</code> pour <code>montant</code>. Il faut écrire <code>8500.0</code>. Cette vérification de schéma protège le service d'inférence contre des entrées mal typées.</div>
+
+<!-- ============================ ETAPE 7 ============================ -->
+<h2>Étape 7 — Premier contact avec DVC</h2>
+<pre class="code">git init ; dvc init ; dvc add data/transactions.csv
+Get-Content data/transactions.csv.dvc</pre>
+<pre class="term">outs:
+- md5: cf9f6f86c141e7df32c61715c493483f
+  size: 85902
+  hash: md5
+  path: transactions.csv
+
+transactions.csv.dvc : <span class="ok">102 octets</span>   pour un CSV de 85 902 octets</pre>
+<div class="note">La taille diffère de l'énoncé (80 901 octets) d'exactement 5 001 octets, soit une fois le nombre de lignes du fichier. Sous Windows, pandas termine chaque ligne par <code>\r\n</code> au lieu de <code>\n</code> : le contenu est identique, seul le format des fins de ligne change, et donc aussi l'empreinte md5.</div>
+
+<!-- ============================ ETAPE 8 ============================ -->
+<h2>Étape 8 — Automatiser l'enchaînement</h2>
+<pre class="code"># run_tp1.ps1 : rejoue l'integralite du TP en une commande
+python donnees.py
+foreach ($p in '100 4', '200 8', '300 12', '500 16', '600 24') {
+    $a = $p -split ' '
+    python src/train.py $a[0] $a[1]
+}
+Write-Host 'TP1 termine - consultez http://127.0.0.1:5000'</pre>
+<pre class="term">PS&gt; .\run_tp1.ps1
+data/transactions.csv ecrit : 5000 lignes, 568 fraudes
+F1 = 0.6634
+F1 = 0.8549
+F1 = 0.8636
+F1 = 0.8669
+F1 = 0.8636
+<span class="ok">TP1 termine - consultez http://127.0.0.1:5000</span>
+
+PS&gt; dvc status
+<span class="ok">Data and pipelines are up to date.</span></pre>
+<p>Le script reproduit exactement les mêmes F1. <code>dvc status</code> confirme que les données régénérées sont identiques à la version versionnée : l'expérience est <b>reproductible</b>.</p>
+<figure>
+  <img src="captures/01_executions.png" alt="Liste des 11 exécutions">
+  <figcaption>Figure 7 — Les 11 exécutions de l'expérience : étape 3 (1), étape 4 (5) et rejeu automatique de l'étape 8 (5). Le modèle <code>fraude-tp1 v1</code> est rattaché à <code>rf-500-16</code>.</figcaption>
+</figure>
+
+<!-- ============================ QUESTIONS ============================ -->
+<h2 class="pb">Réponses aux questions</h2>
+
+<div class="q"><b class="qn">1. Différence entre un paramètre et une métrique dans MLflow ?</b>
+<p>Un <b>paramètre</b> est une valeur d'entrée fixée <i>avant</i> l'entraînement, qui ne change pas pendant l'exécution (journalisée une seule fois, sous forme de texte). Exemple : <code>n_estimators = 200</code>, <code>max_depth = 8</code>.<br>
+Une <b>métrique</b> est une valeur numérique <i>mesurée</i> sur le résultat. Elle peut être journalisée plusieurs fois (historique par époque ou par étape) et sert à comparer et trier les exécutions. Exemple : <code>f1_test = 0.8549</code>.</p></div>
+
+<div class="q"><b class="qn">2. Deux exécutions au F1 très proche mais aux durées très différentes : laquelle promouvoir ?</b>
+<p>La plus <b>rapide et légère</b>. Un écart de F1 de quelques millièmes n'est pas significatif : le jeu de test ne contient qu'environ 140 fraudes, donc 0.003 de F1 correspond à une ou deux transactions. Le coût, lui, est permanent : latence d'inférence, mémoire, coût d'infrastructure, temps de réentraînement. Un modèle plus simple est aussi moins exposé au surapprentissage. Ici, <code>rf-300-12</code> et <code>rf-600-24</code> ont exactement le même F1 (0.8636), mais le second utilise deux fois plus d'arbres : on promeut <code>rf-300-12</code>. C'est le principe de parcimonie.</p></div>
+
+<div class="q"><b class="qn">3. À quoi sert l'alias <code>production</code> plutôt que le numéro de version ?</b>
+<p>L'alias est une référence <b>indirecte et stable</b>. Le service charge toujours <code>models:/fraude-tp1@production</code>, sans connaître ni le chemin ni la version. Pour promouvoir un nouveau modèle, ou revenir en arrière (<i>rollback</i>), on déplace simplement l'alias dans le registre, <b>sans modifier ni redéployer le code</b>. Le cycle de vie du modèle est ainsi découplé de celui de l'application, et le registre indique à tout moment quelle version est en production.</p></div>
+
+<div class="q"><b class="qn">4. Que contient le fichier <code>.dvc</code>, et pourquoi Git ne doit-il pas suivre le CSV ?</b>
+<p>Le fichier <code>.dvc</code> (102 octets) est un <b>pointeur</b> qui contient l'empreinte <code>md5</code> du contenu, la taille (<code>size: 85902</code>), l'algorithme de hachage et le chemin du fichier. Le CSV réel est placé dans le cache DVC et ajouté à <code>data/.gitignore</code>.<br>
+Git est conçu pour du code texte de petite taille. Chaque version d'un gros fichier de données alourdirait définitivement l'historique, et tous les clones téléchargeraient toutes les versions. Les hébergeurs limitent aussi la taille des fichiers (100 Mo sur GitHub), et les données peuvent être sensibles. Avec DVC, Git versionne le pointeur et les données vont dans un stockage adapté (S3, disque réseau…). Chaque commit de code reste lié à une version exacte des données.</p></div>
+
+<div class="q"><b class="qn">5. Deux informations à journaliser en plus pour une exécution vraiment reproductible ?</b>
+<ul>
+  <li><b>La version exacte du code</b> : le hash du commit Git (<code>mlflow.source.git.commit</code>). Ici, le dépôt Git n'existait pas encore lors des premiers entraînements, donc il n'a pas été capturé.</li>
+  <li><b>La version exacte des données</b> : l'empreinte DVC (<code>md5: cf9f6f86…</code>), journalisée comme paramètre ou tag.</li>
+  <li><b>L'environnement logiciel</b> : versions de Python et des bibliothèques (<code>pip freeze</code> / <code>requirements.txt</code>). Le F1 de <code>rf-600-24</code> (0.8636 au lieu de 0.8631) montre qu'une version différente de scikit-learn suffit à changer le résultat.</li>
+  <li>Les <b>graines aléatoires</b> et la découpe des données (<code>default_rng(7)</code>, <code>random_state=42</code>, <code>test_size=0.25</code>).</li>
+</ul></div>
+
+<h2>Difficultés rencontrées</h2>
+<table>
+  <tr><th style="width:38%">Problème</th><th>Cause et solution</th></tr>
+  <tr><td><code>pip install</code> bloqué sans message</td><td>Coupures réseau pendant le téléchargement de pyarrow. Relance avec <code>--timeout 60 --retries 10</code>.</td></tr>
+  <tr><td>Serveur 3.16.1 : <i>out-of-date database schema</i></td><td><code>mlflow.db</code> avait été créé par MLflow 3.17 : une version plus ancienne ne peut pas relire une base migrée par une plus récente. Arrêt des anciens processus, suppression de la base, relance.</td></tr>
+  <tr><td><code>OSError: [WinError 10022]</code> au démarrage du serveur</td><td>Un des processus « workers » d'uvicorn ne démarre pas sous Windows. Sans conséquence : le serveur répond (<code>/health → OK</code>).</td></tr>
+  <tr><td>Onglet « Models » introuvable</td><td>Renommé <b>Model registry</b> dans MLflow 3.16, et visible uniquement en mode <b>Model training</b>.</td></tr>
+  <tr><td>Étape 6 : échec de la prédiction</td><td>Signature du modèle : <code>montant</code> doit être un décimal. Correction : <code>8500.0</code>.</td></tr>
+</table>
+
+<h2>Livrables</h2>
+<ul class="check">
+  <li>☑ Dossier <code>tp-mlops</code> avec dépôt Git initialisé et premier commit (<code>b8d4de8</code>)</li>
+  <li>☑ Capture de la comparaison des cinq exécutions (figures 2, 3 et 4)</li>
+  <li>☑ Capture du registre montrant la version enregistrée et son alias (figures 5 et 6)</li>
+  <li>☑ Script d'automatisation fonctionnel : <code>run_tp1.ps1</code> (équivalent PowerShell du <code>run_tp1.sh</code> demandé, tel que généré par l'énoncé Windows)</li>
+  <li>☑ Réponses aux cinq questions (ci-dessus)</li>
+</ul>
+
+</body>
+</html>

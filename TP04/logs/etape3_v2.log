@@ -1,0 +1,16 @@
+### Etape 3 - version 2 des donnees (montants +30 %)
+preparer:
+	changed deps:
+		modified:           data\transactions.csv
+data\transactions.csv.dvc:
+	changed outs:
+		modified:           data\transactions.csv
+
+	dvc config core.autostage true
+outs:
+- md5: 21e203794a21e494f757ce4d886c6265
+  size: 86374
+  hash: md5
+  path: transactions.csv
+tag v2 pose sur 1235127
+1 file pushed

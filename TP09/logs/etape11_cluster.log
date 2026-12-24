@@ -1,0 +1,12 @@
+﻿# 1er essai : kind create cluster --name tp-mlops -> echec (kubelet 1.37 refuse cgroup v1 : Docker Desktop/WSL 2.3 est en cgroup v1)
+# 2e essai avec kind-cgroupv1.yaml (KubeletConfiguration failCgroupV1: false) -> cluster cree
+PS> docker info --format "CgroupVersion={{.CgroupVersion}}"
+CgroupVersion=1
+PS> kubectl get nodes
+NAME                     STATUS     ROLES           AGE   VERSION
+tp-mlops-control-plane   NotReady   control-plane   22s   v1.37.0
+PS> kubectl get nodes
+NAME                     STATUS   ROLES           AGE   VERSION
+tp-mlops-control-plane   Ready    control-plane   42s   v1.37.0
+PS> kind load docker-image fraude-api:1.0 --name tp-mlops
+Image: "fraude-api:1.0" with ID "sha256:84c7a201e66a4fdfa47bf5afcbfc21d53c9b2f40cd522bed504797a3f22676d9" not yet present on node "tp-mlops-control-plane", loading...

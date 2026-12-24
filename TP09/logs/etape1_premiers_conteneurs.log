@@ -1,0 +1,51 @@
+﻿PS> python --version
+Python 3.13.3
+PS> docker run --rm python:3.12-slim python --version
+docker : Unable to find image 'python:3.12-slim' locally
+At line:5 char:58
++ ...  python --version"; docker run --rm python:3.12-slim python --version
++                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unable to find ...2-slim' locally:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+3.12-slim: Pulling from library/python
+05e0eee5572e: Pulling fs layer
+37fb86c2a767: Pulling fs layer
+68bced9e0afa: Pulling fs layer
+2dc99d2d0a39: Pulling fs layer
+e0a5f9afcd02: Download complete
+68bced9e0afa: Download complete
+05e0eee5572e: Download complete
+f26199dfe4a6: Download complete
+2dc99d2d0a39: Download complete
+37fb86c2a767: Download complete
+37fb86c2a767: Pull complete
+68bced9e0afa: Pull complete
+2dc99d2d0a39: Pull complete
+05e0eee5572e: Pull complete
+Digest: sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+Status: Downloaded newer image for python:3.12-slim
+Python 3.12.16
+PS> docker run --rm python:3.12-slim python -c "print('Bonjour depuis un conteneur')"
+Bonjour depuis un conteneur
+PS> docker run --name essai python:3.12-slim python --version
+Python 3.12.16
+PS> docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+PS> docker ps -a
+CONTAINER ID   IMAGE                                       COMMAND              CREATED        STATUS                              PORTS                                                NAMES
+f9774cf3b99f   python:3.12-slim                            "python --version"   1 second ago   Exited (0) Less than a second ago                                                        essai
+70f27f73b46a   spark_image                                 "/bin/bash"          4 weeks ago    Exited (255) 3 minutes ago          22/tcp, 7077/tcp, 8080/tcp, 0.0.0.0:4040->4040/tcp   spark-client
+4ac85679daea   spark_image                                 "/bin/bash"          4 weeks ago    Exited (255) 3 minutes ago          22/tcp, 4040/tcp, 7077/tcp, 8080/tcp                 spark-worker2
+2b71106ea11b   spark_image                                 "/bin/bash"          4 weeks ago    Exited (255) 3 minutes ago          22/tcp, 4040/tcp, 7077/tcp, 8080/tcp                 spark-worker1
+92ae6f8d4f3f   spark_image                                 "/bin/bash"          4 weeks ago    Exited (255) 3 minutes ago          22/tcp, 4040/tcp, 7077/tcp, 0.0.0.0:8080->8080/tcp   spark-master
+752607939db6   ubuntu:22.04                                "/bin/bash"          4 weeks ago    Exited (137) 4 weeks ago                                                                 spark1
+049c3c464a10   elfaddouli/emi-cloudera-quickstart:latest   "/bin/bash"          8 months ago   Exited (139) 8 months ago                                                                big-data-node
+PS> docker rm essai
+essai
+PS> docker images
+IMAGE                                       ID             DISK USAGE   CONTENT SIZE   EXTRA
+elfaddouli/emi-cloudera-quickstart:latest   d04c9f529e43       13.7GB         4.79GB   U    
+python:3.12-slim                            5e2bdb1b0d54        180MB         45.5MB        
+spark_image:latest                          ae05dd8d9cdb       2.12GB          801MB   U    
+ubuntu:22.04                                0a9887931b0e        119MB         31.7MB   U    

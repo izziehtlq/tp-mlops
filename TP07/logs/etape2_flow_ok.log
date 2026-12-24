@@ -1,0 +1,23 @@
+﻿python : 09:53:35.610 | INFO    | Flow run 'vengeful-ringtail' - Beginning flow run 'vengeful-ringtail' for flow 
+'reentrainement-fraude'
+At line:1 char:396
++ ... ps1; $env:PYTHONIOENCODING='utf-8'; python flow_mlops.py *>&1 | Tee-O ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (09:53:35.610 | ...inement-fraude':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+09:53:35.621 | INFO    | Flow run 'vengeful-ringtail' - View at 
+http://127.0.0.1:4200/runs/flow-run/3680b5ef-2fb1-45aa-9f86-04099c2d19ae
+09:53:38.599 | INFO    | Task run 'rejouer_pipeline-72c' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+
+09:53:38.603 | INFO    | Task run 'rejouer_pipeline-72c' - Finished in state Completed()
+09:53:38.612 | INFO    | Task run 'lire_metriques-1b6' - Finished in state Completed()
+09:53:38.621 | INFO    | Task run 'valider-2a6' - F1 0.8636 >= 0.82 : modele accepte
+09:53:38.624 | INFO    | Task run 'valider-2a6' - Finished in state Completed()
+09:53:38.631 | INFO    | Task run 'notifier-b8d' - NOTIFICATION equipe : nouveau modele F1=0.8636
+09:53:38.634 | INFO    | Task run 'notifier-b8d' - Finished in state Completed()
+09:53:38.852 | INFO    | Flow run 'vengeful-ringtail' - Finished in state Completed()

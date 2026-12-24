@@ -1,0 +1,9 @@
+### Etapes 4 et 5 - site Flask v1 puis v2
+--- version 1 (app_v1.py)
+Benali      : Fraude probable : probabilite 0.8899
+montant -5  : Transaction normale : probabilite 0.0011
+montant abc : Tous les champs doivent etre des nombres.
+--- version 2 (app.py)
+Benali      : Fraude probable : probabilite 0.8899
+montant -5  : Valeur hors bornes : montant
+montant abc : Tous les champs doivent etre des nombres.

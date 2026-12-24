@@ -1,0 +1,13 @@
+# environnement Python (se recree avec pip install)
+.venv/
+__pycache__/
+# donnees locales du serveur MLflow
+mlflow.db
+mlartifacts/
+mlruns/
+# enonces des TP
+TP0*.pdf
+# sorties regenerees par le pipeline (TP2)
+data/prepare/
+models/*.pkl
+data/transactions_corrompu.csv

@@ -1,0 +1,38 @@
+30 Oct 10:57:56 - [info] 
+
+Welcome to Node-RED
+===================
+
+30 Oct 10:57:56 - [info] Node-RED version: v5.0.9
+30 Oct 10:57:56 - [info] Node.js  version: v22.16.0
+30 Oct 10:57:56 - [info] Windows_NT 10.0.26200 x64 LE
+30 Oct 10:57:56 - [info] Loading palette nodes
+30 Oct 10:57:58 - [info] Settings file  : C:\Users\HP\.node-red\settings.js
+30 Oct 10:57:58 - [info] Context store  : 'default' [module=memory]
+30 Oct 10:57:58 - [info] User directory : C:\Users\HP\.node-red
+30 Oct 10:57:58 - [warn] Projects disabled : editorTheme.projects.enabled=false
+30 Oct 10:57:58 - [info] Flows file     : C:\Users\HP\.node-red\flows.json
+30 Oct 10:57:58 - [info] Creating new flow file
+30 Oct 10:57:58 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+You should set your own key using the 'credentialSecret' option in
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+30 Oct 10:57:58 - [info] Server now running at http://127.0.0.1:1880/
+30 Oct 10:57:58 - [warn] Encrypted credentials not found
+30 Oct 10:57:58 - [info] Starting flows
+30 Oct 10:57:58 - [info] Started flows
+30 Oct 10:58:50 - [info] Stopping flows
+30 Oct 10:58:50 - [info] Stopped flows
+30 Oct 10:58:50 - [info] Updated flows
+30 Oct 10:58:50 - [info] Starting flows
+30 Oct 10:58:50 - [info] Started flows

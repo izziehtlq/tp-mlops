@@ -1,0 +1,12 @@
+﻿
+Fichier           Length
+-------           ------
+.dockerignore         29
+Dockerfile           485
+requirements.txt      82
+api\client.py       1137
+api\main.py          944
+models\model.pkl 8145241
+
+
+

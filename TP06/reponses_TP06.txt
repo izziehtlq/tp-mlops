@@ -1,0 +1,55 @@
+TP 6 - Creer et deployer un modele AutoML
+MLOps - Deploiement d'applications intelligentes
+Etudiant : LIQ Hatim
+Reponses aux questions du compte rendu
+==============================================================================
+
+Rappel des questions de l'enonce
+--------------------------------
+1. Le modèle retenu par H2O est un Stacked Ensemble. Qu'est-ce que c'est, et qu'est-ce que cela change pour
+expliquer une décision à un client dont la carte a été bloquée ?
+2. Pourquoi avoir fixé max_models, seed et exclu Deep Learning ? Qu'aurait-on perdu avec max_runtime_secs=60
+(voir la slide 10 de la partie 5) ?
+3. La latence du modèle H2O est environ 50 fois celle du modèle FLAML pour la même décision. D'où vient cet écart ?
+Quel modèle choisiriez-vous pour autoriser un paiement en temps réel ?
+4. À l'étape 7, que révèle le message « Object ... not found » sur l'architecture du service H2O ? Comment
+détecteriez-vous automatiquement cette panne (TP 7) ?
+5. Le réglage manuel du TP 3 a le meilleur F1. Quel modèle déploieriez-vous en production, et sur quels critères autres
+que le F1 ?
+6. Que faut-il conserver pour pouvoir reconstruire à l'identique le modèle H2O dans deux ans ?
+
+
+Reponses
+--------
+1. Stacked Ensemble : un meta-modele (ici un GLM) qui combine les predictions de tous les
+   modeles de base. Il gagne quelques milliemes d'AUC, mais pour expliquer a un client
+   pourquoi sa carte a ete bloquee il faut remonter dans une dizaine de modeles puis dans le
+   poids que le meta-modele leur donne : l'explication est beaucoup plus difficile qu'avec un
+   seul modele boosting ou une foret.
+2. max_models, seed, sans Deep Learning : pour que deux executions donnent exactement le
+   meme classement (reproductibilite, audit). Avec max_runtime_secs=60, le nombre de modeles
+   entraines depend de la vitesse et de la charge de la machine : deux executions donnent deux
+   classements et deux scores differents. Deep Learning est exclu car il est multi-thread non
+   deterministe par defaut.
+3. Ecart de latence : chaque appel H2O traverse MLflow -> client Python h2o -> conversion
+   en H2OFrame -> requete REST vers la JVM -> prediction de 10 modeles + meta-modele ->
+   reconversion en pandas. FLAML appelle directement un LightGBM en memoire dans le meme
+   processus Python. Pour autoriser un paiement en temps reel (budget de quelques dizaines de
+   ms), on choisit FLAML/LightGBM.
+4. "Object ... not found" : le service MLflow ne contient pas le modele, il ne fait que
+   le referencer dans la memoire d'un serveur H2O externe. C'est une dependance a etat : si
+   H2O redemarre, le service est vivant mais inutilisable. Detection (TP 7) : un test de sante
+   qui envoie une vraie prediction (pas seulement /ping) a intervalle regulier ou dans le
+   pipeline CI, et alerte/redemarre si le code n'est pas 200.
+5. Choix pour la production : le modele manuel a le meilleur F1, mais l'ecart avec FLAML
+   est faible. Criteres : latence, taille (43 Ko contre 7.8 Mo), dependances (Python seul),
+   robustesse aux redemarrages, explicabilite, cout de reentrainement. Je deploierais le
+   LightGBM FLAML (ou la foret manuelle si quelques points de F1 valent le surcout), jamais
+   l'ensemble H2O pour du temps reel.
+6. Reconstruire le modele H2O dans deux ans : le script src/h2o_automl.py, les donnees
+   versionnees (DVC, data/transactions.csv.dvc), le decoupage (random_state=42), la graine
+   AutoML (42), max_models=10, la liste des algos exclus, la version exacte d'H2O
+   (3.46.0.12), de Java (17.0.20) et du systeme (sous Windows XGBoost est absent, sous Linux il
+   serait present et le classement changerait), ainsi que le binaire du modele dans MLflow.
+
+Tableau comparatif, mesures et ecarts avec l'enonce : voir tp6_comparaison.md dans ce dossier.

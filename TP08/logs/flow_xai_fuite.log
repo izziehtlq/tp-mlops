@@ -1,0 +1,14 @@
+21:31:36.796 | INFO    | Flow run 'glorious-oarfish' - Beginning flow run 'glorious-oarfish' for flow 'controle-explicabilite'
+21:31:36.828 | INFO    | Flow run 'glorious-oarfish' - View at http://127.0.0.1:4200/runs/flow-run/51bfb365-3f8d-418d-bd87-b75eed7b90fb
+21:31:41.693 | INFO    | Task run 'expliquer-e8e' - Finished in state Completed()
+21:31:41.711 | INFO    | Task run 'controler-9ec' - importances : statut_enquete 0.754, montant 0.285, nuit 0.056, anciennete 0.046, freq_24h 0.045
+21:31:41.713 | ERROR   | Task run 'controler-9ec' - Task run failed with exception: ValueError("variables non autorisees : ['statut_enquete']")
+    raise ValueError(f'variables non autorisees : {sorted(interdites)}')
+ValueError: variables non autorisees : ['statut_enquete']
+21:31:41.795 | ERROR   | Task run 'controler-9ec' - Finished in state Failed("Task run encountered an exception ValueError: variables non autorisees : ['statut_enquete']")
+21:31:42.768 | ERROR   | Flow run 'glorious-oarfish' - Encountered exception during execution: ValueError("variables non autorisees : ['statut_enquete']")
+    raise ValueError(f'variables non autorisees : {sorted(interdites)}')
+ValueError: variables non autorisees : ['statut_enquete']
+21:31:42.967 | INFO    | Flow run 'glorious-oarfish' - Finished in state Failed("Flow run encountered an exception: ValueError: variables non autorisees : ['statut_enquete']")
+    raise ValueError(f'variables non autorisees : {sorted(interdites)}')
+ValueError: variables non autorisees : ['statut_enquete']

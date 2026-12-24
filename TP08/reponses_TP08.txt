@@ -1,0 +1,226 @@
+TP 8 - Appliquer des techniques XAI (explicabilite)
+MLOps - Deploiement d'applications intelligentes
+Etudiant : LIQ Hatim
+Reponses aux questions du compte rendu
+==============================================================================
+
+Resultats obtenus sur mon poste (sorties brutes dans logs/, images dans reports/)
+---------------------------------------------------------------------------------
+Dossier de Mme Benali (src/xai_commun.py) : montant 1 800 MAD, anciennete 30 mois,
+4 transactions en 24 h, de nuit. Probabilite de fraude donnee par la foret : 0,8899.
+
+Importance globale        MDI      permutation   SHAP global
+  montant                 0,480    0,591         0,1155
+  anciennete              0,236    0,263         0,0572
+  freq_24h                0,191    0,265         0,0578
+  nuit                    0,093    0,193         0,0555
+
+SHAP local (Mme Benali) : base 0,1153 ; nuit +0,3677 ; montant +0,3555 ;
+anciennete +0,0798 ; freq_24h -0,0284 ; total = 0,8899.
+
+Stabilite de LIME : montant et nuit gardent le meme signe pour 500, 2 000 et 5 000
+voisins ; anciennete change de signe a 500 voisins, freq_24h a 2 000 (logs/xai_lime.log).
+
+Contrefactuels : meme paiement de jour -> P = 0,098 ; montant <= 530 MAD -> P = 0,415 ;
+anciennete >= 92 mois -> P = 0,397.
+
+Fuite : avec la colonne statut_enquete, F1 = 0,9323 et cette colonne pese 0,754.
+
+Modeles lisibles : logistique brute 0,7407 ; logistique + log(montant) 0,8593 ;
+arbres de profondeur 1 a 5 : 0,2293 / 0,5737 / 0,6063 / 0,7510 / 0,7556 ;
+EBM 0,8538 ; boosting 0,8390, et 0,8527 avec contrainte de monotonie.
+
+Equite (groupe fictif A / B)     taux d'alerte   fausses alertes   rappel
+  A                              0,0783          0,0108            0,8462
+  B                              0,1506          0,0213            0,8551
+
+MLflow : experience tp8-explicabilite, execution xai-foret-v1 (images + MODEL_CARD.md).
+H2O : XGBoost n'existe pas dans H2O sous Windows ; j'ai explique le meilleur GBM de
+l'AutoML. Importances : montant 1,0 ; freq_24h 0,399 ; anciennete 0,340 ; nuit 0,279.
+Mme Benali en log-cotes : montant 4,407 ; nuit 3,648 ; anciennete 1,327 ;
+freq_24h -0,128 ; biais -5,846 -> P = 0,968.
+Prefect : flux normal termine "Completed" (montant en tete, 44 %) ; flux avec la
+colonne statut_enquete refuse ("variables non autorisees : ['statut_enquete']").
+Orange (etape 12) : captures du widget Explain Prediction dans captures/orange/
+(base 0,11 ; montant +0,45 ; nuit=0 +0,19 ; nuit=1 +0,18 ; anciennete +0,06 ; P = 0,96).
+Attention : ces captures Orange ont ete faites avec data/benali.csv ou le montant
+vaut 2 340 MAD (et non 1 800) et avec le modele entraine dans Orange : la probabilite
+(0,96) n'est donc pas comparable au 0,8899 de la foret, seul le classement l'est.
+
+
+Tableau de synthese "meme dossier, cinq outils" (Mme Benali)
+------------------------------------------------------------
+Outil               Ce qu'il donne                    Resultat pour Mme Benali
+SHAP (foret)        contributions en probabilite      nuit +0,37 ; montant +0,36 ; P = 0,8899
+LIME (foret)        poids d'un modele local           montant et nuit stables ; le reste instable
+EBM                 scores additifs (log-cotes)       montant 5,68 ; nuit 4,36 ; anciennete 1,74 ; P = 0,984
+H2O (GBM)           contributions en log-cotes        montant 4,41 ; nuit 3,65 ; anciennete 1,33 ; P = 0,968
+Orange (Explain)    SHAP sur colonnes encodees        montant +0,45 ; nuit +0,19 et +0,18 (2 colonnes) ; P = 0,96
+Arbre lisible       regle de decision (feuille 13)    P = 0,983
+Les cinq outils s'accordent sur l'essentiel : c'est le montant eleve et l'heure
+(la nuit) qui expliquent l'alerte ; l'anciennete faible joue un peu ; la frequence ne
+joue presque pas.
+
+
+1. Redigez la phrase destinee a Mme Benali, puis le contrefactuel que vous lui
+   proposeriez. Pourquoi pas "ayez 92 mois d'anciennete" ?
+
+Phrase : "Madame Benali, votre paiement de 1 800 MAD a ete mis en attente pour
+verification, principalement parce qu'il a ete effectue de nuit et que son montant est
+eleve ; l'anciennete de votre compte (30 mois) a joue plus faiblement. Un conseiller
+peut le valider apres un simple controle."
+Contrefactuel propose : "Le meme paiement effectue en journee n'aurait pas declenche
+d'alerte" (probabilite 0,098 au lieu de 0,89). Autre possibilite : "un paiement de
+530 MAD ou moins a la meme heure n'aurait pas ete signale" (0,415).
+"Ayez 92 mois d'anciennete" est exact pour le modele (0,397) mais inutile pour la
+cliente : elle ne peut pas agir sur son anciennete, il faudrait attendre plus de cinq
+ans (de 30 a 92 mois). Un bon contrefactuel doit etre realisable, proche de la situation reelle et
+porter sur quelque chose que la personne peut changer (l'heure, le montant). De plus,
+reprocher a quelqu'un de ne pas etre client depuis assez longtemps est mal recu et ressemble a une
+discrimination.
+
+
+2. MDI, permutation et SHAP global donnent-ils le meme classement ? Expliquez la
+   difference sur nuit entre MDI (0,093) et permutation (0,193).
+
+Les trois mettent montant largement en tete, mais la suite differe :
+- MDI : montant, anciennete, freq_24h, nuit ;
+- permutation : montant, freq_24h, anciennete (presque a egalite), nuit ;
+- SHAP global : montant, puis freq_24h, anciennete et nuit quasiment a egalite
+  (0,058 / 0,057 / 0,056).
+Pour nuit : le MDI mesure la baisse d'impurete cumulee sur tous les noeuds des arbres,
+calculee sur les donnees d'entrainement. Il favorise les variables continues, qui
+offrent beaucoup de seuils possibles (montant, anciennete), et defavorise une variable
+binaire comme nuit, qui ne peut couper qu'une seule fois par branche. La permutation
+mesure autre chose : la chute du score sur le jeu de test quand on melange la
+colonne. Melanger nuit fait perdre 0,193 : le modele en a donc vraiment besoin pour
+predire. La permutation est plus fiable car elle est mesuree sur des donnees non vues
+et ne depend pas du nombre de valeurs de la variable. Le MDI sous-estime nuit de moitie.
+
+
+3. LIME : quelles contributions sont stables, lesquelles changent de signe ? Quelle
+   regle adopter avant de communiquer une explication a un client ?
+
+Stables : montant et nuit (meme signe, meme ordre de grandeur quel que soit le nombre
+de voisins). Instables : anciennete (change de signe avec 500 voisins) et freq_24h
+(change de signe avec 2 000 voisins) ; leurs contributions sont faibles, proches de
+zero, et le tirage aleatoire des voisins suffit a les faire basculer.
+Regle : ne communiquer que les raisons qui restent stables quand on repete
+l'explication (plusieurs graines, plusieurs nombres de voisins) et qui sont confirmees
+par une autre methode (ici SHAP donne aussi nuit et montant). On ne cite pas au client
+une contribution faible ou dont le signe change ; on fixe la graine et on garde la
+trace de l'explication donnee.
+
+
+4. A l'etape 7, quelle information a revele la fuite, et pourquoi un F1 de 0,93
+   aurait-il du alerter ?
+
+C'est l'importance des variables qui l'a revelee : statut_enquete arrive tout en
+haut avec 0,754, loin devant montant (0,285), alors que cette colonne n'existait pas
+dans le modele precedent. Or statut_enquete est rempli apres la transaction, quand un
+enqueteur a ouvert un dossier : c'est une consequence de la fraude, pas une cause.
+Au moment de decider, cette information n'existe pas encore.
+Le F1 de 0,93 aurait du alerter parce que tous les essais honnetes des TP precedents
+plafonnent autour de 0,86 - 0,87 (reglage manuel, FLAML, H2O). Un bond de 7 points
+obtenu en ajoutant une seule colonne est trop beau pour etre vrai : c'est le signe
+classique d'une fuite. En production la colonne serait vide et le modele
+s'effondrerait.
+
+
+5. La logistique avec log(montant) atteint 0,8593 contre 0,8636 pour la foret. Quel
+   modele mettriez-vous en production pour bloquer des paiements, et pourquoi ?
+
+La regression logistique avec log(montant). L'ecart est de 0,0043 de F1, soit une ou
+deux transactions sur les 1 250 du test : negligeable. En echange :
+- chaque decision s'explique exactement par quatre coefficients, sans approximation
+  (SHAP et LIME ne sont que des explications apres coup de la foret) ;
+- bloquer un paiement est une decision qui touche le client : il faut pouvoir la
+  justifier au client, au regulateur et a l'audit (loi 09-08) ;
+- le modele est minuscule et rapide (mesure au TP 2 : 0,003 Mo et 1,6 ms contre
+  8,15 Mo et 37,8 ms pour la foret) ;
+- son comportement est monotone et previsible (plus le montant monte, plus le risque
+  monte), plus facile a tester et a surveiller.
+A performance presque egale, on prend le modele le plus simple. Je garderais la foret
+seulement si l'ecart de score representait un gain financier important. L'EBM
+(0,8538) est une autre option lisible.
+
+
+6. Le modele ne voit pas le groupe. Pourquoi les clients honnetes du groupe B ont-ils
+   deux fois plus de fausses alertes ? Quelle metrique d'equite choisiriez-vous, et
+   pourquoi ?
+
+Le modele ne recoit pas la colonne groupe, mais il recoit des variables qui lui sont
+liees : c'est un proxy. Ici le groupe B contient surtout des clients recents
+(anciennete faible), et une faible anciennete augmente le score de risque. Un client
+honnete du groupe B part donc avec un score plus haut et depasse plus souvent le
+seuil : 2,13 % de fausses alertes contre 1,08 % pour le groupe A. Retirer la variable
+sensible ne suffit pas a rendre un modele equitable.
+Metrique choisie : l'egalite des taux de fausses alertes entre groupes (taux de faux
+positifs), completee par le rappel (ensemble : "equalized odds"). Je ne retiens pas la
+parite du taux d'alerte, car la fraude reelle est plus frequente dans le groupe B
+(15,5 % contre 8,1 %) : il est normal d'y alerter plus souvent. Ce qui est injuste,
+c'est de deranger plus souvent des clients honnetes ; c'est donc cela qu'il faut
+mesurer et egaliser. Le rappel est deja equivalent (0,846 / 0,855) : le modele detecte
+aussi bien la fraude dans les deux groupes.
+
+
+7. Orange partage la contribution de nuit entre deux colonnes et H2O donne des
+   log-cotes : comment comparer honnetement des explications venant d'outils
+   differents ?
+
+Il faut d'abord les ramener a la meme chose :
+- meme objet : Orange encode nuit en deux colonnes (nuit=0, nuit=1) ; on additionne
+  leurs contributions (0,19 + 0,18 = 0,37) pour retrouver une seule contribution
+  "nuit", tres proche du +0,3677 de SHAP sur la foret ;
+- meme unite : SHAP sur la foret est en probabilite (les contributions s'ajoutent a
+  0,1153 pour donner 0,8899) ; H2O et l'EBM sont en log-cotes (la somme avec le biais
+  donne -5,846 + 9,25 = 3,41, soit P = 0,968 apres la fonction sigmoide). On ne compare
+  donc pas +0,37 et +3,65 directement ;
+- meme reference : la valeur de base depend du jeu de fond utilise par chaque outil ;
+- meme modele ? Non : Orange, H2O et scikit-learn n'expliquent pas le meme modele. Une
+  difference peut venir du modele et pas de la methode.
+Ce qu'on peut comparer honnetement : le signe de chaque contribution, le classement
+des variables et leur part relative. Ici tous les outils disent la meme chose :
+montant et nuit poussent fortement vers la fraude, anciennete un peu, freq_24h
+quasiment rien.
+
+
+8. Le garde-fou 1 de l'etape 14 repere statut_enquete par son nom. Si la colonne
+   fautive s'appelait montant_verifie, quel garde-fou la detecterait encore ? Calculez
+   la part de la variable en tete.
+
+Le garde-fou 1 travaille sur les noms des colonnes. Dans mon flow_xai.py c'est une
+liste blanche (AUTORISEES = montant, anciennete, freq_24h, nuit) : montant_verifie
+serait donc refusee aussi. Mais si le controle est une liste noire de noms interdits,
+ou si quelqu'un ajoute la colonne a la liste autorisee parce que son nom parait
+anodin, elle passe.
+C'est alors le garde-fou 2 qui la detecte : il ne regarde pas le nom mais le
+comportement. Il refuse le modele si la premiere variable represente plus de 60 % de
+l'importance totale.
+Calcul avec la colonne de fuite : 0,754 / (0,754 + 0,285 + 0,056 + 0,046 + 0,045)
+= 0,754 / 1,186 = 63,6 % -> superieur a 60 %, le flux est refuse.
+Modele sain : 0,586 / (0,586 + 0,283 + 0,264 + 0,194) = 0,586 / 1,327 = 44 % -> accepte
+(c'est le message "montant en tete (44%)" de l'execution reussie).
+La marge est faible (63,6 % pour un seuil a 60 %) : il faut ajouter d'autres
+controles, par exemple un F1 anormalement haut par rapport a l'historique et la
+verification qu'une colonne est bien disponible au moment de la decision.
+
+
+9. Quels elements de ce TP permettraient de reconstituer la decision de Mme Benali
+   dans six mois ?
+
+- Les donnees d'entree de la transaction (montant 1 800, anciennete 30, freq_24h 4,
+  nuit 1), definies dans src/xai_commun.py.
+- Le modele exact : version du registre MLflow (foret du TP 3), avec son execution,
+  ses parametres et son environnement.
+- La version des donnees d'entrainement : tag v1 et md5 DVC (cf9f6f86...), et le
+  commit Git des scripts src/.
+- L'explication donnee : valeurs SHAP (base 0,1153 ; nuit +0,3677 ; montant +0,3555 ;
+  anciennete +0,0798 ; freq_24h -0,0284) et l'image reports/shap_benali.png,
+  journalisees dans l'execution xai-foret-v1 de l'experience tp8-explicabilite.
+- La fiche modele MODEL_CARD.md (usage prevu, limites, equite), journalisee aussi.
+- La phrase et le contrefactuel communiques a la cliente.
+- L'historique Prefect : l'execution du flux de controle des explications, avec son
+  etat et ses journaux.
+Avec cela on recharge le meme modele, on lui redonne la meme transaction, on retrouve
+0,8899 et les memes contributions.

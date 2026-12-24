@@ -1,0 +1,81 @@
+TP 7 - Automatiser les workflows MLOps (Prefect + Node-RED)
+MLOps - Deploiement d'applications intelligentes
+Etudiant : LIQ Hatim
+Reponses aux questions du compte rendu
+==============================================================================
+
+Rappel des questions de l'enonce
+--------------------------------
+1. Quelle différence de rôle entre un orchestrateur (Prefect), un outil d'automatisation low-code (Node-RED) et une
+chaîne d'intégration continue ?
+2. Le workflow échoue à 6 h du matin un lundi. Comment l'équipe l'apprend-elle, et que doit-elle trouver ? Comment
+Node-RED pourrait-il aider ?
+3. Pourquoi avoir mis deux réessais sur la tâche de pipeline, mais aucun sur la tâche de validation ?
+4. Le bouton du flux 1 permet à n'importe qui de relancer le réentraînement. Quels risques voyez-vous, et quelles
+protections ajouteriez-vous ?
+5. Expliquez l'incident de la règle « otherwise » (étape 8). Quelle leçon en tirer pour toute surveillance automatique ?
+6. Quels avantages et quels risques voyez-vous à configurer un flux dans une interface graphique plutôt que dans un
+fichier versionné ? L'export JSON règle-t-il tous les problèmes ?
+7. Quel événement, autre qu'une date ou un clic, pourrait déclencher le réentraînement ? Comment le détecteriez-vous
+?
+
+
+Reponses
+--------
+1. Roles : l'orchestrateur (Prefect) execute un traitement compose de taches, le
+   planifie, le reessaie, garde l'historique et les journaux de chaque execution : il
+   repond a "le traitement a-t-il bien tourne ?". L'outil low-code (Node-RED) relie des
+   evenements a des actions (bouton -> API Prefect, minuterie -> appel du modele, erreur ->
+   alerte), sans programmer : c'est la colle entre les systemes. La chaine CI se declenche
+   a chaque modification du code et verifie qu'il est correct avant de l'integrer : elle
+   valide le CODE, alors que Prefect execute les TRAITEMENTS sur les donnees.
+2. Echec a 6 h un lundi : l'execution passe en Failed dans Prefect, mais personne ne
+   regarde l'interface a 6 h. Il faut une notification active : une Automation Prefect
+   ("flow run entre dans l'etat Failed" -> mail/Slack/webhook) ou un flux Node-RED qui
+   interroge POST /api/flow_runs/filter (etat FAILED) ou recoit le webhook, puis alerte
+   l'equipe et ecrit l'incident. L'equipe doit trouver : quelle tache a echoue (ici
+   valider ou rejouer_pipeline), le message d'erreur, les journaux, les parametres et
+   la version des donnees (dvc.lock), les metriques obtenues, et la confirmation que le
+   modele en production n'a pas ete remplace.
+3. Reessais : rejouer_pipeline peut echouer pour des causes transitoires (fichier
+   verrouille, disque ou reseau momentanement indisponible, remote DVC injoignable) : un
+   nouvel essai 10 s plus tard peut reussir. valider est deterministe : avec les memes
+   metriques, un F1 de 0.2013 restera sous 0.82 a chaque essai. Le reessayer ne ferait que
+   retarder l'echec, et un reessai qui finirait par passer masquerait un vrai probleme de
+   qualite.
+4. Bouton accessible a tous : risques = lancements en rafale qui saturent la machine,
+   reentrainement sur des donnees en cours de modification, personne ne sait qui a lance
+   quoi, l'API Prefect et l'editeur Node-RED sont sans authentification (n'importe qui sur
+   le reseau peut modifier le flux ou appeler l'API), et un modele different peut etre
+   produit sans revue. Protections : authentification sur l'editeur et l'API Node-RED
+   (adminAuth, httpNodeAuth) et sur Prefect, ecoute sur 127.0.0.1 seulement, limite de
+   concurrence de 1 sur le deploiement, anti-rebond / confirmation avant envoi, journal de
+   qui a clique (tag ou parametre declencheur), et surtout la regle de qualite plus une
+   validation humaine avant de deplacer l'alias production : le bouton entraine, il ne
+   promeut pas.
+5. Incident "otherwise" : en cas de panne, le noeud http request signale l'erreur au
+   catch, mais transmet AUSSI le message a la suite, avec le texte de l'erreur dans
+   msg.payload. payload.predictions[0] n'existe pas ; avec "otherwise", ce message
+   tombait dans la branche "Transaction normale" : la panne etait affichee comme un cas
+   normal. Avec "== 0", seul un vrai 0 est classe normal, un message inattendu ne sort par
+   aucune branche et la panne est traitee par le catch. Lecon : une surveillance doit
+   classer explicitement les cas connus, traiter "inconnu" comme une anomalie (fail-closed)
+   et etre testee en provoquant la panne, pas seulement dans le cas nominal.
+6. Interface graphique contre fichier : avantages = rapide, visuel, accessible a un
+   profil metier, essai immediat (bouton inject, barre Debug). Risques = modifications sans
+   relecture ni historique, Deploy direct en production, configuration cachee dans des
+   fenetres, flux qui n'existe que dans ~/.node-red. L'export JSON ne regle pas tout : il
+   faut penser a exporter (sinon Git n'a pas la version active), le diff est peu lisible
+   (ids, coordonnees x/y), les identifiants sont exclus de l'export, les chemins et l'id du
+   deploiement Prefect sont codes en dur, et rien ne teste le flux automatiquement. Mieux :
+   le mode Projects de Node-RED (Git integre) ou des variables d'environnement pour les
+   URL, et un test de non-regression du flux.
+7. Autre declencheur : l'arrivee de nouvelles donnees (nouveau data/transactions.csv
+   : hash DVC different), une derive des donnees (distribution du montant ou de nuit
+   qui s'eloigne de celle d'entrainement, test de Kolmogorov-Smirnov / PSI), ou une baisse
+   de performance en production (taux de fraude predit anormal, F1 mesure sur les
+   etiquettes confirmees par les analystes sous le seuil). Detection : un flux Node-RED ou
+   une tache Prefect planifiee qui calcule ces indicateurs et appelle
+   create_flow_run quand un seuil est franchi (ou une Automation Prefect sur evenement).
+
+Tableau comparatif, mesures et ecarts avec l'enonce : voir tp7_synthese.md dans ce dossier.

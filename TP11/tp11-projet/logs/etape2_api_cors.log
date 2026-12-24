@@ -1,0 +1,10 @@
+### Etape 2 - API : sante, prediction, CORS
+200 OK
+{"statut":"ok","modele_charge":true}
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"0877dbb1"}
+http://localhost:8083    -> 200  autorisee
+http://localhost:8082    -> 200  autorisee
+http://localhost:9999    -> 400  REFUSEE
+2026-12-24 21:34:22,715 INFO origines web autorisees (CORS) : ['http://localhost:8083', 'http://localhost:8082']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)

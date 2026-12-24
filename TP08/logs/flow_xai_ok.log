@@ -1,0 +1,7 @@
+21:31:10.904 | INFO    | Flow run 'masterful-worm' - Beginning flow run 'masterful-worm' for flow 'controle-explicabilite'
+21:31:10.935 | INFO    | Flow run 'masterful-worm' - View at http://127.0.0.1:4200/runs/flow-run/b54aacda-f49f-4740-991f-2eb37ca7d73f
+21:31:15.522 | INFO    | Task run 'expliquer-d59' - Finished in state Completed()
+21:31:15.550 | INFO    | Task run 'controler-362' - importances : montant 0.586, freq_24h 0.283, anciennete 0.264, nuit 0.194
+21:31:15.555 | INFO    | Task run 'controler-362' - explications plausibles : montant en tete (44%)
+21:31:15.566 | INFO    | Task run 'controler-362' - Finished in state Completed()
+21:31:15.839 | INFO    | Flow run 'masterful-worm' - Finished in state Completed()

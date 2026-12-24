@@ -1,0 +1,7 @@
+﻿code 400
+  h2o.exceptions.H2OResponseError: Server error water.exceptions.H2OKeyNotFoundArgumentException:
+  Error: Object 'StackedEnsemble_AllModels_1_AutoML_1_20261030_101231' not found in function: predict for argument: model
+--- 7.3 : apres redemarrage du service 8100
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+mediane 288.6 ms
+p95     398.3 ms

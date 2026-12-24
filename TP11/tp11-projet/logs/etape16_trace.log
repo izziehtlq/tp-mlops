@@ -1,0 +1,14 @@
+### Etape 16 - trace de bout en bout (API en conteneur)
+mobile_conteneur_en_service -> Verifier | Fraude probable | Probabilite : 0.8899 | modele 1.0.0 - ref. 4fc557b5
+Benali                : Fraude probable : probabilite 0,8899 - modele 1.0.0, reference 13c53998
+$ docker logs fraude-tp11
+2026-12-24 21:39:54,973 INFO origines web autorisees (CORS) : ['http://localhost:8083', 'http://localhost:8082']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:38588 - "GET /health HTTP/1.1" 200 OK
+2026-12-24 21:40:04,568 INFO prediction id=a666866a version=1.0.0 proba=0.8899 duree_ms=316.0
+INFO:     172.17.0.1:38598 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41238 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+2026-12-24 21:40:11,284 INFO prediction id=4fc557b5 version=1.0.0 proba=0.8899 duree_ms=160.3
+INFO:     172.17.0.1:41238 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-24 21:40:19,606 INFO prediction id=13c53998 version=1.0.0 proba=0.8899 duree_ms=260.6
+INFO:     172.17.0.1:45002 - "POST /v1/predict HTTP/1.1" 200 OK

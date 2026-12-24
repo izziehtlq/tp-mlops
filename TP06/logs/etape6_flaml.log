@@ -1,0 +1,5 @@
+﻿Successfully registered model 'fraude-flaml'.
+Created version '1' of model 'fraude-flaml'.
+modele retenu : lgbm | F1 test = 0.8359
+🏃 View run flaml-25-essais at: http://127.0.0.1:5000/#/experiments/6/runs/4e133c54767543758bb9bba9e39afe72
+version 1 promue

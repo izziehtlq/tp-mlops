@@ -1,0 +1,31 @@
+TP 2 - Pipeline MLOps simple
+MLOps - Deploiement d'applications intelligentes
+Etudiant : LIQ Hatim
+Reponses aux questions du compte rendu
+==============================================================================
+
+1. Pourquoi l'étape d'entraînement ne doit-elle jamais refaire elle-même le découpage train / test ?
+Pour que l'évaluation porte toujours sur les mêmes lignes, jamais vues à l'entraînement. Si l'entraînement refaisait son propre découpage, il suffirait d'un réglage différent (graine, proportion, stratification) pour que des lignes du test servent à l'apprentissage. C'est une fuite de données : le score serait gonflé et faux. Avec un découpage unique produit par preparer.py, il y a une seule source de vérité. Chaque étape a une seule responsabilité et peut être testée ou relancée seule.
+
+2. Quel intérêt à structurer les exécutions en parent et enfants plutôt qu'en une seule ?
+Le parent donne la vue d'ensemble d'un passage du pipeline : réglages, métriques finales, artefacts, modèle enregistré. On compare les pipelines entre eux à ce niveau. Les enfants donnent le détail par étape : durée, statut, journaux. En cas d'échec, on voit immédiatement quelle étape a cassé, et l'étape la plus lente saute aux yeux (figure 1 : 3 à 5 s par étape, contre 30 s pour l'enregistrement du modèle). L'interface reste lisible : un pipeline par ligne, dépliable.
+
+3. Le seuil de validation est fixé à 0,82. Comment le choisir dans un vrai projet ?
+  Partir du besoin métier : coût d'une fraude manquée et d'une fausse alerte, rappel minimal exigé, capacité de l'équipe qui traite les alertes.
+  Se comparer à une référence : les règles actuelles ou le modèle en production. Un nouveau modèle n'est accepté que s'il fait au moins aussi bien (champion / challenger).
+  Tenir compte de l'incertitude de la métrique : avec environ 140 fraudes en test, le F1 varie de plusieurs centièmes selon l'échantillon (voir question 6). Le seuil doit se fixer avec une marge, mesurée par validation croisée ou bootstrap.
+  Combiner plusieurs critères si besoin : F1, rappel minimal, latence, taille du modèle. Les valider avec le métier et les versionner dans params.yaml.
+
+4. Que se passe-t-il si deux étudiants lancent le pipeline avec des params.yaml différents sans le versionner ?
+Ils obtiennent des modèles et des scores différents sans pouvoir expliquer pourquoi. Le code est identique dans Git, mais les résultats ne sont pas reproductibles (« ça marche chez moi »). MLflow ne journalise qu'une partie des réglages : le seuil_f1, par exemple, n'est pas enregistré. Impossible alors de savoir avec quels réglages exacts un modèle du registre a été produit, ni de le recréer. Les deux versions du registre peuvent même s'écraser en production. Solution : params.yaml est versionné dans Git avec le code, et chaque exécution journalise l'intégralité des paramètres et le commit.
+
+5. Quelle étape serait la plus coûteuse sur un vrai jeu de données, et qu'est-ce que cela implique ?
+L'entraînement : son coût croît avec le volume de données, le nombre d'arbres et la recherche d'hyperparamètres. Sur des millions de lignes, cela se compte en heures et en machines dédiées. La préparation peut aussi devenir lourde (lecture, nettoyage, jointures). Conséquences :
+  ne pas tout relancer à chaque modification, mais mettre en cache les étapes dont les entrées et les paramètres n'ont pas changé (c'est ce que fait dvc repro, et pourquoi les étapes échangent des fichiers) ;
+  exécuter l'entraînement sur une infrastructure adaptée (serveur, GPU, parallélisme) ;
+  développer sur un échantillon, et poser les garde-fous avant l'étape chère (validation des données).
+
+6. Avec stratify=df['fraude'], le F1 passe de 0,8636 à 0,7849. Le modèle est-il devenu moins bon ? Que mesure-t-on réellement ?
+Non. Même algorithme, mêmes réglages : seul le jeu de test change. Vérifié : 134 fraudes en test sans stratification, 142 avec. On mesure la performance sur un échantillon particulier de 1 250 lignes. Avec si peu de fraudes, quelques transactions difficiles qui changent de côté suffisent à faire bouger le F1 de huit points. L'écart reflète la variance de l'estimation, pas la qualité du modèle. Pour une simulation sur 3 × 20 000 nouvelles transactions issues du même générateur, ce modèle obtient F1 ≈ 0,80 : 0,8636 était optimiste et 0,7849 pessimiste. Conclusions : on ne compare deux modèles que sur le même jeu de test, et on évalue sur plus de données (validation croisée, intervalles de confiance) avant de décider.
+
+Le compte rendu complet (schema du pipeline, captures, defis) est dans compte_rendu/Compte_rendu_TP2.pdf.

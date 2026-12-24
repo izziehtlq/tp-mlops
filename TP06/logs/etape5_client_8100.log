@@ -1,0 +1,12 @@
+﻿--- serie 1
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+mediane 87.0 ms
+p95     114.7 ms
+--- serie 2
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+mediane 78.7 ms
+p95     289.6 ms
+--- serie 3
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+mediane 83.7 ms
+p95     342.3 ms

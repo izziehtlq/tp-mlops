@@ -1,0 +1,56 @@
+TP 10 - Deployer et securiser une API REST
+MLOps - Deploiement d'applications intelligentes
+Etudiant : LIQ Hatim
+Reponses aux questions du compte rendu
+==============================================================================
+
+Rappel des questions de l'enonce
+--------------------------------
+1. Pour montant=abc, Flask a répondu 500 et FastAPI 422 (étape 2). Lequel aide le développeur de l'application
+cliente, et pourquoi ?
+2. Expliquez la différence entre les codes 404, 405 et 422 obtenus à l'étape 4.
+3. Donnez vos deux médianes de l'étape 6 et leur rapport. Pourquoi les cinq tests de l'étape 5 passent-ils quand même
+avec main_lent.py ? Quel type de test aurait détecté le problème ?
+4. Donnez vos deux débits de l'étape 7. Avec --workers 2, la limite de 60 requêtes par minute de l'étape 13 est-elle
+encore respectée exactement ? Pourquoi ?
+5. L'espion de l'étape 9 a lu la clé admin. Une clé de 43 caractères aléatoires aurait-elle été protégée en HTTP ? Que
+faut-il donc toujours combiner ?
+6. À l'étape 10, les 14 essais reçoivent 401 avant d'être comptés par limiter_debit. Un attaquant peut donc essayer
+des millions de clés. Proposez une protection.
+7. Pourquoi .env figure-t-il à la fois dans .gitignore et dans .dockerignore ? Où placer la clé en production ?
+8. Le brouillon a renvoyé une probabilité pour nuit = 7 (étape 12). Pourquoi est-ce plus dangereux qu'une erreur 500
+?
+9. Parmi les 8 pratiques, lesquelles sont assurées par le code de l'API, et lesquelles par la façon de la déployer
+(serveur, conteneur, réseau) ?
+
+
+Reponses
+--------
+1. Flask 500 ou FastAPI 422 : lequel aide le développeur client ?
+FastAPI. Sa réponse 422 dit que l'erreur vient de la requête (famille 4xx = faute du client), en JSON lisible par un programme, et précise le champ fautif et la raison : loc = ["body", "montant"], « Input should be a valid number ». Le développeur corrige son appel tout seul. Flask répond 500 avec une page HTML générique : elle fait croire que le serveur est en panne, ne dit pas quel champ pose problème, et seul l'administrateur du serveur voit la vraie cause (ValueError dans le terminal 1).
+
+2. Différence entre 404, 405 et 422 (étape 4).
+404 Not Found : l'adresse n'existe pas (POST /predict, la route a été remplacée par /v1/predict). 405 Method Not Allowed : l'adresse existe mais pas avec cette méthode (GET sur /v1/predict, qui n'accepte que POST). 422 Unprocessable Content : l'adresse et la méthode sont bonnes, mais le corps est refusé par le schéma Transaction (montant = -5 viole gt=0 ; pays est un champ interdit par extra="forbid").
+
+3. Médianes de l'étape 6, rapport, et pourquoi les tests passent.
+33,2 ms avec le modèle chargé une fois, 115,4 ms en le rechargeant à chaque requête : rapport 3,5 (26 contre 8 req/s). Les cinq tests passent quand même car ils ne vérifient que le résultat (code HTTP, probabilité 0,8899, version) : or le modèle rechargé donne exactement la même réponse, seulement plus lentement. Un test de performance l'aurait détecté : par exemple lancer tests/charge.py (ou chronométrer 100 appels du TestClient) et exiger une médiane inférieure à un seuil, par exemple 50 ms.
+
+4. Débits de l'étape 7 et limite de 60 requêtes avec --workers 2.
+23 req/s avec 1 processus, 53 req/s avec 2 processus (médiane 884,8 ms puis 379,8 ms). Avec --workers 2, la limite n'est plus respectée exactement : le compteur appels est un dictionnaire en mémoire, propre à chaque processus. Chaque processus compte ses 60 requêtes par minute et uvicorn répartit les connexions entre eux : un client peut obtenir jusqu'à 120 réponses par minute. Il faut un compteur partagé (Redis) ou une passerelle placée devant l'API.
+
+5. Une clé de 43 caractères aurait-elle été protégée en HTTP ?
+Non. L'espion lit l'en-tête X-API-Key en clair, quelle que soit sa longueur : une clé longue et aléatoire résiste au dictionnaire, mais elle est volée dès le premier appel en HTTP. Il faut toujours combiner une clé forte (pratique 2), gardée hors du code (pratique 3), et HTTPS pour la transporter (pratique 1).
+
+6. Les 401 ne sont pas comptés par limiter_debit : quelle protection ?
+Limiter aussi les échecs, par adresse IP et non par clé : compter les réponses 401 de chaque IP et la bloquer temporairement (429) après par exemple 5 échecs par minute, avec un délai qui augmente. En production, c'est le rôle de la passerelle ou du pare-feu applicatif (WAF, fail2ban), avec une alerte quand le nombre de 401 augmente dans le journal. Avec 43 caractères aléatoires (environ 256 bits), deviner la clé reste impossible en pratique, mais ce blocage évite aussi que les essais saturent le serveur.
+
+7. Pourquoi .env dans .gitignore et dans .dockerignore ? Où placer la clé en production ?
+Ce sont deux chemins de fuite différents. .gitignore empêche .env d'entrer dans le dépôt Git, donc dans son historique et dans toutes ses copies. .dockerignore l'exclut du contexte de construction : sans lui, une instruction COPY l'enfermerait dans l'image, lisible par quiconque récupère l'image (comme la clé de Dockerfile.mauvais avec docker history). En production, la clé est dans un coffre à secrets (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, Secret Kubernetes) et elle est injectée au lancement comme variable d'environnement, ce que lit os.environ["API_KEY"].
+
+8. Pourquoi une probabilité pour nuit = 7 est-elle plus dangereuse qu'une erreur 500 ?
+Une erreur 500 se voit : le client sait que l'appel a échoué, le journal montre la trace, une alerte peut se déclencher. Une réponse 200 avec une probabilité (0,8899 pour nuit = 7) a l'air normale alors que la donnée n'a aucun sens : le modèle n'a jamais vu cette valeur, la décision prise (bloquer ou laisser passer une transaction) est fausse en silence et personne ne s'en aperçoit. De même, un montant négatif donne 0,0011, « pas de fraude ». Un attaquant peut ainsi faire passer des transactions ou explorer le modèle.
+
+9. Pratiques assurées par le code et par le déploiement.
+Par le code de l'API : 2 (APIKeyHeader et secrets.compare_digest), 4 (schéma Transaction), 5 (limiter_debit, à reporter sur une passerelle en production), 6 (debug=False, pas de trace renvoyée) et 8 (ce que journal.info écrit). Par le déploiement : 1 (HTTPS, assuré ici par uvicorn --ssl-certfile, en production par Nginx ou une passerelle), 3 (la clé fournie par --env-file ou un coffre, exclue par .gitignore et .dockerignore ; le code se contente de lire os.environ) et 7 (USER app dans le Dockerfile). Les pratiques 3 et 5 sont donc partagées entre les deux.
+
+Le compte rendu complet (mesures, tableau de securite, captures) est dans compte_rendu/LIQ_Hatim_TP10_compte_rendu.pdf.

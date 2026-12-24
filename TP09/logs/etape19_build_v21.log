@@ -1,0 +1,5 @@
+﻿VERSION = "2.1"                                    # version du service
+modele = joblib.load("models/modele.pkl")           # charge une seule fois, au demarrage
+#11 naming to docker.io/library/fraude-api:2.1 done
+PS> kind load docker-image fraude-api:2.1 --name tp-mlops
+Image: "fraude-api:2.1" with ID "sha256:d9026cabb8a108d5d5d1d6d4e26167fd7eda3259de09ac872d5b32e67e67023b" not yet present on node "tp-mlops-control-plane", loading...

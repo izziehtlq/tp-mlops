@@ -1,0 +1,27 @@
+TP 1 - Decouverte de la boite a outils MLOps
+MLOps - Deploiement d'applications intelligentes
+Etudiant : LIQ Hatim
+Reponses aux questions du compte rendu
+==============================================================================
+
+1. Différence entre un paramètre et une métrique dans MLflow ?
+Un paramètre est une valeur d'entrée fixée avant l'entraînement, qui ne change pas pendant l'exécution (journalisée une seule fois, sous forme de texte). Exemple : n_estimators = 200, max_depth = 8.
+Une métrique est une valeur numérique mesurée sur le résultat. Elle peut être journalisée plusieurs fois (historique par époque ou par étape) et sert à comparer et trier les exécutions. Exemple : f1_test = 0.8549.
+
+2. Deux exécutions au F1 très proche mais aux durées très différentes : laquelle promouvoir ?
+La plus rapide et légère. Un écart de F1 de quelques millièmes n'est pas significatif : le jeu de test ne contient qu'environ 140 fraudes, donc 0.003 de F1 correspond à une ou deux transactions. Le coût, lui, est permanent : latence d'inférence, mémoire, coût d'infrastructure, temps de réentraînement. Un modèle plus simple est aussi moins exposé au surapprentissage. Ici, rf-300-12 et rf-600-24 ont exactement le même F1 (0.8636), mais le second utilise deux fois plus d'arbres : on promeut rf-300-12. C'est le principe de parcimonie.
+
+3. À quoi sert l'alias production plutôt que le numéro de version ?
+L'alias est une référence indirecte et stable. Le service charge toujours models:/fraude-tp1@production, sans connaître ni le chemin ni la version. Pour promouvoir un nouveau modèle, ou revenir en arrière (rollback), on déplace simplement l'alias dans le registre, sans modifier ni redéployer le code. Le cycle de vie du modèle est ainsi découplé de celui de l'application, et le registre indique à tout moment quelle version est en production.
+
+4. Que contient le fichier .dvc, et pourquoi Git ne doit-il pas suivre le CSV ?
+Le fichier .dvc (102 octets) est un pointeur qui contient l'empreinte md5 du contenu, la taille (size: 85902), l'algorithme de hachage et le chemin du fichier. Le CSV réel est placé dans le cache DVC et ajouté à data/.gitignore.
+Git est conçu pour du code texte de petite taille. Chaque version d'un gros fichier de données alourdirait définitivement l'historique, et tous les clones téléchargeraient toutes les versions. Les hébergeurs limitent aussi la taille des fichiers (100 Mo sur GitHub), et les données peuvent être sensibles. Avec DVC, Git versionne le pointeur et les données vont dans un stockage adapté (S3, disque réseau…). Chaque commit de code reste lié à une version exacte des données.
+
+5. Deux informations à journaliser en plus pour une exécution vraiment reproductible ?
+  La version exacte du code : le hash du commit Git (mlflow.source.git.commit). Ici, le dépôt Git n'existait pas encore lors des premiers entraînements, donc il n'a pas été capturé.
+  La version exacte des données : l'empreinte DVC (md5: cf9f6f86…), journalisée comme paramètre ou tag.
+  L'environnement logiciel : versions de Python et des bibliothèques (pip freeze / requirements.txt). Le F1 de rf-600-24 (0.8636 au lieu de 0.8631) montre qu'une version différente de scikit-learn suffit à changer le résultat.
+  Les graines aléatoires et la découpe des données (default_rng(7), random_state=42, test_size=0.25).
+
+Le compte rendu complet (captures, difficultes rencontrees) est dans compte_rendu/Compte_rendu_TP1.pdf.

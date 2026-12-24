@@ -1,0 +1,68 @@
+﻿===== Bon ordre, apres modification du code
+PS> docker build -t fraude-api:1.1 .
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.1s
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.3s
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+#4 [internal] load build context
+#4 DONE 0.1s
+#5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#5 DONE 0.1s
+#6 [3/6] COPY requirements.txt .
+#6 CACHED
+#7 [2/6] WORKDIR /app
+#7 CACHED
+#8 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+#9 [5/6] COPY api/ ./api/
+#9 DONE 0.1s
+#10 [6/6] COPY models/ ./models/
+#10 DONE 0.2s
+#11 DONE 1.4s
+[+] Building 3.6s (mesure Stopwatch)
+===== Mauvais ordre, premiere fois
+PS> docker build -f Dockerfile.mauvais -t fraude-api:mauvais .
+#1 [internal] load build definition from Dockerfile.mauvais
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.1s
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+#4 [internal] load build context
+#4 DONE 0.0s
+#5 [1/4] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#5 DONE 0.1s
+#6 [2/4] WORKDIR /app
+#6 CACHED
+#4 [internal] load build context
+#4 DONE 0.0s
+#7 [3/4] COPY . .
+#7 DONE 0.2s
+#8 [4/4] RUN pip install --no-cache-dir -r requirements.txt
+#8 DONE 93.7s
+#9 DONE 28.7s
+[+] Building 124.2s (mesure Stopwatch)
+===== Mauvais ordre, apres modification du code
+PS> docker build -f Dockerfile.mauvais -t fraude-api:mauvais .
+#1 [internal] load build definition from Dockerfile.mauvais
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.1s
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+#4 [internal] load build context
+#4 DONE 0.0s
+#5 [1/4] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#5 DONE 0.1s
+#4 [internal] load build context
+#4 DONE 0.0s
+#6 [2/4] WORKDIR /app
+#6 CACHED
+#7 [3/4] COPY . .
+#7 DONE 1.6s
+#8 [4/4] RUN pip install --no-cache-dir -r requirements.txt
+#8 DONE 129.2s
+#9 DONE 26.4s
+[+] Building 158.5s (mesure Stopwatch)

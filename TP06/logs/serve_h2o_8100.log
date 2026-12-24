@@ -1,0 +1,989 @@
+﻿.venv\Scripts\mlflow.exe : 
+At line:4 char:1
++ .venv\Scripts\mlflow.exe models serve -m 'models:/fraude-h2o@producti ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Downloading artifacts:   0%|          | 0/8 [00:00<?, ?it/s]
+Downloading artifacts:  12%|█▎        | 1/8 [00:00<00:02,  2.40it/s]
+Downloading artifacts:  12%|█▎        | 1/8 [00:00<00:02,  2.40it/s]
+Downloading artifacts:  25%|██▌       | 2/8 [00:00<00:02,  2.40it/s]
+Downloading artifacts:  38%|███▊      | 3/8 [00:00<00:02,  2.40it/s]
+Downloading artifacts:  50%|█████     | 4/8 [00:00<00:01,  2.40it/s]
+Downloading artifacts:  62%|██████▎   | 5/8 [00:00<00:01,  2.40it/s]
+Downloading artifacts:  75%|███████▌  | 6/8 [00:00<00:00,  2.40it/s]
+Downloading artifacts:  88%|████████▊ | 7/8 [00:00<00:00,  2.40it/s]
+Downloading artifacts: 100%|██████████| 8/8 [00:00<00:00, 16.04it/s]
+Downloading artifacts: 100%|██████████| 8/8 [00:00<00:00, 16.04it/s]
+Downloading artifacts: 100%|██████████| 8/8 [00:00<00:00, 13.21it/s]
+2026/10/30 09:14:02 INFO mlflow.models.flavor_backend_registry: Selected backend for flavor 'python_function'
+
+Downloading artifacts:   0%|          | 0/8 [00:00<?, ?it/s]
+Downloading artifacts:  12%|█▎        | 1/8 [00:00<00:00, 5071.71it/s]
+Downloading artifacts:  25%|██▌       | 2/8 [00:00<00:00, 2575.56it/s]
+Downloading artifacts:  38%|███▊      | 3/8 [00:00<00:00, 3133.98it/s]
+Downloading artifacts:  50%|█████     | 4/8 [00:00<00:00, 102.19it/s] 
+Downloading artifacts:  62%|██████▎   | 5/8 [00:00<00:00, 109.28it/s]
+Downloading artifacts:  75%|███████▌  | 6/8 [00:00<00:00, 96.03it/s] 
+Downloading artifacts:  88%|████████▊ | 7/8 [00:00<00:00, 94.35it/s]
+Downloading artifacts: 100%|██████████| 8/8 [00:00<00:00, 85.18it/s]
+Downloading artifacts: 100%|██████████| 8/8 [00:00<00:00, 84.92it/s]
+2026/10/30 09:14:02 INFO mlflow.pyfunc.backend: === Running command 'uvicorn --host 127.0.0.1 --port 8100 --workers 1 
+mlflow.pyfunc.scoring_server.app:app'
+Checking whether there is an H2O instance running at http://localhost:54321. connected.
+--------------------------  -----------------------------
+H2O_cluster_uptime:         2 mins 21 secs
+H2O_cluster_timezone:       Africa/Casablanca
+H2O_data_parsing_timezone:  UTC
+H2O_cluster_version:        3.46.0.12
+H2O_cluster_version_age:    2 months and 18 days
+H2O_cluster_name:           HP
+H2O_cluster_total_nodes:    1
+H2O_cluster_free_memory:    3.808 Gb
+H2O_cluster_total_cores:    16
+H2O_cluster_allowed_cores:  16
+H2O_cluster_status:         locked, healthy
+H2O_connection_url:         http://localhost:54321
+H2O_connection_proxy:       {"http": null, "https": null}
+H2O_internal_security:      False
+Python_version:             3.13.3 final
+H2O_telemetry_server:       disabled
+H2O_telemetry_client:       disabled
+--------------------------  -----------------------------
+
++------------------------------------------------------------------+
+| You are running the community edition of H2O-3 OSS.              |
+|                                                                  |
+| For commercial use, H2O-3 Secure is now recommended.             |
+| This includes production support, CVE fixes, multi-node scaling, |
+| model artifact extraction, and more.                             |
+| See h2o.ai/h2o-3/oss-vs-secure for additional details.           |
+| Contact enterprise@h2o.ai to upgrade.                            |
++------------------------------------------------------------------+
+INFO:     Started server process [27284]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8100 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53712 - "GET /ping HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53717 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53729 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53739 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53749 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53759 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53769 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53779 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53789 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53799 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53810 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53820 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53830 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53840 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53850 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53861 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53871 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53881 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53891 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53901 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53911 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53921 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53931 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53942 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53952 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53962 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53972 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53982 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:53993 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54003 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54013 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54023 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54033 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54043 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54053 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54063 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54073 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54083 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54095 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54105 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54115 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54125 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54135 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54145 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54156 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54167 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54177 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54187 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54197 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54207 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54217 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54227 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54240 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54250 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54260 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54270 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54280 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54290 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54300 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54311 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54337 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54347 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54357 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54367 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54377 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54387 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54398 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54408 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54418 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54428 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54438 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54448 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54458 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54468 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54478 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54488 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54500 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54510 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54520 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54530 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54540 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54550 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54560 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54570 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54580 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54590 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54601 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54611 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54621 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54631 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54641 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54652 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54662 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54672 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54682 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54693 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54703 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54713 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54723 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54733 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54843 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54853 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54863 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54874 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54884 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54895 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54905 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54915 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54925 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54935 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54945 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54955 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54965 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54975 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54985 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:54995 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55005 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55015 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55025 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55035 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55046 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55257 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55267 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55277 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55287 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55297 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55307 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55317 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55327 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55337 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55347 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55357 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55367 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55377 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55387 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55397 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55407 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55417 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55427 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55437 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55448 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55458 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55468 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55478 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55488 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55498 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55509 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55519 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55529 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55539 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55549 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55559 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55569 - "POST /invocations HTTP/1.1" 200 OK
+C:\Users\HP\Downloads\tp-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame 
+to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use 
+it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+INFO:     127.0.0.1:55579 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62492 - "POST /invocations HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:62501 - "POST /invocations HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:62509 - "POST /invocations HTTP/1.1" 400 Bad Request
